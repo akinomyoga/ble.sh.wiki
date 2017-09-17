@@ -1,3 +1,37 @@
+# Enabling vi/vim editing mode
+
+Vim/vim editing mode will be enabled by **one** of the following settings.
+
+## In `~/.inputrc`
+
+```sh
+$if Bash
+
+  # Option #1
+  set editing-mode vi
+
+$endif
+```
+
+## In `~/.bashrc`
+
+```sh
+if [[ $- == *i* ]]; then # in interactive session
+
+  # Option #2
+  set -o vi
+
+  # Option #3
+  #   Or, the following setting can also enable the vi/vim mode.
+  bind 'set editing-mode vi'
+
+  # Option #4
+  #   After the load of the ble.sh, the following setting also enables the vi/vim mode.
+  #   This setting overwrites all the other settings presented so far.
+  bleopt default_keymap=vi
+
+fi
+```
 
 # Possible preferences for the insert mode
 
@@ -23,7 +57,7 @@ The default mapping of `C-o` is `vi-insert/single-command-mode`. If you want to 
 ble-bind -m vi_insert -f 'C-o' 'vi-insert/@norepeat accept-and-next'
 ```
 
-Or, maybe you like to use `accept-and-next` with `C-@` instead of `C-o`:
+Or you may like `C-@`, instead of `C-o`, bound to `accept-and-next`:
 
 ```sh
 ble-bind -m vi_insert -f 'C-@' 'vi-insert/@norepeat accept-and-next'

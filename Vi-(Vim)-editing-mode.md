@@ -1,8 +1,8 @@
-> **Note: Here functionalities in branch [`support-vi-mode`](https://github.com/akinomyoga/ble.sh/tree/support-vi-mode) is explained. These functionalities are not yet in `master`.**
+> **Note: Here functionalities in the branch [`support-vi-mode`](https://github.com/akinomyoga/ble.sh/tree/support-vi-mode) is explained. These functionalities are not yet in `master`.**
 
 # Enabling vi/vim editing mode
 
-Vim/vim editing mode will be enabled by **one** of the following settings.
+Vi/vim editing mode will be enabled by **one** of the following settings.
 
 ## In `~/.inputrc`
 
@@ -73,4 +73,13 @@ Some of functionalities are imported from [github.com:tpope/vim-surround](https:
 source "$_ble_base/lib/vim-surround.sh"
 ```
 
-Currently only `ys` and `yss` is supported, yet HTML/XML tags are not supported. Commands `ds`, `cs`, `yS`, `ySS` are to be implemented soon.
+Currently only `ys`, `yss`, `cs`, `ds` are supported, yet HTML/XML tags are not supported. Commands `yS`, `ySS` are to be implemented soon.
+
+The implementation `vim-surround.sh` supports configurable replacements used by `ys` and `cs` with `bleopt` variables. The following codes show example configuration.
+
+```sh
+bleopt vim_surround_45:=$'$( \r )' # for ysiw-
+bleopt vim_surround_61:=$'$(( \r ))' # for ysiw=
+bleopt vim_surround_q:=\' # for ysiwq
+bleopt vim_surround_Q:=\" # for ysiwQ
+```

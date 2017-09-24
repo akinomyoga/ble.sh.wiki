@@ -107,3 +107,6 @@ bleopt vim_surround_61:=$'$(( \r ))' # for ysiw=
 bleopt vim_surround_q:=\' # for ysiwq
 bleopt vim_surround_Q:=\" # for ysiwQ
 ```
+
+The variables of the form `vim_surround_{number}` is the setting for the character Unicode `{number}` in decimal. The variables of the form `vim_surround_{alpha}` is the setting for that character. The form `vim_surround_{alpha}` is used if both form is defined for a character. If the value contains `CR` ($'\r'), the value is split into two parts with the first `CR`; the first and second part is used for the left and right enclosing delimiters, respectively. If the value does not contain `CR`, the same value is used for the left and right enclosing demiters.
+

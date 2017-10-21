@@ -49,7 +49,7 @@ fi
 # Possible preferences
 
 ## Mode name for the normal mode
-In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode) are shown. The mode name for the normal mode can be change by `keymap_vi_normal_mode_name` option:
+In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode), are shown. The mode name for the normal mode can be change by `keymap_vi_normal_mode_name` option:
 
 ```sh
 bleopt keymap_vi_normal_mode_name:=$'\e[1m-- NORMAL --\e[m'
@@ -91,7 +91,7 @@ ble-bind -m vi_insert -f 'C-@' 'accept-and-next'
 
 ## `surround.vim`
 
-Some of functionalities are imported from [github.com:tpope/vim-surround](https://github.com/tpope/vim-surround). To use them add the following line after loading `ble.sh`:
+Some of the functionalities are imported from [github.com:tpope/vim-surround](https://github.com/tpope/vim-surround). To use them add the following line after loading `ble.sh`:
 
 ```sh
 source "$_ble_base/lib/vim-surround.sh"

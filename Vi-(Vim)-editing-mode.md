@@ -1,6 +1,6 @@
 > **Note: Here functionalities in the branch [`support-vi-mode`](https://github.com/akinomyoga/ble.sh/tree/support-vi-mode) are explained. These functionalities are not yet in `master`.**
 
-# Enabling vi/vim editing mode
+# 1. Enabling vi/vim editing mode
 
 Vi/vim editing mode will be enabled by **one** of the following settings.
 
@@ -46,7 +46,7 @@ if [[ $- == *i* ]]; then # in interactive session
 fi
 ```
 
-# Setting timeout for `ESC`
+# 2. Setting timeout for `ESC`
 
 The total timeout for `ESC` is the sum of all the timeouts on the route from your terminal to Bash. Each timeout can be configured as shown here:
 
@@ -91,7 +91,7 @@ The timeout for tmux can be configured in `~/.tmux.conf`. The unit is millisecon
 set -sg escape-time 1
 ```
 
-# Possible preferences
+# 3. Possible preferences
 
 ## Mode name for the normal mode
 In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode), are shown. The mode name for the normal mode can be change by `keymap_vi_normal_mode_name` option:

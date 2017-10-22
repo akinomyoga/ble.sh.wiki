@@ -46,6 +46,51 @@ if [[ $- == *i* ]]; then # in interactive session
 fi
 ```
 
+# Setting timeout for `ESC`
+
+The total timeout for `ESC` is the sum of all the timeouts on the route from your terminal to Bash. Each timeout can be configured as shown here:
+
+## Timeout of `stty`
+The timeout in pseudo-terminal handler can be configured by `stty`. Usually the default timeout is `0`. The timeout can be changed by the following command. The unit is 1/10 second.
+
+```sh
+# in ~/.bashrc
+stty time 0
+```
+
+## Timeout of Bash-4.3
+In Bash-4.3 or later, the timeout for Readline can be configured by readline variable `keyseq-timeout`. The readline variable can be specified in `~/.inputrc` file. The unit is millisecond.
+
+```sh
+# in ~/.inputrc
+$if Bash
+  set keyseq-timeout 1
+$endif
+```
+
+Instead of specifying in `~/.inputrc`, the variable can also be changed in `~/.bashrc` with the following command.
+
+```sh
+# in ~/.bashrc
+bind 'set keyseq-timeout 1'
+```
+
+## Timeout of `screen`
+If you use terminal multiplexers, they also have timeouts. The timeout for GNU Screen can be configured in `~/.screenrc` as follows. The unit is millisecond.
+
+```sh
+# in ~/.screenrc
+maptimeout 1
+```
+
+## Timeout of `tmux`
+The timeout for tmux can be configured in `~/.tmux.conf`. The unit is millisecond.
+
+```sh
+# in ~/.tmux.conf
+set -sg escape-time 1
+```
+
 # Possible preferences
 
 ## Mode name for the normal mode

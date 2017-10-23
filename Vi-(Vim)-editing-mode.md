@@ -106,6 +106,17 @@ If you don't want to show a mode name in the normal mode, please add the followi
 bleopt keymap_vi_normal_mode_name:=
 ```
 
+## Cursor shape for each mode
+By bleopt variables `term_vi_?map`, control sequences to be sent on entering each mode can be specified. For example, if your terminal supports some of `DECSCUSR`, the following settings implement the cursor shape switching in each mode.
+
+```sh
+bleopt term_vi_nmap:="${_ble_term_Ss//@1/2}"
+bleopt term_vi_imap:="${_ble_term_Ss//@1/5}"
+bleopt term_vi_omap:="${_ble_term_Ss//@1/4}"
+bleopt term_vi_xmap:="${_ble_term_Ss//@1/2}"
+bleopt term_vi_cmap:="${_ble_term_Ss//@1/0}"
+```
+
 ## (Insert mode) `SP`: magic-space / insert space
 The default mapping of `SP` is `magic-space` which performs history expansion before inserting a space. If you want to have just a space without history expansion, please add the following setting.
 

@@ -76,7 +76,7 @@ bind 'set keyseq-timeout 1'
 ```
 
 ## Timeout of `screen`
-If you use terminal multiplexers, they also have timeouts. The timeout for GNU Screen can be configured in `~/.screenrc` as follows. The unit is millisecond.
+If you use terminal multiplexers, they also have timeouts. The timeout for GNU Screen can be configured in `~/.screenrc` as follows. The unit is millisecond. Also any key bindings of `bindkey -t` starting with an escape character should not be defined since the option `-t` disables the timeout of the escape characater.
 
 ```sh
 # in ~/.screenrc

@@ -111,7 +111,13 @@ ble/keymap:vi/mark/end-edit-area
 
 `KEYMAP`, `KEYS`, `WIDGET`, `ARG`, `FLAG`, `REG` の値は記録され、繰り返しの対象となる編集関数を呼び出すときに再現される。繰り返しの対象となる編集関数が、それ以外の "状態" に依存して振る舞いが変化し、その状態に依存した振る舞いを繰り返し再現したいときは、それを明示的に記録・再生する必要がある。これは `ble/keymap:vi/repeat/record` の呼び出しの後に、配列 `_ble_keymap_vi_repeat` (または挿入モードに突入したときは配列 `_ble_keymap_vi_irepeat_repeat`) を修正することによって行う。■各配列の詳細は省略■
 
-## 2.4 motion を定義する
+## 2.4 移動コマンド (motion) を定義する方法
+
+## 2.5 (内部仕様)
+
+- `__before_command__` の内部で `ble/keymap:vi/repeat/record` は呼び出さない。`ble/keymap:vi/repeat/record` は、その編集が起こった原因となるコマンドを変数 `WIDGET` によって特定する。しかし、`__before_command__` は `WIDGET` 経由で呼び出されないので、誤った復元をしてしまうことになる。
+
+- `WIDGET` を編集関数本体の中で変更してはならない。これは同様に `.` で繰り返すための情報を破壊してしまうことになるからである。`__before_command__` 内部でコマンドを変更する目的で書き換えることは可能である。
 
 ■いつか書くかも■
 

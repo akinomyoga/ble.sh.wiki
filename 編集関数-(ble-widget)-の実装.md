@@ -99,7 +99,7 @@ ble/keymap:vi/mark/end-edit-area
 ## 2.3 繰り返しコマンド `.` による繰り返しを正しく設定するために
 
 繰り返しの対象となるコマンドは2種類ある。一つは編集を伴うコマンドで、もう一つは挿入モードに入るコマンドである。これらのコマンドによる操作が成功したとき、繰り返しを登録する。基本的には `ble/keymap:vi/repeat/record` を呼び出せば良い。何処に
- `ble/keymap:vi/repeat/record` の呼び出しを記述するかについては、以下のことを参考にするのが簡単である。
+ `ble/keymap:vi/repeat/record` の呼び出しを記述するかについては、以下のことを意識すると簡単である。
 
 1. 編集を伴うコマンド: `ble/keymap:vi/mark/set-previous-edit-area` または `ble/keymap:vi/mark/end-edit-area` を呼び出すときは、そこで1単位の編集が完了するということを表すので、大抵、対応して `ble/keymap:vi/repeat/record` も呼び出すと考えると良い。
 

@@ -94,16 +94,16 @@ set -sg escape-time 1
 # 3. Possible preferences
 
 ## Mode name for the normal mode
-In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode), are shown. The mode name for the normal mode can be change by `keymap_vi_normal_mode_name` option:
+In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode), are shown. The mode name for the normal mode can be change by `keymap_vi_nmap_name` option:
 
 ```sh
-bleopt keymap_vi_normal_mode_name:=$'\e[1m-- NORMAL --\e[m'
+bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
 ```
 
 If you don't want to show a mode name in the normal mode, please add the following instead:
 
 ```sh
-bleopt keymap_vi_normal_mode_name:=
+bleopt keymap_vi_nmap_name:=
 ```
 
 ## Cursor shape for each mode
@@ -117,32 +117,38 @@ bleopt term_vi_xmap:="${_ble_term_Ss//@1/2}"
 bleopt term_vi_cmap:="${_ble_term_Ss//@1/0}"
 ```
 
+If your terminal actually supports `Ss` entry although it's not shown in `terminfo`, you can directly override the terminal information of `ble.sh` as:
+
+```bash
+_ble_term_Ss=$'\e[@1 q'
+```
+
 ## (Insert mode) `SP`: magic-space / insert space
 The default mapping of `SP` is `magic-space` which performs history expansion before inserting a space. If you want to have just a space without history expansion, please add the following setting.
 
 ```sh
-ble-bind -m vi_insert -f 'SP' 'self-insert'
+ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
 ## (Insert mode) `C-k`: kill-forward-line / digraphs
 The default mapping of `C-k` is `kill-forward-line`. If you want to input digraphs with `<C-k>{char1}{char2}`, please add the following setting:
 
 ```sh
-ble-bind -m vi_insert -f 'C-k' 'vi-insert/insert-digraph'
+ble-bind -m vi_imap -f 'C-k' 'vi_imap/insert-digraph'
 ```
 
 ## (Insert mode) `C-o`: single-command-mode / accept-and-next
 
-The default mapping of `C-o` is `vi-insert/single-command-mode`. If you want to execute the current command line and load the next history entry with `C-o`, please add the following setting:
+The default mapping of `C-o` is `vi_imap/single-command-mode`. If you want to execute the current command line and load the next history entry with `C-o`, please add the following setting:
 
 ```sh
-ble-bind -m vi_insert -f 'C-o' 'accept-and-next'
+ble-bind -m vi_imap -f 'C-o' 'accept-and-next'
 ```
 
 Or you may like `C-@`, instead of `C-o`, bound to `accept-and-next`:
 
 ```sh
-ble-bind -m vi_insert -f 'C-@' 'accept-and-next'
+ble-bind -m vi_imap -f 'C-@' 'accept-and-next'
 ```
 
 ## `surround.vim`

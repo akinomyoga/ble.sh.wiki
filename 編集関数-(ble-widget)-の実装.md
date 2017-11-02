@@ -39,7 +39,7 @@
 - `_ble_edit_str.reset-and-check-dirty [ins [reason]]`
 
 ## 1.6 ユーザの入力を受け取りたい時
-標準入力から直接読み取ってはならない。`ble.sh` の中で既に標準入力から読み取って未だ処理されていない文字・キーがあるかもしれないからである。ユーザからの入力を読み取るためには、非同期の方法を用いる。■後で書く(かも)■
+標準入力から直接読み取ってはならない。`ble.sh` の中で既に標準入力から読み取って未だ処理されていない文字・キーがあるかもしれないからである。ユーザからの入力を読み取るためには、非同期の方法を用いる。■いつか書くかも■
 
 ```bash
 function ble/widget/MyWidget {
@@ -103,7 +103,7 @@ ble/keymap:vi/mark/end-edit-area
 
 1. 編集を伴うコマンド: `ble/keymap:vi/mark/set-previous-edit-area` または `ble/keymap:vi/mark/end-edit-area` を呼び出すときは、そこで1単位の編集が完了するということを表すので、大抵、対応して `ble/keymap:vi/repeat/record` も呼び出すと考えると良い。
 
-2 挿入モードに入るコマンド: `ble/widget/vi_nmap/.insert-mode` を呼び出した後は、場合に応じて `ble/keymap:vi/repeat/record` または `ble/keymap:vi/repeat/clear-insert` を呼び出す。`ble/keymap:vi/repeat/record` は今回の挿入モード突入に至ったコマンドを `.` で再現したい時に使う。この関数は、呼び出した時のキーマップを参照するので、`ble/keymap:vi/vi_nmap/.insert-mode` よりも後で呼び出す必要があることに注意する。`ble/keymap:vi/repeat/clear-insert` は、挿入モードの途中で挿入操作をクリアする時などに使う。例えば、`vi_imap` の `<C-o>`, 移動操作, コマンド実行などで使われている。
+2. 挿入モードに入るコマンド: `ble/widget/vi_nmap/.insert-mode` を呼び出した後は、場合に応じて `ble/keymap:vi/repeat/record` または `ble/keymap:vi/repeat/clear-insert` を呼び出す。`ble/keymap:vi/repeat/record` は今回の挿入モード突入に至ったコマンドを `.` で再現したい時に使う。この関数は、呼び出した時のキーマップを参照するので、`ble/keymap:vi/vi_nmap/.insert-mode` よりも後で呼び出す必要があることに注意する。`ble/keymap:vi/repeat/clear-insert` は、挿入モードの途中で挿入操作をクリアする時などに使う。例えば、`vi_imap` の `<C-o>`, 移動操作, コマンド実行などで使われている。
 
 但しオペレータの中では、外側で自動的に `ble/keymap:vi/repeat/record` が呼び出されるので、これらは自分で呼び出さない。例えば `operator:c` は `ble/keymap:vi/vi_nmap/.insert-mode` を呼び出すが、自身では `ble/keymap:vi/repeat/record` を呼び出さない。但し、オペレータによる非同期読み取りによる継続の場合は、`ble/keymap:vi/mark/set-previous-edit` の時と同様に自分で呼び出す必要がある。
 
@@ -126,7 +126,12 @@ ble-bind -m vi_xmap -f kspecs 'vi-command/operator MyOperator'
 
 オペレータ関数は以下の引数を受け取る。
 ```bash
-ble/keymap:vi/operator:MyOperator a b context count reg
+function ble/keymap:vi/operator:MyOperator {
+  local a=$1 b=$2 context=$3 count=$4 reg=$5
+
+  ... # 処理
+
+}
 ```
 
 - `a`, `b` は作用対象の範囲を表す。

@@ -113,7 +113,45 @@ ble/keymap:vi/mark/end-edit-area
 
 `KEYMAP`, `KEYS`, `WIDGET`, `ARG`, `FLAG`, `REG` の値は記録され、繰り返しの対象となる編集関数を呼び出すときに再現される。繰り返しの対象となる編集関数が、それ以外の "状態" に依存して振る舞いが変化し、その状態に依存した振る舞いを繰り返し再現したいときは、それを明示的に記録・再生する必要がある。これは `ble/keymap:vi/repeat/record` の呼び出しの後に、配列 `_ble_keymap_vi_repeat` (または挿入モードに突入したときは配列 `_ble_keymap_vi_irepeat_repeat`) を修正することによって行う。■各配列の詳細は省略■
 
-## 2.4 移動コマンド (motion) を定義する方法
+## 2.4 移動コマンド (motion) の定義方法
+移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。編集範囲の設定や繰り返しの設定は自動的に処理される (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
+- `ble/widget/vi-command/exclusive-goto.impl index flag reg nobell`
+- `ble/widget/vi-command/inclusive-goto.impl index flag reg nobell`
+- `ble/widget/vi-command/linewise-goto.impl index flag reg opts`
+
+上のコマンドの引数 `index` には行き先の位置を渡す。`flag` には (`omap` にいる時) オペレータ名を渡す。`reg` にはレジスタが設定されているときその番号を渡す。`nobell` 及び `opts` については、`keymap/vi.sh` 中の当該関数の説明を参照のこと。以下に実装のおおまかな概略を示す。
+
+```bash
+function ble/widget/MyExclusiveMotion {
+  local ARG FLAG REG; ble/keymap:vi/get-arg 1
+  local index=行き先を計算
+  ble/widget/vi-command/exclusive-goto.impl "$index" "$FLAG" "$REG" 1
+}
+function ble/widget/MyInclusiveMotion {
+  local ARG FLAG REG; ble/keymap:vi/get-arg 1
+  local index=行き先を計算
+  ble/widget/vi-command/inclusive-goto.impl "$index" "$FLAG" "$REG" 1
+}
+function ble/widget/MyLinewiseMotion {
+  local ARG FLAG REG; ble/keymap:vi/get-arg 1
+  local index=行き先を計算
+  ble/widget/vi-command/linewise-goto.impl "$index" "$FLAG" "$REG"
+}
+```
+
+## 2.4.1 ジャンプコマンド
+
+ジャンプコマンドを実装するときは、マーク ``` `` ``` (ジャンプ前の位置) を設定する必要がある。実際に移動を行う前に
+ `ble/keymap:vi/mark/set-jump` を呼び出す。他は通常の移動コマンドと同じ。
+
+```bash
+function ble/widget/MyJump {
+  local ARG FLAG REG; ble/keymap:vi/get-arg 1
+  [[ $FLAG ]] || ble/keymap:vi/mark/set-jump
+
+  # ... 処理
+}
+```
 
 ## 2.5 (内部仕様)
 

@@ -119,7 +119,7 @@ ble/keymap:vi/mark/end-edit-area
 - `ble/widget/vi-command/inclusive-goto.impl index flag reg nobell`
 - `ble/widget/vi-command/linewise-goto.impl index flag reg opts`
 
-上のコマンドの引数 `index` には行き先の位置を渡す。`flag` には (`omap` にいる時) オペレータ名を渡す。`reg` にはレジスタが設定されているときその番号を渡す。`nobell` 及び `opts` については、`keymap/vi.sh` 中の当該関数の説明を参照のこと。以下に実装のおおまかな概略を示す。
+上のコマンドの引数 `index` には行き先の位置を渡す。`flag` には (`omap` にいる時) オペレータ名を渡す。`reg` にはレジスタが設定されているときその番号を渡す。`nobell` 及び `opts` については、`keymap/vi.sh` 中の当該関数の説明を参照のこと。以下に実装の雛形を示す。
 
 ```bash
 function ble/widget/MyExclusiveMotion {

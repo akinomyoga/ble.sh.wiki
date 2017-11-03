@@ -194,7 +194,7 @@ function ble/keymap:vi/operator:MyOperator {
 ■説明書き途中■
 
 ## 3.1 オペレータとマーク `` `[`] ``
-オペレータについては外側で自動的に編集範囲が検知するので、自身で `ble/keymap:vi/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、編集は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定する。
+オペレータについては外側で自動的に編集範囲が検知するので、自身で `ble/keymap:vi/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、編集は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定している。
 
 ## 3.2 オペレータと繰り返しコマンド `.`
 既定でオペレータによる操作は繰り返しコマンドによる繰り返しの対象となる。もし、そのオペレータによる操作を繰り返しの対象として登録したくないときは、空の関数 `ble/keymap:vi/operator:MyOperator.record` を定義する。

@@ -41,7 +41,7 @@
 - `_ble_edit_str.reset-and-check-dirty [ins [reason]]`
 
 ## 1.6 ユーザの入力を受け取りたい時
-標準入力から直接読み取ってはならない。`ble.sh` の中で既に標準入力から読み取って未だ処理されていない文字・キーがあるかもしれないからである。ユーザからの入力を読み取るためには、非同期の方法を用いる。■いつか書くかも■
+標準入力から直接読み取ってはならない。`ble.sh` の中で既に標準入力から読み取って未だ処理されていない文字・キーがあるかもしれないからである。ユーザからの入力を読み取るためには、非同期の方法を用いる。
 
 ```bash
 function ble/widget/MyWidget {
@@ -114,7 +114,7 @@ ble/keymap:vi/mark/end-edit-area
 `KEYMAP`, `KEYS`, `WIDGET`, `ARG`, `FLAG`, `REG` の値は記録され、繰り返しの対象となる編集関数を呼び出すときに再現される。繰り返しの対象となる編集関数が、それ以外の "状態" に依存して振る舞いが変化し、その状態に依存した振る舞いを繰り返し再現したいときは、それを明示的に記録・再生する必要がある。これは `ble/keymap:vi/repeat/record` の呼び出しの後に、配列 `_ble_keymap_vi_repeat` (または挿入モードに突入したときは配列 `_ble_keymap_vi_irepeat_repeat`) を修正することによって行う。■各配列の詳細は省略■
 
 ## 2.4 移動コマンド (motion) の定義方法
-移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。編集範囲の設定や繰り返しの設定は自動的に処理される (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
+移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。`` `[`]` `` 編集範囲や `.` 繰り返しは、以下の関数の内部で自動的に設定されるので自分で処理する必要はない (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
 - `ble/widget/vi-command/exclusive-goto.impl index flag reg nobell`
 - `ble/widget/vi-command/inclusive-goto.impl index flag reg nobell`
 - `ble/widget/vi-command/linewise-goto.impl index flag reg opts`
@@ -142,7 +142,7 @@ function ble/widget/MyLinewiseMotion {
 ## 2.4.1 ジャンプコマンド
 
 ジャンプコマンドを実装するときは、マーク ``` `` ``` (ジャンプ前の位置) を設定する必要がある。実際に移動を行う前に
- `ble/keymap:vi/mark/set-jump` を呼び出す。他は通常の移動コマンドと同じ。
+ `ble/keymap:vi/mark/set-jump` を呼び出す。ただし、オペレータを伴うとき (`$FLAG` が空文字列でないとき) はジャンプにならないので、`ble/keymap:vi/mark/set-jump` は呼び出さない。他は通常の移動コマンドと同じ。以下のような形式になる。
 
 ```bash
 function ble/widget/MyJump {
@@ -159,11 +159,9 @@ function ble/widget/MyJump {
 
 - `WIDGET` を編集関数本体の中で変更してはならない。これは同様に `.` で繰り返すための情報を破壊してしまうことになるからである。`__before_command__` 内部でコマンドを変更する目的で書き換えることは可能である。
 
-■いつか書くかも■
-
 # 3. vi/vim-mode のオペレータ
 
-オペレータ `MyOperator` は `ble/keymap:vi/operator:MyOperator` という名前の関数として定義できる。実際に使えるようにするには以下のようにする。
+オペレータ `MyOperator` は `ble/keymap:vi/operator:MyOperator` という名前の関数として定義できる。実際に使うには以下のようにキーマップに登録する。
 ```bash
 ble-bind -m vi_nmap -f kspecs 'vi-command/operator MyOperator'
 ble-bind -m vi_omap -f kspecs 'vi-command/operator MyOperator'
@@ -187,14 +185,16 @@ function ble/keymap:vi/operator:MyOperator {
 
 オペレータ関数内から以下の変数を参照できる。
 
-- `beg`, `end` は作用対象の範囲を表す。`a`, `b` と同じ値である。また、この変数の値を変更することによって、オペレータによって範囲の拡大が実行されたことを呼び出し元に通知する。
-- 配列 `sub_ranges` は `context=block` の時に、矩形範囲を構成する各行の情報を持つ。
-- `sub_x1`, `sub_x2` は `context=block` の時に、矩形範囲の左端と右端の列を持つ。
+|変数名|説明|
+|:--:|:--|
+| `beg`, `end` | 作用対象の範囲を表す。`a`, `b` と同じ値である。また、この変数の値を変更することによって、オペレータによって範囲の拡大が実行されたことを呼び出し元に通知する。多くの場合、呼び出し後の `beg` をカーソルの移動先とする。|
+| 配列 `sub_ranges` | `context=block` の時に定義される。矩形範囲を構成する各行の情報を持つ。|
+| `sub_x1`, `sub_x2` | `context=block` の時にに定義される。矩形範囲の左端と右端の列を持つ。|
 
 ■説明書き途中■
 
 ## 3.1 オペレータとマーク `` `[`] ``
-オペレータについては外側で自動的に編集範囲が検知するので、自身で `ble/keymap:vi/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、編集は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定している。
+オペレータについては外側で自動的に編集範囲が検知されるので、自身で `ble/keymap:vi/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、文字列内容に変更は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定する。
 
 ## 3.2 オペレータと繰り返しコマンド `.`
 既定でオペレータによる操作は繰り返しコマンドによる繰り返しの対象となる。もし、そのオペレータによる操作を繰り返しの対象として登録したくないときは、空の関数 `ble/keymap:vi/operator:MyOperator.record` を定義する。

@@ -110,11 +110,11 @@ bleopt keymap_vi_nmap_name:=
 By bleopt variables `term_vi_?map`, control sequences to be sent on entering each mode can be specified. For example, if your terminal supports some of `DECSCUSR`, the following settings implement the cursor shape switching in each mode.
 
 ```sh
-bleopt term_vi_nmap:="${_ble_term_Ss//@1/2}"
-bleopt term_vi_imap:="${_ble_term_Ss//@1/5}"
-bleopt term_vi_omap:="${_ble_term_Ss//@1/4}"
-bleopt term_vi_xmap:="${_ble_term_Ss//@1/2}"
-bleopt term_vi_cmap:="${_ble_term_Ss//@1/0}"
+bleopt keymap_vi_nmap_cursor:=2
+bleopt keymap_vi_imap_cursor:=5
+bleopt keymap_vi_omap_cursor:=4
+bleopt keymap_vi_xmap_cursor:=2
+bleopt keymap_vi_cmap_cursor:=0
 ```
 
 If your terminal actually supports `Ss` entry although it's not shown in `terminfo`, you can directly override the terminal information of `ble.sh` as:

@@ -79,7 +79,7 @@ local ARG FLAG REG; ble/keymap:vi/get-arg ARG既定値
 
 関数を呼び出すと `ARG` には引数が指定される。引数が指定されなかった時 `ARG` には、`ble/keymap:vi/get-arg` に渡した第一引数 `ARG既定値` が設定される。`FLAG` にはオペレータ名 (後述の `MyOperator` に該当) が設定される。`REG` にはレジスタの番号 (文字コード) が設定される。`ble/keymap:vi/get-arg` が呼び出されると、その時の引数・オペレータ・レジスタは消去され、次回以降のコマンドでは使われなくなる。
 
-## 2.2 マーク `` `[`]` `` (前回の編集範囲) を正しく設定するために
+## 2.2 マーク `` `[`] `` (前回の編集範囲) を正しく設定するために
 
 実際の編集を伴う編集関数では、`ble/keymap:vi/mark/set-previous-edit-area beg end` を呼び出して編集範囲を設定する。但し `beg` は編集範囲の開始位置で `end` は編集範囲の終端位置 (最後の文字の位置ではなく、その次の境界の位置) である。
 
@@ -114,7 +114,7 @@ ble/keymap:vi/mark/end-edit-area
 `KEYMAP`, `KEYS`, `WIDGET`, `ARG`, `FLAG`, `REG` の値は記録され、繰り返しの対象となる編集関数を呼び出すときに再現される。繰り返しの対象となる編集関数が、それ以外の "状態" に依存して振る舞いが変化し、その状態に依存した振る舞いを繰り返し再現したいときは、それを明示的に記録・再生する必要がある。これは `ble/keymap:vi/repeat/record` の呼び出しの後に、配列 `_ble_keymap_vi_repeat` (または挿入モードに突入したときは配列 `_ble_keymap_vi_irepeat_repeat`) を修正することによって行う。■各配列の詳細は省略■
 
 ## 2.4 移動コマンド (motion) の定義方法
-移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。`` `[`]` `` 編集範囲や `.` 繰り返しは、以下の関数の内部で自動的に設定されるので自分で処理する必要はない (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
+移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。`` `[`] `` 編集範囲や `.` 繰り返しは、以下の関数の内部で自動的に設定されるので自分で処理する必要はない (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
 - `ble/widget/vi-command/exclusive-goto.impl index flag reg nobell`
 - `ble/widget/vi-command/inclusive-goto.impl index flag reg nobell`
 - `ble/widget/vi-command/linewise-goto.impl index flag reg opts`

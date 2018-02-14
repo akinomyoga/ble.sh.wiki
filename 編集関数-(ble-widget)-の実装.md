@@ -113,6 +113,17 @@ ble/keymap:vi/mark/end-edit-area
 
 `KEYMAP`, `KEYS`, `WIDGET`, `ARG`, `FLAG`, `REG` の値は記録され、繰り返しの対象となる編集関数を呼び出すときに再現される。繰り返しの対象となる編集関数が、それ以外の "状態" に依存して振る舞いが変化し、その状態に依存した振る舞いを繰り返し再現したいときは、それを明示的に記録・再生する必要がある。これは `ble/keymap:vi/repeat/record` の呼び出しの後に、配列 `_ble_keymap_vi_repeat` (または挿入モードに突入したときは配列 `_ble_keymap_vi_irepeat_repeat`) を修正することによって行う。■各配列の詳細は省略■
 
+## 2.5 `vi_nmap` からのコマンド呼び出し後に正しく状態遷移するために
+
+移動コマンド及び `vi_nmap` / `vi_omap` で実行される編集関数を自分で定義する場合には、最終的に `ble/keymap:vi/adjust-command-mode` が呼び出されるようにしなければならない。`ble/widget/vi-command/*` 及び `ble/widget/vi_nmap/*` の関数を呼び出したときは、内部で最終的に `ble/keymap:vi/adjust-command-mode` が呼び出されるので自分で呼び出す必要がない。これらの既存の関数に頼らない場合は、最後に自分で `ble/keymap:vi/adjust-command-mode` を呼び出す必要がある。
+
+`ble/keymap:vi/adjust-command-mode` は以下の状態遷移を担う。
+
+- 矩形ビジュアルモードで `$` を押して行末まで選択している状態で、他の移動コマンドを実行した後に、行末までの選択から通常の選択に戻す。
+- オペレータ待機モードで、移動コマンドやオペレータなどを作用した後に、オペレータ待機モードを解除する。
+- `/`, `?` で検索した範囲がハイライトされた状態で、他のコマンド (移動コマンドや他のコマンド) を実行した後に、選択を解除する。
+- 挿入モードから `C-o` で入った単一コマンドモードで、コマンドを一つ実行した後に、単一コマンドモードを解除する。
+
 ## 2.4 移動コマンド (motion) の定義方法
 移動コマンドの性質 `exclusive` / `inclusive` / `linewise` に応じて以下の関数を呼び出せば良い。`` `[`] `` 編集範囲や `.` 繰り返しは、以下の関数の内部で自動的に設定されるので自分で処理する必要はない (ただし、非同期に呼び出す場合には繰り返しについて特別に処理しなければならないことに注意する)。
 - `ble/widget/vi-command/exclusive-goto.impl index flag reg nobell`
@@ -152,8 +163,8 @@ function ble/widget/MyJump {
   # ... 処理
 }
 ```
-
-## 2.5 (内部仕様)
+ 
+## 2.6 (内部仕様)
 
 - `__before_command__` の内部で `ble/keymap:vi/repeat/record` は呼び出さない。`ble/keymap:vi/repeat/record` は、その編集が起こった原因となるコマンドを変数 `WIDGET` によって特定する。しかし、`__before_command__` は `WIDGET` 経由で呼び出されないので、誤った復元をしてしまうことになる。
 
@@ -178,7 +189,7 @@ function ble/keymap:vi/operator:MyOperator {
 }
 ```
 
-- `a`, `b` は作用対象の範囲を表す。
+- `a`, `b` は作用対象の範囲を表す。`context=line` の時は、それぞれ行頭または行末にあることが保証される。末端の改行も範囲に含まれる。
 - `context` は呼び出しの文脈を表す。`char`, `line`, `block` の何れかの値である。
 - `count` はオペレータに渡された引数を表す。オペレータに対する引数は `vi_xmap` において指定されうる。
 - `reg` は `"x` によって指定されたレジスタの番号である。
@@ -188,13 +199,21 @@ function ble/keymap:vi/operator:MyOperator {
 |変数名|説明|
 |:--:|:--|
 | `beg`, `end` | 作用対象の範囲を表す。`a`, `b` と同じ値である。また、この変数の値を変更することによって、オペレータによって範囲の拡大が実行されたことを呼び出し元に通知する。多くの場合、呼び出し後の `beg` をカーソルの移動先とする。|
+| `ble_keymap_vi_operator_index` | 空文字列。処理後のカーソルの移動先を設定する。空文字列のまま返すとカーソルは `beg` へ移動する。 |
+| `ble_keymap_vi_mark_active` | オペレータ呼び出し直前の `_ble_edit_mark_active` の値を保持する (`vi_xmap` からオペレータを呼び出すとき `_ble_edit_mark_active` は直前に解除されることに注意する)。 |
 | 配列 `sub_ranges` | `context=block` の時に定義される。矩形範囲を構成する各行の情報を持つ。|
 | `sub_x1`, `sub_x2` | `context=block` の時にに定義される。矩形範囲の左端と右端の列を持つ。|
 
-■説明書き途中■
+終了ステータス `0` は正常終了を表す。終了ステータス `1` はオペレータの操作が何らかの理由で失敗したことを表す。終了ステータス `148` を返したとき、続く既定動作は省略される。これは非同期に続きの処理を行いたいときに使う。省略される既定動作には以下が含まれる。非同期の続きの処理ではこれらを手動で呼び出す必要がある。
+
+- `ble/keymap:vi/mark/set-previous-edit-area` (`` `[`] `` の記録)
+- `ble/keymap:vi/repeat/record` (`.` の記録)
+- `ble/keymap:vi/adjust-command-mode` (様々な自動の状態遷移)
+
+それ以外の終了ステータスはオペレータの操作が、事前にオペレータの設計者が定義した理由で失敗したことを表す。
 
 ## 3.1 オペレータとマーク `` `[`] ``
-オペレータについては外側で自動的に編集範囲が検知されるので、自身で `ble/keymap:vi/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、文字列内容に変更は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定する。
+オペレータについては外側で自動的に編集範囲が検知されるので、自身で `ble/keymap:vi/mark/{set-previous,end}-edit-area` を呼び出す必要は基本的にない。但し、文字列内容に変更は起こらないが範囲を設定したい場合には `ble/keymap:vi/commit-edit-area` を明示的に呼び出す。例えば `ble/keymap:vi/operator:y` がこれにより編集範囲を設定する。
 
 ## 3.2 オペレータと繰り返しコマンド `.`
 既定でオペレータによる操作は繰り返しコマンドによる繰り返しの対象となる。もし、そのオペレータによる操作を繰り返しの対象として登録したくないときは、空の関数 `ble/keymap:vi/operator:MyOperator.record` を定義する。

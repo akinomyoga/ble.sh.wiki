@@ -1,5 +1,3 @@
-> **Note: Here functionalities in the branch [`support-vi-mode`](https://github.com/akinomyoga/ble.sh/tree/support-vi-mode) are explained. These functionalities are not yet in `master`.**
-
 # 1. Enabling vi/vim editing mode
 
 Vi/vim editing mode will be enabled by **one** of the following settings.

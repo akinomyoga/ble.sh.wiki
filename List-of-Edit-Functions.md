@@ -65,7 +65,7 @@
 - delete-region-or *editfunction**
 
 **Search**
-- isearch/accept
+- isearch/accept-line
 - isearch/backward
 - isearch/cancel
 - isearch/exit

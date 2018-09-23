@@ -24,7 +24,7 @@
 | `WIDGET` | キー入力により呼び出された編集関数の呼び出しに用いられたコマンド |
 | 配列 `KEYS` | `WIDGET` 呼び出しを引き起こしたキー(整数値)の列 |
 | `KEYMAP` | `WIDGET` 呼び出し時のキーマップ |
-| `_ble_decode_key__kmap` | 現在のキーマップ。編集関数内部での処理でキーマップが切り替わりうることに注意する。 |
+| `_ble_decode_keymap` | 現在のキーマップ。編集関数内部での処理でキーマップが切り替わりうることに注意する。 |
 | `_ble_edit_str` | 現在の編集内容 |
 | `_ble_edit_ind` | 現在のカーソルの位置 |
 | `_ble_edit_mark` | マーク(選択の端点) |
@@ -36,9 +36,9 @@
 
 ## 1.5 編集内容の変更
 編集内容の変更範囲 (dirty range) を追跡する必要があるので、編集内容 `_ble_edit_str` は直接変更してはならない。必ず、以下の何れかの関数を呼び出すことによって変更を行う。更に、変更に応じて `_ble_edit_mark` / `_ble_edit_ind` も範囲内に収まるように明示的に更新する必要がある。
-- `_ble_edit_str.replace beg end [ins [reason]]`
-- `_ble_edit_str.reset [ins [reason]]`
-- `_ble_edit_str.reset-and-check-dirty [ins [reason]]`
+- `ble-edit/content/replace beg end [ins [reason]]`
+- `ble-edit/content/reset [ins [reason]]`
+- `ble-edit/content/reset-and-check-dirty [ins [reason]]`
 
 ## 1.6 ユーザの入力を受け取りたい時
 標準入力から直接読み取ってはならない。`ble.sh` の中で既に標準入力から読み取って未だ処理されていない文字・キーがあるかもしれないからである。ユーザからの入力を読み取るためには、非同期の方法を用いる。
@@ -166,9 +166,9 @@ function ble/widget/MyJump {
  
 ## 2.6 (内部仕様)
 
-- `__before_command__` の内部で `ble/keymap:vi/repeat/record` は呼び出さない。`ble/keymap:vi/repeat/record` は、その編集が起こった原因となるコマンドを変数 `WIDGET` によって特定する。しかし、`__before_command__` は `WIDGET` 経由で呼び出されないので、誤った復元をしてしまうことになる。
+- `__before_widget__` の内部で `ble/keymap:vi/repeat/record` は呼び出さない。`ble/keymap:vi/repeat/record` は、その編集が起こった原因となるコマンドを変数 `WIDGET` によって特定する。しかし、`__before_widget__` は `WIDGET` 経由で呼び出されないので、誤った復元をしてしまうことになる。
 
-- `WIDGET` を編集関数本体の中で変更してはならない。これは同様に `.` で繰り返すための情報を破壊してしまうことになるからである。`__before_command__` 内部でコマンドを変更する目的で書き換えることは可能である。
+- `WIDGET` を編集関数本体の中で変更してはならない。これは同様に `.` で繰り返すための情報を破壊してしまうことになるからである。`__before_widget__` 内部でコマンドを変更する目的で書き換えることは可能である。
 
 # 3. vi/vim-mode のオペレータ
 

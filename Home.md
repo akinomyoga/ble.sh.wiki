@@ -1,5 +1,13 @@
-Welcome to the ble.sh wiki!
+Welcome to the `ble.sh` wiki!
 
-> ![hello](/akinomyoga/ble.sh/wiki/images/trial1.gif)
+- [Manual](説明書) (Japanese)
+- [How to make widgets](編集関数の作成) (Japanese)
+- [Vim editing mode](Vi-(Vim)-editing-mode)
 
-- [List of Edit Functions](List-of-Edit-Functions)
+# Demo animated GIF
+
+## ble-0.2
+> ![Demo 2](/akinomyoga/ble.sh/wiki/images/trial1.gif)
+
+## ble-0.1
+> ![Demo 1](/akinomyoga/ble.sh/wiki/images/demo.gif)

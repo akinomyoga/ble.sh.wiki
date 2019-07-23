@@ -545,13 +545,14 @@ Vim 編集モードの設定は `hook:keymap_vi_load` 経由で実行する必�
 ```bash
 # blerc (例)
 
-blehook keymap_vi_load+=my/vim-load-hook
-# ble-0.3以前
-# ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 function my/vim-load-hook {
   bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
   source "$_ble_base/lib/vim-surround.sh"
 }
+
+blehook/eval-after-load keymap_vi my/vim-load-hook
+# ble-0.3以前
+# ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
 ### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数)

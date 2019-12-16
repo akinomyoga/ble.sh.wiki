@@ -1,8 +1,9 @@
 #!/bin/bash
 
 function renumber {
-  local file=$1
-  awk '
+  local file=$1 chapter=${2:-1}
+  awk -v chapter="$chapter" '
+    BEGIN { v[1] = chapter - 1; }
     match($0, /^(#+)( [0-9.]+ )/, m) {
       depth = length(m[1]);
 
@@ -37,3 +38,8 @@ function renumber {
 }
 
 renumber 説明書.md
+renumber 説明書-::-描画.md 2
+renumber 説明書-::-キーバインディング.md 3
+renumber 説明書-::-Vim.md 6
+renumber 説明書-::-補完.md 7
+rm -f *.part

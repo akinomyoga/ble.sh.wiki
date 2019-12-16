@@ -38,8 +38,10 @@ function renumber {
 }
 
 renumber 説明書.md
-renumber 説明書-::-描画.md 2
-renumber 説明書-::-キーバインディング.md 3
-renumber 説明書-::-Vim.md 6
-renumber 説明書-::-補完.md 7
+renumber 説明書-§-描画.md 2
+renumber 説明書-§-キーバインディング.md 3
+renumber 説明書-§-編集.md 4
+renumber 説明書-§-Vim.md 6
+renumber 説明書-§-補完.md 7
+renumber 説明書-§-その他.md 8
 rm -f *.part

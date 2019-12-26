@@ -1,3 +1,5 @@
+[Home](Home)
+
 ### 説明書 / Manual (Japanese)
 
 1. [概要](説明書)

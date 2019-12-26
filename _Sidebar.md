@@ -1,4 +1,4 @@
-[Home](Home)
+### [ble.sh Wiki Home](Home)
 
 ### 説明書 / Manual (Japanese)
 

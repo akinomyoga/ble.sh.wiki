@@ -710,7 +710,12 @@ bleopt vim_surround_omap_bind=1
 ### 6.4.2 設定変数 `vim_surround_整数`
 ### 6.4.3 設定変数 `vim_surround_?`
 
-ToDo
+指定した文字に対応する囲み文字列を設定します。
+`vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。
+それ以外の `vim_surround_?` の形式を用いる時、文字 `?` に対する設定になります。
+設定値が CR (`$'\r'`) を含む時、最初の CR より前の部分が左囲み文字列として使われ、
+最初の CR より後の部分が右囲み文字列として使われます。
+設定値が CR を含まない時、その設定値がそのまま左右の共通の囲み文字列として使われます。
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
@@ -750,6 +755,6 @@ bleopt vim_arpeggio_timeoutlen=40
 ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 ```
 
-KEYS にはキーの組み合わせを指定します。`C-S-M-A-s-H-` 等の修飾子とキー二文字の組み合わせです。
-例えば KEYMAP に `jk` を指定した場合は <kbd>j</kbd> と <kbd>k</kbd> の二つのキーを同時に押した時の束縛を設定します。
-また KEYMAP に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。
+`KEYS` にはキーの組み合わせを指定します。`C-S-M-A-s-H-` 等の修飾子とキー二文字の組み合わせです。
+例えば `KEYS` に `jk` を指定した場合は <kbd>j</kbd> と <kbd>k</kbd> の二つのキーを同時に押した時の束縛を設定します。
+また `KEYS` に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。

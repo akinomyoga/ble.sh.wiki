@@ -10,25 +10,22 @@
 
 # 1. vi/Vim編集モードを有効にする
 
-次の方法の内**一つ**を用いてvi/Vim編集モードを有効にして下さい。
-
+次に挙げる方法の内、何れか一つを用いて Vi/Vim 編集モードを有効にしていただくことができます。
 
 ## `inputrc`設定
 
-`~/.inputrc`内
+`~/.inputrc` 内に以下を記述します。
 
 ```inputrc
 $if Bash
-
   set editing-mode vi
-
 $endif
 ```
 
 
-## `~/.bashrc`内で`set -o vi`を用いる
+## `~/.bashrc` 内で `set -o vi` を用いる
 
-他の方法として，`set -o vi`を`~/.bashrc`内で記述するというのもあります。
+或いは、`set -o vi` を `~/.bashrc` 内に記述することもできます。
 
 ```bash
 if [[ $- == *i* ]]; then # 対話セッション内か判定
@@ -37,9 +34,9 @@ fi
 ```
 
 
-## `~/.bashrc`内で`bind`を用いる
+## `~/.bashrc` 内で `bind` を用いる
 
-又は，次の設定によってもvi/Vimモードを有効にできます。
+又は、次の設定でも Vi/Vim 編集モードを有効にできます。
 
 ```bash
 if [[ $- == *i* ]]; then # 対話セッション内か判定
@@ -48,105 +45,114 @@ fi
 ```
 
 
-## `~/.bashrc`内で`ble.sh`設定を用いる
+## `~/.blerc` 内で `ble.sh` 設定を用いる
 
-`ble.sh`を読み込んだ後であれば，次の設定によってもまたvi/Vimモードを有効にできます。
-この設定は，これ以前の設定を全て上書きします。
-つまり`set -o emacs`といった設定等々は全て上書きされます。
+次の設定を `~/.blerc` に記述することでも Vi/Vim 編集モードを有効にできます。
+この設定は、これ以前に説明した方法による設定を全て上書きします。
+つまり `set -o emacs` といった設定等は全て上書きされます。
 
 ```bash
-if [[ $- == *i* ]]; then # 対話セッション内か判定
-
-  # ... ble.shを読み込んだ後で ...
-
-  bleopt default_keymap=vi
-fi
+bleopt default_keymap=vi
 ```
 
 
-# 2. `ESC`に対する待ち時間の設定
+# 2. <kbd>ESC</kbd> に対するタイムアウトの設定
 
-`ESC`に対する総待ち時間は，端末からBashへ向かう処理中全ての待ち時間を合計したものです。
-各待ち時間の設定を次に示します。
+<kbd>ESC</kbd> に対するタイムアウト時間は、端末からBashまでの経路の全てのタイムアウトを合計したものになります。
+各タイムアウトの設定を次に示します。
 
-## `stty`における待ち時間
+## `stty`におけるタイムアウト
 
-疑似端末の入力処理における待ち時間は`stty`を用いて制御します。
-普通，既定の待ち時間は`0`です。
-次の指令によって待ち時間を変更できます。
+擬似端末の入力処理におけるタイムアウトは `stty` コマンドで制御します。
+通常、既定のタイムアウトは `0` です。
+次のコマンドでタイムアウトを変更できます。
 指定は0.1秒単位です。
 
 ```bash
-# ~/.bashrc内
+# ~/.bashrc 内
 stty time 0
 ```
 
-## Bash-4.3における待ち時間
+## Bash 4.3におけるタイムアウト
 
-Bash-4.3以降においては，readline変数`keyseq-timeout`によってReadlineの待ち時間を設定できます。
-readline変数はファイル`~/.inputrc`において指定できます。
+Bash 4.3以降にでは、readline 変数 `keyseq-timeout` によって Readline のタイムアウトを設定できます。
+readline 変数はファイル `~/.inputrc` において指定できます。
 指定はミリ秒単位です。
 
 ```inputrc
-# ~/.inputrc内
+# ~/.inputrc 内
 $if Bash
   set keyseq-timeout 1
 $endif
 ```
 
-`~/.inputrc`内で指定する代わりに，`~/.bashrc`内でも次の指令を用いてreadline変数の値を変更できます。
+`~/.inputrc` 内で指定する代わりに、`~/.bashrc` 内でも次のコマンドを用いて readline 変数の値を変更できます。
 
 ```bash
-# ~/.bashrc内
+# ~/.bashrc 内
 bind 'set keyseq-timeout 1'
 ```
 
 
-## GNU Screenにおける待ち時間
+## GNU Screen におけるタイムアウト
 
-端末多重化装置 (terminal multiplexer) を用いている場合，その端末多重化装置にも待ち時間が設定されています。
-GNU Screen用の待ち時間は，`~/.screenrc`において次のように設定できます。
+端末多重化ソフトウェア (terminal multiplexer) を用いている場合、その端末多重化ソフトウェアにもタイムアウトがあります。
+GNU Screen のタイムアウトは、`~/.screenrc` で次のように設定できます。
 指定はミリ秒単位です。
-加えて，エスケープ文字で始まるキー束縛を`bindkey -t`によって定義しないでください，というのも`-t`オプションはエスケープ文字の待ち時間を無効にしてしまうからです。
+この時、エスケープ文字で始まるキー束縛を `bindkey -t` によって定義しないようにご注意ください。
+`-t` オプションを使用するとエスケープ文字のタイムアウトが無効になるためです。
 
 ```sh
-# ~/.screenrc内
+# ~/.screenrc 内
 maptimeout 1
 ```
 
 
-## Tmuxの待ち時間
-Tmux向けの待ち時間は`~/.tmux.conf`において設定できます。
+## Tmuxのタイムアウト
+Tmuxのタイムアウトは `~/.tmux.conf` で設定できます。
 指定はミリ秒単位です。
 
 ```sh
-# ~/.tmux.conf内
+# ~/.tmux.conf 内
 set -sg escape-time 1
 ```
 
 
-# 3. 設定可能事項
+# 3. お好み設定例
+
+Vi/Vim 編集モードの設定は `keymap_vi_load` フックを通して登録します。以下の様に記述してください。
+
+```bash
+# blerc
+
+function blerc/kyemap-vi-load-hook {
+
+  # Vi/Vim 編集モードの設定はここに書く
+
+}
+blehook/eval-after-load keymap_vi_load blerc/kyemap-vi-load-hook
+```
 
 ## ノーマルモードに対するモード名表示
 
-Vi/Vimモードにおいては，**`-- INSERT --`**（挿入モードに対して）**`~`**（ノーマルモードに対して）といったモード名が表示されます。
-`keymap_vi_nmap_name`オプションによって，ノーマルモードに対するモード名を変更できます。
+Vi/Vim 編集モードでは、**`-- INSERT --`**（挿入モードの時）**`~`**（ノーマルモードの時）といったモード名が表示されます。
+`keymap_vi_nmap_name`オプションによって、ノーマルモードに対するモード名を変更できます。
 
 ```bash
-bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
+bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'
 ```
 
-ノーマルモードにおいてモード名を表示したくない場合，前の代わりに次のように設定して下さい。
+ノーマルモードにおいてモード名を表示したくない場合は、代わりに次のように設定して下さい。
 
 ```bash
-bleopt keymap_vi_nmap_name:=
+bleopt keymap_vi_nmap_name=
 ```
 
 
 ## 各モードに対するカーソル形状
 
-各モードに移行した際に送られる制御シーケンスを`term_vi_?map`bleopt変数で指定できます。
-例えば，`DECSCUSR`に幾らか対応している端末を使用している場合，次のように設定することでモード毎にカーソル形状が切り替わるようにできます。
+各モードに移行した際に送られる制御シーケンスを設定変数 `term_vi_?map` で指定できます。
+例えば、`DECSCUSR`に幾らか対応している端末を使用している場合、次のように設定することでモード毎にカーソル形状が切り替わるようにできます。
 
 ```bash
 bleopt keymap_vi_nmap_cursor:=2
@@ -156,44 +162,45 @@ bleopt keymap_vi_xmap_cursor:=2
 bleopt keymap_vi_cmap_cursor:=0
 ```
 
-端末が`Ss`要素に実際は対応している場合（`terminfo`には表示されません），次のようにして`ble.sh`の端末情報を直接に書き換えられます。
+`terminfo` の項目 `Ss` に登録されていなくても、実際には端末が制御機能 <kbd>DECSCUSR</kbd> に対応していることもあります。
+その場合、次のように `ble.sh` の端末情報を上書きしてカーソル形状を有効にすることができます。
 
 ```bash
 _ble_term_Ss=$'\e[@1 q'
 ```
 
 
-## 【挿入モード】`SP`:  多機能空白 / 空白を挿入する
+## 【挿入モード】<kbd>SP</kbd>:  多機能空白 vs 単純空白挿入
 
-`SP`へは既定で`magic-space`が割り当てられており，空白を挿入する前に履歴展開が実行されます。
-履歴展開なしに単に空白を挿入したい場合は，次の設定を追加してください。
+<kbd>SP</kbd>へは既定で`magic-space`が割り当てられており、空白を挿入する前に履歴展開が実行されます。
+履歴展開なしに単に空白を挿入したい場合は、次の設定を追加してください。
 
 ```bash
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
 
-## 【挿入モード】`C-k`: 前方行削除 / ダイグラフ
+## 【挿入モード】<kbd>C-k</kbd>: 前方行削除 vs ダイグラフ
 
-`C-k`は既定で`kill-forward-line`に割り当てられています。
-`<C-k>{文字1}{文字2}`のようにダイグラフを入力したい場合は，次の設定を追加してください。
+<kbd>C-k</kbd>には既定で`kill-forward-line`が割り当てられています。
+`<C-k>{文字1}{文字2}` としてダイグラフを入力したい場合は、次の設定を追加してください。
 
 ```bash
 ble-bind -m vi_imap -f 'C-k' 'vi_imap/insert-digraph'
 ```
 
 
-## 【挿入モード】`C-o`: 単コマンドモード / 実行・後次
+## 【挿入モード】<kbd>C-o</kbd>: 挿入ノーマルモード vs 実行&次の履歴項目
 
-`C-o`は既定で`vi_imap/single-command-mode`に割り当てられています。
-`C-o`を押下することで現在の指令行を実行し，次の履歴項目を読み込みたい場合，次の設定を追加してください。
+<kbd>C-o</kbd>は既定で`vi_imap/single-command-mode`に割り当てられています。
+<kbd>C-o</kbd>により現在の編集内容を実行した後に次の履歴項目を読み込みたい場合、次の設定を追加してください。
 
 
 ```bash
 ble-bind -m vi_imap -f 'C-o' 'accept-and-next'
 ```
 
-あるいは，`C-o`の替わりに`C-@`を`accept-and-next`に束縛するほうがいいかも知れません。
+または、<kbd>C-o</kbd>の替わりに<kbd>C-@</kbd>を`accept-and-next`に束縛していただくことも可能です。
 
 ```bash
 ble-bind -m vi_imap -f 'C-@' 'accept-and-next'
@@ -202,27 +209,30 @@ ble-bind -m vi_imap -f 'C-@' 'accept-and-next'
 
 ## `surround.vim`
 
-`ble.sh`の機能は一部[github.com:tpope/vim-surround](https://github.com/tpope/vim-surround)に由来しています。
-`surround.vim`由来の機能を用いるには`ble.sh`を読み込んだ後に次行を追加します。
+[github.com:tpope/vim-surround](https://github.com/tpope/vim-surround) に由来する一部の機能もお使いいただけます。
+これらを利用するためには `~/.blerc` の `keymap_vi_load` フックで以下の設定を追加します。
 
 ```bash
-source "$_ble_base/lib/vim-surround.sh"
+# keymap_vi_load フック内
+source "$_ble_base/lib/vim-surround.sh"'
 ```
 
-現在，`ys`, `yss`, `yS`, `ySS`, `cs`, `ds`, `vS`, `vgS`にのみ対応しています。
+現在、`ys`, `yss`, `yS`, `ySS`, `cs`, `ds`, `vS`, `vgS` にのみ対応しています。
 
-`vim-surround.sh`実装では，
-`bleopt`変数と共に用いることで，`ys`・`cs`の束縛に対する括弧の種類を変更できます。
+この実装 `vim-surround.sh` では、
+束縛 `ys`・`cs` で挿入される括弧(囲み文字列)の種類を ble 設定変数によって変更できます。
 設定例を次に示します。
 
 ```bash
-bleopt vim_surround_45:=$'$( \r )' # ysiw-に対して
-bleopt vim_surround_61:=$'$(( \r ))' # ysiw=に対して
-bleopt vim_surround_q:=\' # ysiwqに対して
-bleopt vim_surround_Q:=\" # ysiwQに対して
+# keymap_vi_load フック内
+bleopt vim_surround_45:=$'$( \r )' # ysiw- に対して
+bleopt vim_surround_61:=$'$(( \r ))' # ysiw= に対して
+bleopt vim_surround_q:=\' # ysiwq に対して
+bleopt vim_surround_Q:=\" # ysiwQ に対して
 ```
 
-`vim_surround_〈数字〉`形式のble設定変数によって，〔`ysiw`等に続く〕十進記数された`〈数字〉`番号のUnicode文字として束縛できます。
-`vim_surround_〈英字〉`形式のble設定変数によって，〔`ysiw`等に続く〕`〈英字〉`文字として束縛できます。
-値に`CR`（Bashスクリプト中では`$'\r'`）が含まれる場合，当値は最初に出現する`CR`を境に二分割され，
-それぞれが左右の囲み文字に用いられます。
+これらの変数によって、`ysiw`等に続いて入力する文字に対応する囲み文字列を設定します。
+`vim_surround_〈数字〉` の形式の設定変数は、十進表記のUnicode番号 `〈数字〉` で指定される文字に対する設定です。
+`vim_surround_〈英字〉` の形式の設定変数は、文字 `〈英字〉` に対する設定です。
+値に <kbd>CR</kbd>（Bashスクリプト中では`$'\r'` で指定できます）が含まれる場合、当値は最初に出現する<kbd>CR</kbd>を境に二分割され、それぞれが左右の囲み文字列に用いられます。
+値に <kbd>CR</kbd> が含まれない場合は、この値がそのまま共通の左右の囲み文字列として使われます。

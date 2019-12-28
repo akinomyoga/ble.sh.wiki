@@ -72,6 +72,23 @@ Emacs 編集モードは基本的に「4. コマンドライン編集」で説�
 | <kbd>C-x C-v</kbd>             | `display-shell-version` | 現在のシェルバージョンを表示 |
 | <kbd>C-z</kbd>, <kbd>M-z</kbd> | (command) `fg`          | 一時停止中のジョブを再開     |
 
+## 5.3 Emacs 編集モード特有の設定
+
+Emacs 編集モード特有の設定は hook `keymap_emacs_load` 経由で実行する必要があります。
+
+```bash
+# blerc (例)
+
+function my/emacs-load-hook {
+  # Emacs 編集モード特有の設定
+  ...
+}
+
+blehook/eval-after-load keymap_emacs my/emacs-load-hook
+# ble-0.3以前
+# ble/array#push _ble_keymap_emacs_load_hook my/emacs-load-hook
+```
+
 ----
 説明書 [[§1 概要](説明書)
 | [§2 描画](説明書-§2-描画)

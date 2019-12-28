@@ -549,7 +549,7 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 ## 6.3 Vim 編集モードの設定
 
-Vim 編集モードの設定は `hook:keymap_vi_load` 経由で実行する必要があります。
+Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行する必要があります。
 
 ```bash
 # blerc (例)

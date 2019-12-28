@@ -1,6 +1,6 @@
 ### [ble.sh Wiki Home](Home)
 
-- [Setup Vim mode](Vi-(Vim)-editing-mode)
+- [[Setup Vim mode|Vi-(Vim)-editing-mode]] / [[Vimモードを設定する|Vi (Vim) 編集モード]]
 - [[Q&A]] (English) / [[よくある質問]]（日本語）
 - [Recipes](Recipes)
 

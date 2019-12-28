@@ -129,21 +129,21 @@ If your terminal actually supports `Ss` entry although it's not shown in `termin
 _ble_term_Ss=$'\e[@1 q'
 ```
 
-## (Insert mode) <kbd>SP</kbd>: magic-space / insert space
-The default mapping of <kbd>SP</kbd> is `magic-space` which performs history expansion before inserting a space. If you want to have just a space without history expansion, please add the following setting.
+## (Insert mode) `SP`: magic-space / insert space
+The default mapping of <kbd>SP</kbd> is `magic-space` which performs history and sabbrev expansion before inserting a space. If you want to have just a space without expansions, please add the following setting.
 
 ```bash
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
-## (Insert mode) <kbd>C-k</kbd>: kill-forward-line / digraphs
+## (Insert mode) `C-k`: kill-forward-line / digraphs
 The default mapping of <kbd>C-k</kbd> is `kill-forward-line`. If you want to input digraphs with `<C-k>{char1}{char2}`, please add the following setting:
 
 ```bash
 ble-bind -m vi_imap -f 'C-k' 'vi_imap/insert-digraph'
 ```
 
-## (Insert mode) <kbd>C-o</kbd>: single-command-mode / accept-and-next
+## (Insert mode) `C-o`: single-command-mode / accept-and-next
 
 The default mapping of <kbd>C-o</kbd> is `vi_imap/single-command-mode`. If you want to execute the current command line and load the next history entry with <kbd>C-o</kbd>, please add the following setting:
 

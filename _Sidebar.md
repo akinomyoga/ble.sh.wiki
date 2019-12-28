@@ -1,5 +1,8 @@
 ### [ble.sh Wiki Home](Home)
 
+- [Q&A](Q&A)
+- [Setup Vim mode](Vi-(Vim)-editing-mode)
+
 ### 説明書 / Manual (Japanese)
 
 1. [概要](説明書)
@@ -11,8 +14,6 @@
 7. [補完](説明書-§7-補完)
 8. [その他](説明書-§8-その他)
 
-
 ### 他項目 / Other materials
 
 - [編集関数の作成](編集関数の作成) (Japanese)
-- [Vim editing mode](Vi-(Vim)-editing-mode)

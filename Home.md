@@ -1,4 +1,9 @@
-# 説明書 - Manual (Japanese)
+# 入門 / Guide (English)
+
+- [Q&A](Q&A)
+- [Setup guide for Vim editing mode](Vi-(Vim)-editing-mode)
+
+# 説明書 / Manual (Japanese)
 
 1. [概要](説明書)
 2. [描画設定](説明書-§2-描画)
@@ -9,12 +14,11 @@
 7. [補完](説明書-§7-補完)
 8. [その他](説明書-§8-その他)
 
-# Other materials
+# 資料 / Other materials
 
-- [How to make widgets](編集関数の作成) (Japanese)
-- [Vim editing mode](Vi-(Vim)-editing-mode)
+- [編集関数の作成](編集関数の作成) (Japanese)
 
-# Demo (animated GIF)
+# デモ / Demonstration (animated GIF)
 
 ## ble-0.2
 > ![Demo 2](/akinomyoga/ble.sh/wiki/images/trial1.gif)

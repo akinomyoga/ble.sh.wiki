@@ -1,3 +1,4 @@
+[ [[日本語|逆引きレシピ]] | **English** ]
 
 ## R1. Insert date through sabbrev `\date`
 ```bash
@@ -155,3 +156,6 @@ function ble-edit/prompt/backslash:X {
 bleopt rps1='\X'
 #bleopt rps1_transient=1
 ```
+
+---
+[ [[日本語|逆引きレシピ]] | **English** ]

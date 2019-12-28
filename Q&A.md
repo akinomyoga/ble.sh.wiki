@@ -1,3 +1,5 @@
+[ [[日本語|質問と回答]] | **English** ]
+
 ## Q1. Can I import filename highlighting settings from `LS_COLORS`?
 ```bash
 # blerc
@@ -125,3 +127,6 @@ By default, `ble.sh` outputs a line like `[ble: exit ???]` after the command wit
 To turn off this behavior, you can set empty string to the ble option `exec_errexit_mark`.
 
 Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh#comment2288342_1512656)
+
+---
+[ [[日本語|質問と回答]] | **English** ]

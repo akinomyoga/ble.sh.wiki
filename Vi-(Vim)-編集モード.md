@@ -1,14 +1,6 @@
-<div align="right">
-<details>
-<summary
-  title="Click to expand and select listed language."
->💬</summary>
-  <b>日本語</b>
-  ❙
-  <a href="Vi-(Vim)-editing-mode" title="Read this document in English">English</a>
-</details></div>
+[ **日本語** | [[English|Vi-(Vim)-editing-mode]] ]
 
-# 1. vi/Vim編集モードを有効にする
+# 1. Vi/Vim編集モードを有効にする
 
 次に挙げる方法の内、何れか一つを用いて Vi/Vim 編集モードを有効にしていただくことができます。
 
@@ -56,7 +48,7 @@ bleopt default_keymap=vi
 ```
 
 
-# 2. <kbd>ESC</kbd> に対するタイムアウトの設定
+# 2. `ESC` に対するタイムアウトの設定
 
 <kbd>ESC</kbd> に対するタイムアウト時間は、端末からBashまでの経路の全てのタイムアウトを合計したものになります。
 各タイムアウトの設定を次に示します。
@@ -236,3 +228,6 @@ bleopt vim_surround_Q:=\" # ysiwQ に対して
 `vim_surround_〈英字〉` の形式の設定変数は、文字 `〈英字〉` に対する設定です。
 値に <kbd>CR</kbd>（Bashスクリプト中では`$'\r'` で指定できます）が含まれる場合、当値は最初に出現する<kbd>CR</kbd>を境に二分割され、それぞれが左右の囲み文字列に用いられます。
 値に <kbd>CR</kbd> が含まれない場合は、この値がそのまま共通の左右の囲み文字列として使われます。
+
+----
+[ **日本語** | [[English|Vi-(Vim)-editing-mode]] ]

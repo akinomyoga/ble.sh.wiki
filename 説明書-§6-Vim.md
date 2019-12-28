@@ -1,3 +1,4 @@
+[ **日本語** | [English](Manual-§6-Vim-Mode) ] ≫     
 説明書 [[§1 概要](説明書)
 | [§2 描画](説明書-§2-描画)
 | [§3 束縛](説明書-§3-キーバインディング)
@@ -768,6 +769,7 @@ ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 また `KEYS` に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。
 
 ----
+[ **日本語** | [English](Manual-§6-Vim-Mode) ] ≫     
 説明書 [[§1 概要](説明書)
 | [§2 描画](説明書-§2-描画)
 | [§3 束縛](説明書-§3-キーバインディング)

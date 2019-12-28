@@ -1,3 +1,5 @@
+[ [[日本語|Vi-(Vim)-編集モード]] | **English** ]
+
 # 1. Enabling vi/vim editing mode
 
 Vi/vim editing mode will be enabled by **one** of the following settings.
@@ -37,7 +39,7 @@ The following setting in `~/.blerc` also enables the vi/vim mode. This setting o
 bleopt default_keymap=vi
 ```
 
-# 2. Setting timeout for <kbd>ESC</kbd>
+# 2. Setting timeout for `ESC`
 
 The total timeout for <kbd>ESC</kbd> is the sum of all the timeouts on the route from your terminal to Bash. Each timeout can be configured as shown here:
 
@@ -180,3 +182,5 @@ bleopt vim_surround_Q:=\" # for ysiwQ
 
 The variables of the form `vim_surround_{number}` is the setting for the Unicode character `{number}` specified in decimal. The variables of the form `vim_surround_{alpha}` is the setting for the character `{alpha}`. The form `vim_surround_{alpha}` is selected if both forms are defined for a character. If the value contains <kbd>CR</kbd> (`$'\r'` in bash scripts), the value is split into two parts with the first <kbd>CR</kbd>; the first and second part is used for the left and right enclosing delimiters, respectively. If the value does not contain <kbd>CR</kbd>, the value is directly used for both of the left and right delimiters.
 
+----
+[ [[日本語|Vi-(Vim)-編集モード]] | **English** ]

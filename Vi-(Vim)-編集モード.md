@@ -122,7 +122,7 @@ function blerc/kyemap-vi-load-hook {
   # Vi/Vim 編集モードの設定はここに書く
 
 }
-blehook/eval-after-load keymap_vi_load blerc/kyemap-vi-load-hook
+blehook/eval-after-load keymap_vi blerc/kyemap-vi-load-hook
 ```
 
 ## ノーマルモードに対するモード名表示

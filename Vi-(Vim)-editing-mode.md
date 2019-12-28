@@ -96,7 +96,7 @@ function blerc/vim-mode-hook {
   # Write your settings for vi/vim mode here
 
 }
-blehook/eval-after-load keymap_vi_load blerc/vim-mode-hook
+blehook/eval-after-load keymap_vi blerc/vim-mode-hook
 ```
 
 ## Mode name for the normal mode

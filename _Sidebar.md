@@ -1,7 +1,7 @@
 ### [ble.sh Wiki Home](Home)
 
 - [[Vimモードの導入|Vi (Vim) 編集モード]] / [[Setup Vim mode|Vi-(Vim)-editing-mode]]
-- [[質問と回答|よくある質問]] / [Q&A](Q&A)
+- [[質問と回答]] / [Q&A](Q&A)
 - [[逆引きレシピ]] / [[Recipes]]
 
 ### 説明書 / Manual

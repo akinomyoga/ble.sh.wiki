@@ -9,6 +9,8 @@ function blerc/define-sabbrev-date {
 blehook/eval-after-load complete blerc/define-sabbrev-date
 ```
 
+![sabbrev \date](images/recipe-sabbrev-date.gif)
+
 ## R2. Insert git branch name from menu through sabbrev `\branch`
 ```bash
 # blerc
@@ -21,6 +23,7 @@ function blerc/define-sabbrev-branch {
 }
 blehook/eval-after-load complete blerc/define-sabbrev-branch
 ```
+![sabbrev \date](images/recipe-sabbrev-branch.gif)
 
 ## R3. Insert git commit ID from menu through sabbrev `\commit`
 ```bash
@@ -48,6 +51,7 @@ function blerc/define-sabbrev-commit {
 }
 blehook/eval-after-load complete blerc/define-sabbrev-commit
 ```
+![sabbrev \date](images/recipe-sabbrev-commit.gif)
 
 ## R4. Show current git branch information in right prompt
 ```bash

@@ -1,0 +1,153 @@
+
+## R1. Insert date through sabbrev `\date`
+```bash
+# blerc
+
+function blerc/define-sabbrev-date {
+  ble-sabbrev -m '\date'='ble/util/assign COMPREPLY "date +%F"'
+}
+blehook/eval-after-load complete blerc/define-sabbrev-date
+```
+
+## R2. Insert git branch name from menu through sabbrev `\branch`
+```bash
+# blerc
+
+function blerc/define-sabbrev-branch {
+  function blerc/sabbrev-git-branch {
+    ble/util/assign-array COMPREPLY "git branch | sed 's/^\*\{0,1\}[[:space:]]*//'" 2>/dev/null
+  }
+  ble-sabbrev -m '\branch'=blerc/sabbrev-git-branch
+}
+blehook/eval-after-load complete blerc/define-sabbrev-branch
+```
+
+## R3. Insert git commit ID from menu through sabbrev `\commit`
+```bash
+# blerc
+
+function blerc/define-sabbrev-commit {
+  ble/color/defface blerc_git_commit_id fg=navy
+  ble/complete/action/inherit-from blerc_git_commit_id word
+  function ble/complete/action:blerc_git_commit_id/init-menu-item {
+    ble/color/face2g blerc_git_commit_id
+  }
+  function blerc/sabbrev-git-commit {
+    bleopt sabbrev_menu_style=desc-raw
+    bleopt sabbrev_menu_opts=enter_menu
+
+    local format=$'%h \e[1;32m(%ar)\e[m %s - \e[4m%an\e[m\e[1;33m%d\e[m'
+    local arr; ble/util/assign-array arr 'git log --pretty=format:"$format"' &>/dev/null
+    local line hash subject
+    for line in "${arr[@]}"; do
+      builtin read hash subject <<< "$line"
+      ble/complete/cand/yield blerc_git_commit_id "$hash" "$subject"
+    done
+  }
+  ble-sabbrev -m '\commit'='blerc/sabbrev-git-commit'
+}
+blehook/eval-after-load complete blerc/define-sabbrev-commit
+```
+
+## R4. Show current git branch information in right prompt
+```bash
+# blerc
+
+_blerc_prompt_git_vars=(git_base)
+
+function blerc/prompt/git/initialize {
+  type git &>/dev/null || return 1
+  local path=$PWD
+  while
+    if [[ -f $path/.git/HEAD ]]; then
+      git_base=$path
+      return 0
+    fi
+    [[ $path == */* ]]
+  do path=${path%/*}; done
+  return 1
+}
+function blerc/prompt/git/get-head-information {
+  branch= hash=
+
+  local head_file=$git_base/.git/HEAD
+  [[ -s $head_file ]] || return
+  local content; ble/util/mapfile content < "$head_file"
+
+  if [[ $content == *'ref: refs/heads/'* ]]; then
+    branch=${content#*refs/heads/}
+
+    local branch_file=$git_base/.git/refs/heads/$branch
+    [[ -s $branch_file ]] || return
+    local content; ble/util/mapfile content < "$branch_file"
+  fi
+
+  [[ ! ${content//[0-9a-fA-F]} ]] && hash=$content
+  return 0
+}
+function blerc/prompt/git/get-tag-name {
+  tag=
+  local hash=$1; [[ $hash ]] || return 1
+
+  local file tagsdir=$git_base/.git/refs/tags hash1
+  local files ret; ble/util/eval-pathname-expansion '"$tagsdir"/*'; files=("${ret[@]}")
+  for file in "${files[@]}"; do
+    local tag1=${file#$tagsdir/}
+    [[ -s $file ]] || continue
+    ble/util/mapfile hash1 < "$file"
+    if [[ $hash1 == "$hash" ]]; then
+      tag=$tag1
+      return
+    fi
+  done
+}
+function blerc/prompt/git/describe-head {
+  ret=
+
+  local hash branch
+  blerc/prompt/git/get-head-information
+  if [[ $branch ]]; then
+    local sgr=$'\e[1;34m' sgr0=$'\e[m'
+    ret=$sgr$branch$sgr0
+    [[ $hash ]] && ret="$ret (${hash::7})"
+    return
+  fi
+
+  local DETACHED=$'\e[91mDETACHED\e[m'
+
+  local tag
+  blerc/prompt/git/get-tag-name "$hash"
+  if [[ $ret ]]; then
+    local sgr=$'\e[1;32m' sgr0=$'\e[m'
+    ret=$sgr$tag$sgr0
+    [[ $hash ]] && ret="$ret ${hash::7}"
+    ret="$DETACHED ($ret)"
+    return
+  fi
+
+  if [[ $hash ]]; then
+    ret="$DETACHED (${hash::7})"
+    return
+  fi
+
+  ret=$'\e[91mUNKNOWN\e[m'
+}
+
+function ble-edit/prompt/backslash:X {
+  local "${_blerc_prompt_git_vars[@]}"
+  if blerc/prompt/git/initialize; then
+    local sgr=$'\e[1m' sgr0=$'\e[m'
+    local name=$sgr${git_base##*?/}$sgr0
+    local ret; blerc/prompt/git/describe-head; local branch=$ret
+    ble-edit/prompt/print "$name $branch"
+    [[ $PWD == "$git_base"/?* ]] &&
+      ble-edit/prompt/print " /${PWD#$git_base/}"
+  else
+    ble-edit/prompt/process-prompt-string '\w'
+  fi
+
+  return 0
+}
+bleopt rps1='\X'
+#bleopt rps1_transient=1
+```

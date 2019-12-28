@@ -1,7 +1,8 @@
 # 入門 / Guide (English)
 
-- [Q&A](Q&A)
 - [Setup guide for Vim editing mode](Vi-(Vim)-editing-mode)
+- [Q&A](Q&A)
+- [Recipes](Recipes)
 
 # 説明書 / Manual (Japanese)
 

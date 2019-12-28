@@ -1,7 +1,8 @@
 ### [ble.sh Wiki Home](Home)
 
-- [Q&A](Q&A)
 - [Setup Vim mode](Vi-(Vim)-editing-mode)
+- [Q&A](Q&A)
+- [Recipes](Recipes)
 
 ### 説明書 / Manual (Japanese)
 

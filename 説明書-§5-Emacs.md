@@ -1,4 +1,4 @@
-[ **日本語** | [English](Manual-§5-Emacs-Mode) ] ≫   
+[ **日本語** | [English](Manual-§5-Emacs-Mode) ] ≫
 説明書 [[§1 概要](説明書)
 | [§2 描画](説明書-§2-描画)
 | [§3 束縛](説明書-§3-キーバインディング)
@@ -91,7 +91,7 @@ blehook/eval-after-load keymap_emacs my/emacs-load-hook
 ```
 
 ----
-[ **日本語** | [English](Manual-§5-Emacs-Mode) ] ≫   
+[ **日本語** | [English](Manual-§5-Emacs-Mode) ] ≫
 説明書 [[§1 概要](説明書)
 | [§2 描画](説明書-§2-描画)
 | [§3 束縛](説明書-§3-キーバインディング)

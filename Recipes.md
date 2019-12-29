@@ -54,7 +54,7 @@ blehook/eval-after-load complete blerc/define-sabbrev-commit
 ```
 ![sabbrev \date](/akinomyoga/ble.sh/wiki/images/recipe-sabbrev-commit.gif)
 
-## R4. Show current git branch information in right prompt
+## R4. Show current working directory and git branch in right prompt
 ```bash
 # blerc
 

@@ -8,6 +8,7 @@ This is documents for `ble.sh` version 0.4.
 
 # 入門 / Guide
 
+- [日本語 README](https://github.com/akinomyoga/ble.sh/blob/master/README-ja_JP.md) / [README](https://github.com/akinomyoga/ble.sh/blob/master/README.md)
 - [[Vimモードの導入|Vi (Vim) 編集モード]] / [[Setup guide for Vim mode|Vi-(Vim)-editing-mode]]
 - [[質問と回答]] / [Q&A](Q&A)
 - [[逆引きレシピ]] / [[Recipes]]

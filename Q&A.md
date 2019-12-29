@@ -66,7 +66,7 @@ blehook/eval-after-load keymap_vi '
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31)
 
 
-## Q7. How to edit a command line in vim (like <kbd>v</kbd> in default Bash `vi-command` map)?
+## Q7. How to edit a command line in vim (like `v` in default Bash `vi-command` map)?
 ```bash
 # blerc
 

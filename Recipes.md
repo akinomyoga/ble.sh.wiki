@@ -156,6 +156,7 @@ function ble-edit/prompt/backslash:X {
 bleopt rps1='\X'
 #bleopt rps1_transient=1
 ```
+![rps1](/akinomyoga/ble.sh/wiki/images/recipe-rps1.gif)
 
 ---
 [ [[日本語|逆引きレシピ]] | **English** ]

@@ -1,3 +1,11 @@
+# ble.sh ―Bash Line Editor―
+
+`ble.sh` is a Bash configuration for interactive sessions
+which comes with bash syntax highlighting, auto suggestions,
+vim modes, and many powerful features.
+
+This is documents for `ble.sh` version 0.4.
+
 # 入門 / Guide
 
 - [[Vimモードの導入|Vi (Vim) 編集モード]] / [[Setup guide for Vim mode|Vi-(Vim)-editing-mode]]

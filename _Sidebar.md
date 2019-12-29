@@ -6,7 +6,7 @@
 
 ### 説明書 / Manual
 
-1. [[概要|説明書]] / [[Intro|Manual-§1-Introduction]]
+1. [[基本|説明書-§1-基本]] / [[Intro|Manual-§1-Introduction]]
 2. [[描画設定|説明書-§2-描画]] / [[Graphics|Manual-§2-Graphics]]
 3. [[キー束縛|説明書-§3-キーバインディング]] / [[Key Binding|Manual-§3-Key-Binding]]
 4. [[行編集|説明書-§4-編集]] / [[Editing|Manual-§4-Editing]]

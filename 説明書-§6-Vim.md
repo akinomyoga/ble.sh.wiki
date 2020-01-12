@@ -565,7 +565,7 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数)
+### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -590,7 +590,7 @@ bleopt keymap_vi_xmap_cursor=2
 これらの設定変数は各モードにおけるカーソルの形状を制御します。
 設定変数 `term_cursor_external` と同様の指定方法です。
 
-### 6.3.2  設定変数 `term_vi_?map`
+### 6.3.2  設定変数 `term_vi_?map` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -606,7 +606,7 @@ bleopt term_vi_xmap=
 
 これらの設定変数は各モードに入った時に端末に送信するシーケンスを設定します。
 
-### 6.3.3 設定変数 `keymap_vi_keymodel`
+### 6.3.3 設定変数 `keymap_vi_keymodel` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -620,7 +620,7 @@ bleopt keymap_vi_keymodel=
 単語 `stopsel` が含まれている時、
 選択モードの移動コマンドで選択モードを抜けます。
 
-### 6.3.4 設定変数 `keymap_vi_macro_depth`
+### 6.3.4 設定変数 `keymap_vi_macro_depth` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -631,7 +631,7 @@ bleopt keymap_vi_macro_depth=64
 
 キーボードマクロ再生の再帰の深さの上限を指定します。
 
-### 6.3.5 設定変数 `keymap_vi_nmap_name`
+### 6.3.5 設定変数 `keymap_vi_nmap_name` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -657,7 +657,7 @@ bleopt keymap_vi_nmap_name=
 bleopt keymap_vi_nmap_name=
 ```
 
-### 6.3.6 設定変数 `keymap_vi_operatorfunc`
+### 6.3.6 設定変数 `keymap_vi_operatorfunc` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -670,7 +670,7 @@ bleopt keymap_vi_operatorfunc=
 関数 `ble/keymap:vi/operator:$value` (`$value` はこの変数に指定された値)
 がオペレータの実装として使用されます。
 
-### 6.3.7 設定変数 `keymap_vi_search_match_current` (空/非空)
+### 6.3.7 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -683,7 +683,7 @@ bleopt keymap_vi_search_match_current=
 現在のカーソルの下にある単語に一致します。
 空文字列が設定されている時は `vim` の振る舞いに倣います。
 
-### 6.3.8 設定変数 `keymap_vi_imap_undo`
+### 6.3.8 設定変数 `keymap_vi_imap_undo` (v0.3)
 
 `undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
 
@@ -717,7 +717,7 @@ bleopt vim_surround_omap_bind=1
 取り敢えず <kbd>y</kbd>, <kbd>d</kbd>, <kbd>c</kbd> に於いてオペレータ待機モードに入り、
 オペレータ待機モードの <kbd>s</kbd>, <kbd>S</kbd> で各オペレータに委譲を行います。
 
-### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?`
+### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)
 
 指定した文字に対応する囲み文字列を設定します。
 `vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。

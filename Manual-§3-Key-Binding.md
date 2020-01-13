@@ -134,57 +134,58 @@ For example, the <i>kspecs</i> "<kbd>C-x C-r</kbd>" means the inputs of "Control
 
 ## 3.2 Widget (<i>widget</i>)
 
-`ble.sh` ではユーザの入力操作に対する処理は全て編集関数 (<i>widget</i>) を実行する事によって実施されます。
-各編集関数には名前があり、`ble/widget/編集関数名` というシェル関数として実装されます。
-個別の編集関数については後の関連する項目の中で説明します。
-新しい編集関数の開発方法は "[[編集関数の作成]]" を参照して下さい。
+In `ble.sh`, every user inputs are eventually handled by executing corresponding <i>widget</i>s.
+Each widget has a name and implemented as a shell function `ble/widget/WidgetName` where `WidgetName` is the name of the widget.
+Each widget will be explained in related sections.
+If you want to design your own widgets, please see also "[[Design widgets|Devel-§-Design-Widgets]]".
 
 ## 3.3 Keymap (<i>keymap</i>)
 
-キーマップとはどのキー入力 <i>kspecs</i> に対してどの編集関数が呼ばれるかを設定する表で、モード毎にキーマップが存在します。
-各キーマップには名前が存在し、名前はCの識別子と同じ形式でなければなりません。
-以下は基本的なキーマップの一覧です。
+Keymap is a dictionary containing the mapping from a key sequence (<i>kspecs</i>)
+to a widget which should be called for that key sequence.
+Each mode has a corresponding keymap.
+Each keymap has a name which has the form of C identifier.
+In the following table, basic keymaps are listed.
 
 | Keymap name     | Description                                       | Load hook                |
 |:---------------:|:--------------------------------------------------|:------------------------:|
-| `emacs`         | (Emacs 編集モード) 基底キーマップ                 | `hook:keymap_emacs_load` |
-| `vi_imap`       | (Vim 編集モード) 基底キーマップ (挿入モード)      | `hook:keymap_vi_load`    |
-| `vi_nmap`       | (Vim 編集モード) ノーマルモードのキーマップ       | `hook:keymap_vi_load`    |
-| `vi_omap`       | (Vim 編集モード) オペレータ待機モードのキーマップ | `hook:keymap_vi_load`    |
-| `vi_xmap`       | (Vim 編集モード) ビジュアルモードのキーマップ     | `hook:keymap_vi_load`    |
-| `vi_smap`       | (Vim 編集モード) 選択モードのキーマップ           | `hook:keymap_vi_load`    |
-| `vi_cmap`       | (Vim 編集モード) コマンドモードのキーマップ       | `hook:keymap_vi_load`    |
-| `vi_digraph`    | (Vim 編集モード) ダイグラフ入力用のキーマップ     | `hook:keymap_vi_load`    |
-| `safe`          | 異常時の基底キーマップ                            |                          |
-| `isearch`       | インクリメンタルサーチのキーマップ                |                          |
-| `nsearch`       | 非インクリメンタルサーチのキーマップ              |                          |
-| `read`          | `ble.sh` の提供する `read -e` のキーマップ        |                          |
-| `lastarg`       | `insert-last-argument` で用いられるキーマップ     |                          |
-| `auto_complete` | 自動補完で用いられるキーマップ                    | `hook:complete_load`     |
-| `menu_complete` | メニュー補完で用いられるキーマップ                | `hook:complete_load`     |
-| `dabbrev`       | 動的略語展開で用いられるキーマップ                | `hook:complete_load`     |
+| `emacs`         | (Emacs editing mode) Base keymap                  | `hook:keymap_emacs_load` |
+| `vi_imap`       | (Vim editing mode) Base keymap (Insert mode)      | `hook:keymap_vi_load`    |
+| `vi_nmap`       | (Vim editing mode) Normal mode keymap             | `hook:keymap_vi_load`    |
+| `vi_omap`       | (Vim editing mode) Operator-pending mode keymap   | `hook:keymap_vi_load`    |
+| `vi_xmap`       | (Vim editing mode) Visual mode keymap             | `hook:keymap_vi_load`    |
+| `vi_smap`       | (Vim editing mode) Select mode keymap             | `hook:keymap_vi_load`    |
+| `vi_cmap`       | (Vim editing mode) Command-line mode keymap       | `hook:keymap_vi_load`    |
+| `vi_digraph`    | (Vim editing mode) Keymap for digraph input       | `hook:keymap_vi_load`    |
+| `safe`          | Base keymap for emergency                         |                          |
+| `isearch`       | Keymap for incremental search                     |                          |
+| `nsearch`       | Keymap for non-incremental search                 |                          |
+| `read`          | Keymap for `read -e` implemented by `ble.sh`      |                          |
+| `lastarg`       | Keymap for `insert-last-argument`                 |                          |
+| `auto_complete` | Keymap for `auto-complete`                        | `hook:complete_load`     |
+| `menu_complete` | Keymap for `menu-complete`                        | `hook:complete_load`     |
+| `dabbrev`       | Keymap for `dabbrev` expansion                    | `hook:complete_load`     |
 
-上の表でロードフックが指定されているキーマップは初期化が遅延されるため、
-それらのキーマップに対する操作 (後述の `ble-bind` による操作)
-はロードフックを通じて実行する必要があります。
+The load of the keymaps for which load hooks are specified are delayed,
+so the modification (by `ble-bind` in the next section) to the keymap
+has to be performed through such load hooks.
 
 ```bash
-# 例
+# Example
 
-# Vim 編集モード初期化用のシェル関数を作ります。
+# 1. Prepare a shell function to configure Vim editing mode
 function my-keymap-settings-for-vim-mode {
   ble-bind -m vi_imap -f 'C-^' 'bell'
   ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
 }
 
-# 作成した関数を keymap_vi_load に登録(追加)します。
+# 2. Register the function to the hook "keymap_vi_load"
 blehook/eval-after-load keymap_vi my-keymap-settings-for-vim-mode
-# ble-0.3以前
+# ble-0.3 or before
 # ble/array#push _ble_keymap_vi_load_hook my-keymap-settings-for-vim-mode
 ```
 
-特別な <i>kspecs</i> として以下の物が利用できます。
-これらは特別な状況で呼び出される編集関数を設定するのに使います。
+The following special <i>kspecs</i>, which are generated for special situations, are also available.
 
 | <i>keyname</i>                   | Situation in which the key is triggered              |
 |:--------------------------------:|:-----------------------------------------------------|
@@ -195,147 +196,152 @@ blehook/eval-after-load keymap_vi my-keymap-settings-for-vim-mode
 | <kbd>\_\_after_widget\_\_</kbd>  | After a widget is called for the keymap              |
 | <kbd>\_\_attach\_\_</kbd>        | When the keymap becomes the base keymap              |
 
-但し、束縛がない文字が <kbd>\_\_defchar\_\_</kbd> で処理された場合は、
-その文字に対して <kbd>\_\_default\_\_</kbd> は呼び出されません。
-<kbd>\_\_before_widget\_\_</kbd>, <kbd>\_\_after_widget\_\_</kbd> は、
-これらの束縛自体によって呼び出される編集関数の前後には適用されません。
+Note that when unbounded character is processed by <kbd>\_\_defchar\_\_</kbd>,
+<kbd>\_\_default\_\_</kbd> will not be triggered by that character.
+<kbd>\_\_before_widget\_\_</kbd> and <kbd>\_\_after_widget\_\_</kbd> will not be
+generated before/after the widgets invoked through
+<kbd>\_\_before_widget\_\_</kbd> and <kbd>\_\_after_widget\_\_</kbd>.
 
 ## 3.4 Function `ble-bind`
 
 ### 3.4.1 Bind key sequences to widgets
 
 ```bash
-ble-bind [-m keymap] -f kspecs widget
+ble-bind [-m KEYMAP] -f KSPECS WIDGET
 ```
 
-キー列指定子 `kspecs` が入力された時に呼び出される編集関数として `widget` を登録します。
-この事を「`kspecs` を `widget` に束縛する」と表現します。
-`keymap` はキーマップを指定します。
-省略した場合はその時の編集モードの基底キーマップに対して束縛が実行されます。
+The function binds `KSPECS` to `WIDGERT`,
+i.e., registers the `WIDGET` as the widget to be called when the <i>kspecs</i> `KSPECS` is received.
+`KEYMAP` specifies a keymap in which the binding is registered.
+If `KEYMAP` is omitted, the base keymap for the current editing mode will be used.
 
 ### 3.4.2 Bind key sequences to user-defined editing functions
 
 ```bash
-ble-bind [-m keymap] -x kspecs shell-command
+ble-bind [-m KEYMAP] -x KSPECS SHELL-COMMAND
 
-# 互換性: ble-0.2 以前では以下の形式で束縛します
-ble-bind [-m keymap] -xf kspecs shell-command   # ble-0.2
+# Use the following form for ble-0.2 and before
+ble-bind [-m KEYMAP] -xf KSPECS SHELL-COMMAND   # ble-0.2
 ```
 
-`kspecs` をユーザ定義編集関数 `shell-command` に束縛します。
-ユーザ定義編集関数は Bash の `bash -x 'kseq: shell-command'` で使えるものと同様に実装します。
-つまり、`ble.sh` は `READLINE_LINE` に現在の編集文字列を設定し、
-`READLINE_POINT` に現在のカーソル位置を設定して、ユーザ定義編集関数を呼び出します。
-ユーザ定義編集関数の呼び出し後の `READLINE_LINE` と `READLINE_POINT` の値を用いて、
-現在の編集内容を更新します。
+This binds `KSPECS` to a user-defined editing function `SHELL-COMMAND`.
+The user-defined editing function can be implemented just in the same way for Bash's  `bash -x 'kseq: SHELL-COMMAND'`.
+`ble.sh` sets the current editing string to `READLINE_LINE`
+and the current cursor point (in the character numbers) to `READLINE_POINT`,
+before executing `SHELL-COMMAND`.
+The current line will be updated using `READLINE_LINE` and `READLINE_POINT`
+after the execution of `SHELL-COMMAND`
 
 ### 3.4.3 Bind key sequences to commands
 
 ```bash
-ble-bind [-m keymap] -c kspecs shell-command
+ble-bind [-m KEYMAP] -c KSPECS SHELL-COMMAND
 
-# 互換性: ble-0.2 以前では以下の形式で束縛します
-ble-bind [-m keymap] -cf kspecs shell-command   # ble-0.2
+# Use the following form for ble-0.2 and before
+ble-bind [-m KEYMAP] -cf KSPECS SHELL-COMMAND   # ble-0.2
 ```
 
-`kspecs` を外部コマンド `shell-command` に束縛します。
-一旦、入力を中断して外部コマンド `shell-command` を呼び出し、
-外部コマンドが終了した後に再び入力を再開します。
+This binds `KSPECS` to an external command `SHELL-COMMAND`.
+The editing is temporarily stopped, and `SHELL-COMMAND` is executed.
+After the execution, the editing is resumed with the original state.
 
 ### 3.4.4 Bind key sequences to keyboard macros
 
 ```bash
-ble-bind [-m keymap] -s kspecs keyseq
+ble-bind [-m KEYMAP] -s KSPECS KEYSEQ
 
 # 互換性: ble-0.3 以降で利用可能
 ```
 
-`keyseq` には Bash 組み込みの `bind` で使用する `keyseq` の形式で指定します。
+This binds `KSPECS` to a keyboard macro `KEYSEQ`
+specified with the form used in the `keyseq` for the Bash buitin `bind`.
 
 ### 3.4.5 Removing binding
 
 ```bash
-ble-bind [-m keymap] [-fxc] kspecs ''
-ble-bind [-m keymap] [-fxc] kspecs -
+ble-bind [-m KEYMAP] [-fxc] KSPECS ''
+ble-bind [-m KEYMAP] [-fxc] KSPECS -
 ```
 
-束縛を削除する場合は編集関数名・コマンド名として `-` または空文字列を指定します。
-`-f`, `-x`, `-c` の何れを用いても、
-束縛されている関数・コマンドの種類によらず削除を実行します。
+When an empty string or `-` is specified as a widget or a command, the binding is removed.
+Regardless of the specified type of the binding `-f`, `-x` and `-c`,
+any type of the existing binding is removed.
 
 ### 3.4.6 Set timeouts
 
 ```bash
-# タイムアウトの設定
-ble-bind [-m keymap] -T kspecs timeout
+# Set timeout
+ble-bind [-m KEYMAP] -T KSPECS TIMEOUT
 
-# タイムアウトの削除
-ble-bind [-m keymap] -T kspecs ''
+# Remove timeout
+ble-bind [-m KEYMAP] -T KSPECS ''
 ```
 
-指定した kspecs に対するタイムアウトを設定します。
-kspecs が入力された時に未だ一意確定でなく更にその kspecs にタイムアウトが設定されている場合、
-指定したタイムアウトが経過しても続きの入力がない時にその時点で kspecs を処理します。
+This sets a timeout for the specified `KSPECS`.
+When `ble.sh` receives the sequence `KSPECS` for which a timeout is set
+and the binding is not complete nor uniquely determined,
+if there is no subsequent inputs within the timeout,
+`KSPECS` are processed without waiting the succeeding inputs.
 
 ### 3.4.7 Register CSI sequences of keys
 
-これは文字の列からキーの列にデコードする時に参照される設定です。
+This setting is used when the character sequences are decoded into the key sequences.
 
 ```bash
-ble-bind --csi Ft kspec
-ble-bind --csi Ps~ kspec
+ble-bind --csi Ft KSPEC
+ble-bind --csi Ps~ KSPEC
 ```
 
-`Ft` または `Ps~` は <kbd>CSI</kbd> に引き続いて受信される文字列です。
-`Ft` は <i>Ft</i> 文字 (`@` - `~` の文字) 1つです。
-`Ps~` は <i>Ps</i> (整数) にチルダ `~` を繋げた文字列です。
-登録されたシーケンスとそれを Function キー修飾したものを、
-それぞれ `kspec` 及び `kspec` を修飾したものにデコードする様に設定します。
+`Ft` or `Ps~` specifies a string which will be received after <kbd>CSI</kbd>.
+`Ft` is a <i>Ft</i> character (in the range `@`...`~`).
+`Ps~` is a integer parameter <i>Ps</i> followed by a tilde `~`.
+The specified CSI sequence and its variants with Function-key modifications are
+bound to `KSPEC` and its variants with modifiers, respectively.
 
 ``` bash
-# 例
+# Example
 ble-bind --csi A up
 ble-bind --csi '11~' f1
 ```
 
 ### 3.4.8 Register byte sequences for keys
 
-これは文字の列からキーの列にデコードする時に参照される設定です。
+This setting is used when the character sequences are decoded into the key sequences.
 
 ```bash
-ble-bind -k kspecs kspec
+ble-bind -k KSPECS KSPEC
 ```
 
-文字の列 `kspecs` をキー `kspec` にデコードする様に設定します。
+This makes the character sequence `KSPECS` be decoded to a key `KSPEC`.
 
 ```bash
-# 例
+# Example
 ble-bind -k 'ESC O A' up
 ```
 
 ### 3.4.9 Show current bindings
 
 ```bash
-ble-bind [-m keymap]... -P        # ≧ ble-0.3
-ble-bind [-m keymap]... --print   # ≧ ble-0.3
+ble-bind [-m KEYMAP]... -P        # ≧ ble-0.3
+ble-bind [-m KEYMAP]... --print   # ≧ ble-0.3
 
-# 互換性: ble-0.2 以前では以下の形式で確認します
+# Use the following form for ble-0.2 and before
 ble-bind -d   # ≦ ble-0.2
 ```
 
-指定した `keymap` に登録されている束縛を出力します。
-`keymap` が一つも指定されていない場合は、
-現在ロードされている全てのキーマップについて束縛を出力します。
+This prints the list of bindings currently registered to the keymaps specified by `-m KEYMAP`.
+When no `KEYMAP` is specified, it prints the bindings for all the keymaps currently loaded.
 
 ### 3.4.10 Dump current bindings with the internal format
 
 ```bash
-ble-bind [-m keymap]... -D
-ble-bind [-m keymap]... --dump   # ≧ ble-0.3
+ble-bind [-m KEYMAP]... -D
+ble-bind [-m KEYMAP]... --dump   # ≧ ble-0.3
 ```
-`-P` の代わりに `-D` を使用すると、内部で使用している形式で現在の束縛のデータを出力することができます。
-`keymap` が一つ以上指定されている時、指定された `keymap` のデータを出力します。
-`keymap` が一つも指定されていない時、現在ロードされている全データを出力します。
+
+When `-D` is used instead of `-P`, it prints the current bindings in the internal format.
+When keymaps is specified, the data for the keymaps is output.
+When no keymaps is specified, all the data currently loaded is output.
 
 ### 3.4.11 List available widgets
 
@@ -348,7 +354,7 @@ ble-bind -L
 ble-bind --list-functions   # ≦ ble-0.2
 ```
 
-現在定義されている編集関数名の一覧を出力します。
+This prints the list of the names of the currently available widgets.
 
 ## 3.5 Reception and interpretation of <kbd>ESC</kbd>
 

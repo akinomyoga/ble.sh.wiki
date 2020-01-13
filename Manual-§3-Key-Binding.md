@@ -12,10 +12,10 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 3.1 Key specifier (<i>kspec</i>) / Keyseq specifier (<i>kspecs</i>)
 
-`ble.sh` では受信した "バイト列" を復号して "文字の列" とし、更にそれをデコードして "キーの列" に変換します。
-キー指定子 (<i>kspec</i>) は単一の "バイト" または "文字" または "キー入力" を表現する共通の形式を持った文字列です。
-キー指定子は <kbd>C-</kbd> や <kbd>M-</kbd> のような0個以上の修飾の後にキー名 (<i>keyname</i>) を並べた形式を持ちます。
-修飾は「一文字 + `-`」の形式を持ち、有効な修飾は以下の何れかのみです。
+In `ble.sh`, received "byte sequences" are decoded into "character sequences", and then they are decoded into "key sequences".
+Key specifier (<i>kspec</i>) is a common text representation of a byte, a character or a key.
+The key specifier has the form with a key name (<i>keyname</i>) preceded by zero or more modifiers such as <kbd>C-</kbd> and <kbd>M-</kbd>.
+The modifiers have the form "(a character) + `-`". The available modifiers are listed in the following table.
 
 | Modifier spec | Modifier key   |
 |:-------------:|:--------------:|
@@ -26,25 +26,24 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>s-</kbd> | Super key      |
 | <kbd>H-</kbd> | Hyper key      |
 
-但し、Alter, Super, Hyper 修飾は通常端末が対応していないので既定では使われません。
-特に、キーボードに Alter キーがある場合でも、
-通常は端末によって Meta 修飾として取り扱われることに注意して下さい。
+Note that Alter, Super and Hyper modifiers are usually not used because most terminals does not support them.
+Even if the keyboard has an alter key, usually it is treated as a Meta key by terminals.
 
-<i>keyname</i> は文字入力またはキー入力を表す非空白文字からなる1文字以上の文字列です。
-<i>keyname</i> が1文字からなる場合はその文字の文字入力を表します。
-例えば <kbd>C-M--</kbd> は「Control + Meta + `-`」という入力を表します。
-<i>keyname</i> が2文字以上の場合は、特殊文字・制御文字または特殊キーの入力と解釈されます。
+<i>keyname</i> is a non-empty string composed of non-space characters that represents a character input or a key input.
+When <i>keyname</i> is a single character, it represents the input of that character.
+For example, <kbd>C-M--</kbd> represents the input "Control + Meta + `-`".
+When <i>keyname</i> is a string with more than one character, it represents a special character, a control character or a function key.
 
-特殊文字を表す <i>keyname</i> は以下の通りです。
+The following table shows <i>keyname</i>s for special characters.
 
 | <i>keyname</i>                | Char code | <i>keyname</i>  | Char code |
 |:-----------------------------:|:---------:|:---------------:|:---------:|
 | <kbd>SP</kbd>                 | 32 (空白) | <kbd>DEL</kbd>  | 127       |
 
-C0 制御文字を表す <i>keyname</i> は以下の通りです。
-<kbd>HT</kbd> 及び <kbd>CR</kbd> はそれぞれ <kbd>TAB</kbd> 及び <kbd>RET</kbd> の別名として取り扱われます。
-これらの制御文字は文字として受信されても、キーの列へのデコードの過程で <kbd>C-@</kbd>, <kbd>C-a</kbd> - <kbd>C-z</kbd>, <kbd>C-[</kbd>
-<kbd>C-\\</kbd>, <kbd>C-]</kbd>, <kbd>C-^</kbd>, <kbd>C-_</kbd> に変換されるので、実際にキー入力列として自然に現れることはありません。
+<i>keyname</i>s for C0 control characters are summarized in the following table.
+<kbd>HT</kbd> and <kbd>CR</kbd> are treated as aliases of <kbd>TAB</kbd> and <kbd>RET</kbd>, respectively.
+These control characters (originally received as characters) are converted to keys <kbd>C-@</kbd>, <kbd>C-a</kbd>...<kbd>C-z</kbd>, <kbd>C-[</kbd>
+<kbd>C-\\</kbd>, <kbd>C-]</kbd>, <kbd>C-^</kbd>, <kbd>C-_</kbd> during decoding to key sequences, so normally they cannot appear directly in key sequences.
 
 | <i>keyname</i>                | Char code | <i>keyname</i>  | Char code |
 |:-----------------------------:|:---------:|:---------------:|:---------:|
@@ -65,7 +64,7 @@ C0 制御文字を表す <i>keyname</i> は以下の通りです。
 | <kbd>SO</kbd>                 | 14        | <kbd>RS</kbd>   | 30        |
 | <kbd>SI</kbd>                 | 15        | <kbd>US</kbd>   | 31        |
 
-C1 制御文字を表す <i>keyname</i> は以下の通りです。
+<i>keyname</i>s for C1 control characters are shown below.
 
 | <i>keyname</i>                | Char code | <i>keyname</i>  | Char code |
 |:-----------------------------:|:---------:|:---------------:|:---------:|
@@ -86,7 +85,7 @@ C1 制御文字を表す <i>keyname</i> は以下の通りです。
 | <kbd>SS2</kbd>                | 142       | <kbd>PM</kbd>   | 158       |
 | <kbd>SS3</kbd>                | 143       | <kbd>APC</kbd>  | 159       |
 
-修飾キー自体を表す <i>keyname</i> は以下の通りです。
+<i>keyname</i>s which represent the modifier keys themself are shown in the following table.
 
 | <i>keyname</i>     | Description |
 |:------------------:|:-----------:|
@@ -97,7 +96,7 @@ C1 制御文字を表す <i>keyname</i> は以下の通りです。
 | <kbd>super</kbd>   | Super key   |
 | <kbd>hyper</kbd>   | Hyper key   |
 
-特殊キーを表す <i>keyname</i> は以下の通りです。
+<i>keyname</i>s which represent other function keys are listed in the following table.
 
 | <i>keyname</i>               | Description                |
 |:----------------------------:|:---------------------------|
@@ -115,7 +114,7 @@ C1 制御文字を表す <i>keyname</i> は以下の通りです。
 | <kbd>paste_begin</kbd>       | Bracketed Paste Mode Begin |
 | <kbd>paste_end</kbd>         | Bracketed Paste Mode End   |
 
-`ble.sh` で使う特別な <i>keyname</i> は以下の通りです。
+<i>keyname</i>s for the special keys internally used in `ble.sh` is shown in the following table.
 
 | <i>keyname</i>                   | Description                                  |
 |:--------------------------------:|:---------------------------------------------|
@@ -129,9 +128,9 @@ C1 制御文字を表す <i>keyname</i> は以下の通りです。
 | <kbd>\_\_error\_\_</kbd>         | (Internal) Unrecognized CSI sequences        |
 
 
-キー列指定子 (<i>kspecs</i>) は連続して入力されるキーの列を表現する文字列です。
-キー指定子 (<i>kspec</i>) を 1 つ以上空白で区切って繋げた形式を持ちます。
-例えば <i>kspecs</i> <kbd>C-x C-r</kbd> は「Control + `x` を入力した後に Control + `r` を入力する」という操作を表します。
+Key sequence specifier (<i>kspecs</i>) is a string that represents a sequence of key inputs.
+The keyseq specifier contains one or more key specifiers (<i>kspec</i>) separated by spaces.
+For example, the <i>kspecs</i> "<kbd>C-x C-r</kbd>" means the inputs of "Control + `x` followed by Control + `r`".
 
 ## 3.2 Widget (<i>widget</i>)
 
@@ -500,17 +499,19 @@ bleopt term_modifyOtherKeys_external=auto
 
 ### 3.6.3 Settings for terminals without `modifyOtherKeys` feature
 
-`modifyOtherKeys` に対応していない端末でも `ble.sh` は問題なくお使いいただけます。
+`ble.sh` can be used without problems even if your terminal does not support `modifyOtherKeys`.
 
-但し、<kbd>C-1</kbd> や <kbd>C-S-a</kbd> や <kbd>S-TAB</kbd> や <kbd>C-RET</kbd>
-などの特別な組み合わせのキーを端末から送信できないという端末側の制限があります。
-もし、お使いの端末が各キーの組み合わせに対して一つ一つシーケンスを設定できる場合には、
-お好みのキーの組み合わせに対してシーケンス <kbd>ESC [ <i>code</i> ; <i>mod</i> u</kbd> を送信するように設定して下さい。
-但し、<i>code</i> は文字の Unicode 値を十進整数で表現したものです。
-<i>mod</i> は `1 + 各修飾の値の和` を十進整数で表現したものです。
-各修飾の値は以下の通りです。
+However, there will be restrictions of the terminal that a special key combination,
+such as <kbd>C-1</kbd>, <kbd>C-S-a</kbd>, <kbd>S-TAB</kbd> and <kbd>C-RET</kbd>,
+cannot be sent from the terminal.
+If the terminal allows the configuration of escape sequences for each key combination,
+please configura so that the key combination sends an escape sequence of the form
+<kbd>ESC [ <i>code</i> ; <i>mod</i> u</kbd>,
+where <i>code</i> is the integer that represents Unicode of the character in decimal number,
+and <i>mod</i> is "1 + (the sum of the values of modifiers)" in decimal numbers.
+The value of each modifier is summarized below.
 
-| 修飾          | 修飾の値 |
+| Modifier      | Value    |
 |:-------------:|:--------:|
 | <kbd>S-</kbd> | 1        |
 | <kbd>M-</kbd> | 2        |
@@ -519,30 +520,21 @@ bleopt term_modifyOtherKeys_external=auto
 | <kbd>H-</kbd> | 16       |
 | <kbd>A-</kbd> | 32       |
 
-具体例を以下に示します。
+Here is examples of escape sequences.
 
-| キー入力           | 端末が送信するシーケンス   |
-|:------------------:|:--------------------------:|
-| <kbd>C-0</kbd>     | <kbd>ESC [ 4 8 ; 5 u</kbd> |
-| <kbd>C-1</kbd>     | <kbd>ESC [ 4 9 ; 5 u</kbd> |
-| <kbd>C-2</kbd>     | <kbd>ESC [ 5 0 ; 5 u</kbd> |
-| <kbd>C-3</kbd>     | <kbd>ESC [ 5 1 ; 5 u</kbd> |
-| <kbd>C-4</kbd>     | <kbd>ESC [ 5 2 ; 5 u</kbd> |
-| <kbd>C-5</kbd>     | <kbd>ESC [ 5 3 ; 5 u</kbd> |
-| <kbd>C-6</kbd>     | <kbd>ESC [ 5 4 ; 5 u</kbd> |
-| <kbd>C-7</kbd>     | <kbd>ESC [ 5 5 ; 5 u</kbd> |
-| <kbd>C-8</kbd>     | <kbd>ESC [ 5 6 ; 5 u</kbd> |
-| <kbd>C-9</kbd>     | <kbd>ESC [ 5 7 ; 5 u</kbd> |
-| <kbd>S-RET</kbd>   | <kbd>ESC [ 1 3 ; 2 u</kbd> |
-| <kbd>C-RET</kbd>   | <kbd>ESC [ 1 3 ; 5 u</kbd> |
-| <kbd>C-S-RET</kbd> | <kbd>ESC [ 1 3 ; 6 u</kbd> |
-| <kbd>S-TAB</kbd>   | <kbd>ESC [ 9 ; 2 u</kbd>   |
-| <kbd>C-TAB</kbd>   | <kbd>ESC [ 9 ; 5 u</kbd>   |
-| <kbd>C-S-TAB</kbd> | <kbd>ESC [ 9 ; 6 u</kbd>   |
-| <kbd>S-SP</kbd>    | <kbd>ESC [ 3 2 ; 2 u</kbd> |
-| <kbd>C-S-SP</kbd>  | <kbd>ESC [ 3 2 ; 6 u</kbd> |
-| <kbd>S-BS</kbd>    | <kbd>ESC [ 8 ; 2 u</kbd>   |
-| <kbd>C-S-BS</kbd>  | <kbd>ESC [ 8 ; 6 u</kbd>   |
+| Key combination    | Escape sequences           | Key combination    | Escape sequences             |
+|:------------------:|:--------------------------:|:------------------:|:----------------------------:|
+| <kbd>S-RET</kbd>   | <kbd>ESC [ 1 3 ; 2 u</kbd> | <kbd>C-0</kbd>     | <kbd>ESC [ 4 8 ; 5 u</kbd>   |
+| <kbd>C-RET</kbd>   | <kbd>ESC [ 1 3 ; 5 u</kbd> | <kbd>C-1</kbd>     | <kbd>ESC [ 4 9 ; 5 u</kbd>   |
+| <kbd>C-S-RET</kbd> | <kbd>ESC [ 1 3 ; 6 u</kbd> | <kbd>C-2</kbd>     | <kbd>ESC [ 5 0 ; 5 u</kbd>   |
+| <kbd>S-TAB</kbd>   | <kbd>ESC [ 9 ; 2 u</kbd>   | <kbd>C-3</kbd>     | <kbd>ESC [ 5 1 ; 5 u</kbd>   |
+| <kbd>C-TAB</kbd>   | <kbd>ESC [ 9 ; 5 u</kbd>   | <kbd>C-4</kbd>     | <kbd>ESC [ 5 2 ; 5 u</kbd>   |
+| <kbd>C-S-TAB</kbd> | <kbd>ESC [ 9 ; 6 u</kbd>   | <kbd>C-5</kbd>     | <kbd>ESC [ 5 3 ; 5 u</kbd>   |
+| <kbd>S-SP</kbd>    | <kbd>ESC [ 3 2 ; 2 u</kbd> | <kbd>C-6</kbd>     | <kbd>ESC [ 5 4 ; 5 u</kbd>   |
+| <kbd>C-S-SP</kbd>  | <kbd>ESC [ 3 2 ; 6 u</kbd> | <kbd>C-7</kbd>     | <kbd>ESC [ 5 5 ; 5 u</kbd>   |
+| <kbd>S-BS</kbd>    | <kbd>ESC [ 8 ; 2 u</kbd>   | <kbd>C-8</kbd>     | <kbd>ESC [ 5 6 ; 5 u</kbd>   |
+| <kbd>C-S-BS</kbd>  | <kbd>ESC [ 8 ; 6 u</kbd>   | <kbd>C-9</kbd>     | <kbd>ESC [ 5 7 ; 5 u</kbd>   |
+| <kbd>C-S-a</kbd>   | <kbd>ESC [ 9 7 ; 6 u</kbd> | <kbd>C-S-z</kbd>   | <kbd>ESC [ 1 2 2 ; 6 u</kbd> |
 
 ## 3.7 Input settings
 

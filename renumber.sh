@@ -46,4 +46,14 @@ renumber 説明書-§5-Emacs.md 5
 renumber 説明書-§6-Vim.md 6
 renumber 説明書-§7-補完.md 7
 renumber 説明書-§8-その他.md 8
+
+# renumber Manual-§1-Introduction  1
+# renumber Manual-§2-Graphics      2
+# renumber Manual-§3-Key-Binding   3
+# renumber Manual-§4-Editing       4
+# renumber Manual-§5-Emacs-Mode    5
+# renumber Manual-§6-Vim-Mode      6
+renumber Manual-§7-Completion    7
+# renumber Manual-§8-Miscellaneous 8
+
 rm -f *.part

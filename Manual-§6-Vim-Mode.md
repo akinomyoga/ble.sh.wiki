@@ -552,10 +552,10 @@ Select mode has three minor modes, characterwise select mode, linewise select mo
 
 ## 6.3 Setting Vim editing mode
 
-Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行する必要があります。
+The settings for Vim editing mode need to be performed through the hook `keymap_vi_load`.
 
 ```bash
-# blerc (例)
+# blerc (Example)
 
 function my/vim-load-hook {
   bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
@@ -563,16 +563,16 @@ function my/vim-load-hook {
 }
 
 blehook/eval-after-load keymap_vi my/vim-load-hook
-# ble-0.3以前
+# ble-0.3 and before
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)
+### 6.3.1 Bleopt `keymap_vi_?map_cursor` (Empty/Integer) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt keymap_vi_cmap_cursor=
 bleopt keymap_vi_imap_cursor=
 bleopt keymap_vi_nmap_cursor=
@@ -580,7 +580,7 @@ bleopt keymap_vi_omap_cursor=
 bleopt keymap_vi_smap_cursor=
 bleopt keymap_vi_xmap_cursor=
 
-# 設定例
+# Example
 bleopt keymap_vi_cmap_cursor=0
 bleopt keymap_vi_imap_cursor=5
 bleopt keymap_vi_nmap_cursor=2
@@ -589,15 +589,15 @@ bleopt keymap_vi_smap_cursor=2
 bleopt keymap_vi_xmap_cursor=2
 ```
 
-これらの設定変数は各モードにおけるカーソルの形状を制御します。
-設定変数 `term_cursor_external` と同様の指定方法です。
+These options control the cursor shapes for the corresponding modes.
+The value has the same meaning with the bleopt variable `term_cursor_external`.
 
-### 6.3.2  設定変数 `term_vi_?map` (v0.2)
+### 6.3.2 Bleopt `term_vi_?map` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt term_vi_cmap=
 bleopt term_vi_imap=
 bleopt term_vi_nmap=
@@ -606,44 +606,52 @@ bleopt term_vi_smap=
 bleopt term_vi_xmap=
 ```
 
-これらの設定変数は各モードに入った時に端末に送信するシーケンスを設定します。
+These options specify the escape sequences which should be sent to the terminal when `ble.sh` enters the corresponding mode
 
-### 6.3.3 設定変数 `keymap_vi_keymodel` (v0.2)
+### 6.3.3 Bleopt `keymap_vi_keymodel` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt keymap_vi_keymodel=
 ```
 
-選択モードにおける移動コマンドの振る舞いを制御します。
-カンマ区切りの単語のリストです。
-単語 `stopsel` が含まれている時、
-選択モードの移動コマンドで選択モードを抜けます。
+This option controls the behavior of motion in select mode.
+The value is a list of words separated by commans.
+When the word `stopsel` is contained in this option,
+`ble.sh` exits the select mode with a motion in select mode.
 
-### 6.3.4 設定変数 `keymap_vi_macro_depth` (v0.2)
+### 6.3.4 Bleopt `keymap_vi_macro_depth` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt keymap_vi_macro_depth=64
 ```
 
-キーボードマクロ再生の再帰の深さの上限を指定します。
+This option sets the upper limit of the maximal depth of recurrence of replaying keyboard macros.
 
-### 6.3.5 設定変数 `keymap_vi_nmap_name` (v0.2)
+### 6.3.5 Bleopt `keymap_vi_nmap_name` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
 ```
 
-ノーマルモードで編集文字列下部に表示する文字列を指定します。
-例えば、他のモードと同様に明示的にモード名を表示するには以下の様にします。
+This option specifies the string shown below the editted line in normal mode.
+For example, if you want to show an explicit name of the mode like in other modes, please use the following setting:
+
+```bash
+# hook:keymap_vi_load
+
+bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'
+```
+
+If you do not want to show anything in normal mode, please use the following setting:
 
 ```bash
 # hook:keymap_vi_load
@@ -651,53 +659,46 @@ bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
 bleopt keymap_vi_nmap_name=
 ```
 
-または、ノーマルモードではモード名を表示しないという場合には以下の様にします。
+### 6.3.6 Bleopt `keymap_vi_operatorfunc` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=
-```
-
-### 6.3.6 設定変数 `keymap_vi_operatorfunc` (v0.2)
-
-```bash
-# hook:keymap_vi_load
-
-# 既定値
+# default
 bleopt keymap_vi_operatorfunc=
 ```
 
-オペレータ `g@` で呼び出すオペレータ名を指定します。
-関数 `ble/keymap:vi/operator:$value` (`$value` はこの変数に指定された値)
-がオペレータの実装として使用されます。
+This option specifies the operator name when the user input `g@`  in normal mode.
+The function `ble/keymap:vi/operator:$value`, where `$value` is the value of this setting,
+is used as the implementation of the operator.
 
-### 6.3.7 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)
+### 6.3.7 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
-# 既定値
+# default
 bleopt keymap_vi_search_match_current=
 ```
 
-非空文字列が設定されている時 <kbd>/</kbd>, <kbd>?</kbd>, <kbd>n</kbd>, <kbd>N</kbd> で
-現在のカーソルの下にある単語に一致します。
-空文字列が設定されている時は `vim` の振る舞いに倣います。
+When this option has a non-empty value,
+<kbd>/</kbd>, <kbd>?</kbd>, <kbd>n</kbd>, <kbd>N</kbd> search the word on the current position.
+When this option has the empty value, these keys follows the behavior of `vim`.
 
-### 6.3.8 設定変数 `keymap_vi_imap_undo` (v0.3)
+### 6.3.8 Bleopt `keymap_vi_imap_undo` (v0.3)
 
-`undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
+This option controls the frequency of recording `undo`.
+When the value `more` is specified, `undo` will be recorded for various operations in `vi_imap`.
 
 ```bash
-# 既定値
+# default
 bleopt keymap_vi_imap_undo=
 
-# 設定例
+# Example
 bleopt keymap_vi_imap_undo=more
 ```
 
-## 6.4 `lib/vim-surround.sh` の設定
+## 6.4 Setting `lib/vim-surround.sh`
 
 ```bash
 # hook:keymap_vi_load
@@ -705,40 +706,40 @@ bleopt keymap_vi_imap_undo=more
 source "$_ble_base/lib/vim-surround.sh"
 ```
 
-### 6.4.1 設定変数 `vim_surround_omap_bind` (空/非空)
+### 6.4.1 Bleopt `vim_surround_omap_bind` (Empty/Non-empty)
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
 
-# 既定値
+# default
 bleopt vim_surround_omap_bind=1
 ```
 
-空文字列の時、`vi_nmap` で直接に各種のオペレータを束縛します。
-非空文字列の時、
-取り敢えず <kbd>y</kbd>, <kbd>d</kbd>, <kbd>c</kbd> に於いてオペレータ待機モードに入り、
-オペレータ待機モードの <kbd>s</kbd>, <kbd>S</kbd> で各オペレータに委譲を行います。
+When this option has the empty value, it registers bindings for vim-surround directly to `vi_nmap`.
+When this option has a non-empty value,
+first it enters operator-pending mode by <kbd>y</kbd>, <kbd>d</kbd> and <kbd>c</kbd>,
+and <kbd>s</kbd> and <kbd>S</kbd> in operator-pending mode perform vim-surround operations.
 
-### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)
+### 6.4.2 Bleopt `vim_surround_$INTEGER`, `vim_surround_?` (v0.2)
 
-指定した文字に対応する囲み文字列を設定します。
-`vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。
-それ以外の `vim_surround_?` の形式を用いる時、文字 `?` に対する設定になります。
-設定値が CR (`$'\r'`) を含む時、最初の CR より前の部分が左囲み文字列として使われ、
-最初の CR より後の部分が右囲み文字列として使われます。
-設定値が CR を含まない時、その設定値がそのまま左右の共通の囲み文字列として使われます。
+This option sets up the enclosing strings corresponding to the specified character.
+The form `vim_surround_$INTEGER` sets up the enclosing strings for the character specified by Unicode `$INTEGER`.
+The other form `vim_surround_?` sets up the enclosing strings for the character `?` directly.
+When the value contains CR (`$'\r'`), the left hand side of the first CR is regarded as the left enclosing string,
+and the right hand side is regarded as the right enclosing string.
+When the value does not contain CR, the value is used as a common string for the left and right enclosing string.
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
 
-# 既定値
+# default
 bleopt vim_surround_45:=$'$(\r)'
 bleopt vim_surround_61:=$'$((\r))'
 bleopt vim_surround_Q:=\"
 bleopt vim_surround_q:=\'
 ```
 
-## 6.5 `lib/vim-arpeggio.sh` の設定
+## 6.5 Setting `lib/vim-arpeggio.sh`
 
 ```bash
 # hook:keymap_vi_load
@@ -746,29 +747,29 @@ bleopt vim_surround_q:=\'
 source "$_ble_base/lib/vim-arpeggio.sh"
 ```
 
-### 6.5.1 設定変数 `vim_arpeggio_timeoutlen` 整数
+### 6.5.1 Bleopt `vim_arpeggio_timeoutlen` (Integer)
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"
 
-# 既定値
+# default
 bleopt vim_arpeggio_timeoutlen=40
 ```
 
-以降の `ble/lib/vim-arpeggio.sh/bind` の際に使用する timeout (単位: ミリ秒) を指定します。
+This option specifies the timeout which are used for `ble/lib/vim-arpeggio.sh/bind` in the unit of millisecond.
 
-### 6.5.2 関数 `ble/lib/vim-arpeggio.sh/bind`
+### 6.5.2 Function `ble/lib/vim-arpeggio.sh/bind`
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"
 
-# 使用法
+# Usage
 ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 ```
 
-`KEYS` にはキーの組み合わせを指定します。`C-S-M-A-s-H-` 等の修飾子とキー二文字の組み合わせです。
-例えば `KEYS` に `jk` を指定した場合は <kbd>j</kbd> と <kbd>k</kbd> の二つのキーを同時に押した時の束縛を設定します。
-また `KEYS` に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。
+`KEYS` specifies the keycombination: two characters followed by zero or modifiers such as `C-S-M-A-s-H-`.
+For example, when `jk` is specified for `KEYS`, it sets up the binding for the keys <kbd>j</kbd> and <kbd>k</kbd> pressed simultaneously.
+For another example, when `C-df` is speficied for `KEYS`, it sets up the binding for the keys <kbd>C-d</kbd> and <kbd>C-f</kbd> pressed simultaneously.
 
 ----
 [ [[日本語|説明書-§6-Vim]] | **English** ] ≫

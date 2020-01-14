@@ -647,7 +647,7 @@ bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=
+bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m
 ```
 
 または、ノーマルモードではモード名を表示しないという場合には以下の様にします。

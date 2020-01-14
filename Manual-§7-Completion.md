@@ -113,7 +113,7 @@ bleopt complete_ambiguous=1
 ```
 
 If this has a non-empty value, completions ambiguously matching to the current text are generated.
-If this has an empty value, ambiguous completion is disabled.
+If this has the empty value, ambiguous completion is disabled.
 
 ### 7.1.4 Bleopt `complete_contract_function_names` (Empty/Non-empty) (v0.3)
 
@@ -123,7 +123,7 @@ bleopt complete_contract_function_names=1
 ```
 
 If this has a non-empty value, function names are split by `/` just like the file paths, and first fragment is used for completions.
-If this has an empty value, the whole function names are used for completions.
+If this has the empty value, the whole function names are used for completions.
 
 ### 7.1.5 Bleopt `complete_polling_cycle` (Arithmetic) (v0.2)
 
@@ -145,7 +145,7 @@ bleopt complete_allow_reduction=     # ble-0.4
 
 When the generated completion does not contain the already existing text,
 The non-empty value of this setting allows the rewrite of the existing text.
-When this setting has an empty value, it allows the rewrite only when the possible completion is unique.
+When this setting has the empty value, it allows the rewrite only when the possible completion is unique.
 
 ### 7.1.7 Shopt `no_empty_cmd_completion`
 
@@ -294,7 +294,7 @@ bleopt complete_menu_complete=1
 If a non-empty value is set,
 <kbd>C-i</kbd> and <kbd>TAB</kbd> (or the widget `complete`)
 triggers the menu completion mode when the menu is shown.
-If this has an empty value,
+If this has the empty value,
 a normal completion is tried again instead of entering the menu completion.
 
 ### 7.2.2 Bleopt `complete_menu_style` (v0.3)
@@ -334,7 +334,7 @@ This specifies the maximal unit width of the alignment.
 # default
 bleopt menu_linewise_prefix=
 
-# 設定例
+# Example
 bleopt menu_linewise_prefix=' \e[1;32m%d:\e[m '
 ```
 
@@ -364,7 +364,7 @@ bleopt complete_auto_complete=1
 ```
 
 When this has a non-empty value, auto completion is enabled.
-When this has an empty value, auto completion is disabled.
+When this has the empty value, auto completion is disabled.
 
 ### 7.3.2 Bleopt `complete_auto_delay` (Arithmetic) (v0.3)
 
@@ -420,7 +420,7 @@ bleopt complete_menu_filter=1
 ```
 
 When this setting has a non-empty value, menu filtering is enabled.
-When this setting has an empty value, menu filtering is disabled.
+When this setting has the empty value, menu filtering is disabled.
 
 ### 7.4.2 Face `menu_filter_fixed` (v0.3)
 

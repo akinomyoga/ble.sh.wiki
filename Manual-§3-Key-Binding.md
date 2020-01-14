@@ -549,7 +549,7 @@ bleopt decode_abort_char=28
 This setting specifies a byte code which can be used to cancel the processing of the massive inputs.
 The default value is `28` which corresponds to <kbd>C-\\</kbd>
 
-### 3.7.2 Bleopt `decode_error_char_abell` (空/非空)
+### 3.7.2 Bleopt `decode_error_char_abell` (Empty/Non-empty)
 
 ```bash
 # default
@@ -582,7 +582,7 @@ bleopt error_char_discard=          # ble-0.1
 
 When this setting has a non-empty value,
 incorrectly encoded characters are removed from the character sequences.
-When this setting has an empty value,
+When this setting has the empty value,
 the incorrectly encoded characters are passed to the subsequent processes by ignoring the error.
 
 ### 3.7.5 Bleopt `decode_error_cseq_abell` (Empty/Non-empty) (v0.3)
@@ -614,7 +614,7 @@ bleopt decode_error_cseq_discard=
 
 When this has a non-empty value,
 the entire unrecognized CSI sequences is ignored.
-When this has an empty value,
+When this has the empty value,
 the bytes consisting the CSI sequences are processed separately.
 
 ### 3.7.8 Bleopt `decode_error_kseq_abell` (Empty/Non-empty)
@@ -650,7 +650,7 @@ bleopt error_kseq_discard=1         # ble-0.1
 
 When this has a non-empty value,
 the entire key sequence is discarded if there are no binding corresponding to the received key sequences.
-When this has an empty value,
+When this has the empty value,
 the first key is discarded, and the subsequent keys are used to search the next matching key sequences.
 
 ### 3.7.11 Bleopt `default_keymap`

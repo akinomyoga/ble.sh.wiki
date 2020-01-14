@@ -12,7 +12,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 3.1 Key specifier (<i>kspec</i>) / Keyseq specifier (<i>kspecs</i>)
 
-In `ble.sh`, received "byte sequences" are decoded into "character sequences", and then they are decoded into "key sequences".
+In `ble.sh`, received "byte sequences" of user inputs are decoded into "character sequences", and then they are decoded into "key sequences".
 Key specifier (<i>kspec</i>) is a common text representation of a byte, a character or a key.
 The key specifier has the form with a key name (<i>keyname</i>) preceded by zero or more modifiers such as <kbd>C-</kbd> and <kbd>M-</kbd>.
 The modifiers have the form "(a character) + `-`". The available modifiers are listed in the following table.

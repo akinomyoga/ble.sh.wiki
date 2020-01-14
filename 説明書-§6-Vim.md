@@ -426,10 +426,10 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 **移動**
 
-| 操作                    | *widget*                      |
-|:-----------------------:|:------------------------------|
-| <kbd>o</kbd>            | `vi_xmap/exchange-points`     |
-| <kbd>O</kbd>            | `vi_xmap/exchange-boundaries` |
+| 操作                    | *widget*                      | 説明                                                        |
+|:-----------------------:|:------------------------------|:------------------------------------------------------------|
+| <kbd>o</kbd>            | `vi_xmap/exchange-points`     | 現在位置と開始点を交換                                      |
+| <kbd>O</kbd>            | `vi_xmap/exchange-boundaries` | 左右の境界を交換 (矩形ビジュアルモード)、他の場合は上に同じ |
 
 **コピー・貼り付け・矩形挿入**
 
@@ -439,8 +439,8 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 | <kbd>D</kbd>, <kbd>X</kbd>  | `vi_xmap/delete-block-lines`      | 行末まで内容を削除 (文字指向なら行指向に変換)         |
 | <kbd>S</kbd>, <kbd>R</kbd>  | `vi_xmap/delete-lines`            | 行指向で内容を削除                                    |
 | <kbd>Y</kbd>                | `vi_xmap/copy-block-or-lines`     | 行末まで内容をコピー (文字指向なら行指向に変換)       |
-| <kbd>I</kbd>                | `vi_xmap/insert-mode`             | 後に挿入                                              |
-| <kbd>A</kbd>                | `vi_xmap/append-mode`             | 前に挿入                                              |
+| <kbd>I</kbd>                | `vi_xmap/insert-mode`             | 前に挿入                                              |
+| <kbd>A</kbd>                | `vi_xmap/append-mode`             | 後に挿入                                              |
 | <kbd>p</kbd>                | `vi_xmap/paste-after`             | 後に貼り付けて、内容を切り取り                        |
 | <kbd>P</kbd>                | `vi_xmap/paste-before`            | 前に貼り付けて、内容を切り取り                        |
 
@@ -450,11 +450,11 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 |:---------------------------:|:----------------------------------|:------------------------------------------------------|
 | <kbd>r {char}</kbd>         | `vi_xmap/visual-replace-char`     | 範囲内の文字を置換                                    |
 | <kbd>J</kbd>                | `vi_xmap/connect-line-with-space` | 行連結 (スペース区切り)                               |
-| <kbd>g J</kbd>              | `vi_xmap/connect-line`            | 行連結 (スペース区切り)                               |
+| <kbd>g J</kbd>              | `vi_xmap/connect-line`            | 行連結                                                |
 | <kbd>C-a</kbd>              | `vi_xmap/increment`               | 範囲内の整数をN[1]増やす                              |
 | <kbd>C-x</kbd>              | `vi_xmap/decrement`               | 範囲内の整数をN[1]減らす                              |
 | <kbd>g C-a</kbd>            | `vi_xmap/progressive-increment`   | 範囲内のk番目の整数をN[1]*k増やす                     |
-| <kbd>g C-x</kbd>            | `vi_xmap/progressive-decrement`   | 範囲内のk番目の整数をN[1]*k増やす                     |
+| <kbd>g C-x</kbd>            | `vi_xmap/progressive-decrement`   | 範囲内のk番目の整数をN[1]*k減らす                     |
 
 **シェルの操作**
 

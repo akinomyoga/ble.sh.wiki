@@ -221,45 +221,45 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 
 | Key combination        | Widget                       | Description           |
 |:----------------------:|:-----------------------------|:----------------------|
-| <kbd>C-z</kbd>         | (shell command) `fg`         | `fg` コマンドの実行   |
-| <kbd>paste_begin</kbd> | `vi-command/bracketed-paste` | (内部用途)            |
+| <kbd>C-z</kbd>         | (shell command) `fg`         | Run `fg` command      |
+| <kbd>paste_begin</kbd> | `vi-command/bracketed-paste` | (Internal use)        |
 
-## 6.2 各モードのコマンド
+## 6.2 Commands specific to each mode
 
-### 6.2.1 挿入モード (`vi_imap`)
+### 6.2.1 Insert mode (`vi_imap`)
 
-挿入モードには細かく見ると (通常の) 挿入モード、置換モード、仮想置換モードがあります。
-挿入モードのキー操作は以下を除いて殆ど「4. コマンドライン編集」で述べたものと同様です。
+Insert mode can be categorized into three minor modes, (usual) insert mode, replace mode and virtual replace mode.
+The key bindings of insert mode is the same as the one described in [[§4 Edit|Manual-§4-Editing]] exept for the following ones.
 
-**モード変更**
+**Switch mode**
 
-| Key combination                   | Widget                                      | Description                         |
-|:---------------------------------:|:--------------------------------------------|:------------------------------------|
-| <kbd>insert</kbd>                 | `vi_imap/overwrite-mode`                    | 置換モード                          |
-| <kbd>ESC</kbd>, <kbd>C-[</kbd>    | `vi_imap/normal-mode`                       | ノーマルモード                      |
-| <kbd>C-c</kbd>                    | `vi_imap/normal-mode-without-insert-leave`  | ノーマルモード (特殊動作キャンセル) |
-| <kbd>C-o</kbd>                    | `vi_imap/single-command-mode`               | 単一コマンドモード                  |
+| Key combination                   | Widget                                      | Description                                       |
+|:---------------------------------:|:--------------------------------------------|:--------------------------------------------------|
+| <kbd>insert</kbd>                 | `vi_imap/overwrite-mode`                    | Switch to replace mode                            |
+| <kbd>ESC</kbd>, <kbd>C-[</kbd>    | `vi_imap/normal-mode`                       | Switch to normal mode                             |
+| <kbd>C-c</kbd>                    | `vi_imap/normal-mode-without-insert-leave`  | Switch to normal mode (without special operation) |
+| <kbd>C-o</kbd>                    | `vi_imap/single-command-mode`               | Enter to insert-normal mode                       |
 
-**編集**
+**Edit**
 
-| Key combination| Widget                         | Description                 |
-|:---------------|:-------------------------------|:----------------------------|
-| <kbd>C-w</kbd> | `vi_imap/delete-backward-word` | 単語削除                    |
-| <kbd>SP</kbd>  | `magic-space`                  | 各種展開の後、スペース挿入  |
+| Key combination| Widget                         | Description                        |
+|:---------------|:-------------------------------|:-----------------------------------|
+| <kbd>C-w</kbd> | `vi_imap/delete-backward-word` | Remove a word                      |
+| <kbd>SP</kbd>  | `magic-space`                  | Insert space after some expansions |
 
-**シェル操作**
+**Shell operations**
 
-| Key combination                                 | Widget                                            | Description                           |
-|:-----------------------------------------------:|:--------------------------------------------------|:--------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                                     | コマンド実行                          |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `vi_imap/accept-single-line-or vi_imap/newline`   | 状況によりコマンド実行または改行挿入  |
-| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                                            | ベル・キャンセル                      |
-| <kbd>C-l</kbd>                                  | `clear-screen`                                    | 画面再描画                            |
-| <kbd>f1</kbd>                                   | `command-help`                                    | 現在位置のコマンドのヘルプを表示      |
-| <kbd>C-x C-v</kbd>                              | `display-shell-version`                           | シェルバージョンを表示                |
-| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`                        | コマンドを編集して実行                |
+| Key combination                                 | Widget                                            | Description                                |
+|:-----------------------------------------------:|:--------------------------------------------------|:-------------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                                     | Run command                                |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `vi_imap/accept-single-line-or vi_imap/newline`   | Run command or insert a new line           |
+| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                                            | Ring bell and cancel the current operation |
+| <kbd>C-l</kbd>                                  | `clear-screen`                                    | Clera screen and redraw the line           |
+| <kbd>f1</kbd>                                   | `command-help`                                    | Show help of the current command           |
+| <kbd>C-x C-v</kbd>                              | `display-shell-version`                           | Show the shell version                     |
+| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`                        | Edit command in the editor and run         |
 
-**内部用途**
+**Internal use**
 
 | Key combination                   | Widget                      |
 |:---------------------------------:|:----------------------------|
@@ -267,107 +267,107 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>\_\_default\_\_</kbd>        | `vi_imap/__default__`       |
 | <kbd>\_\_before_widget\_\_</kbd>  | `vi_imap/__before_widget__` |
 
-### 6.2.2 ノーマルモード (`vi_nmap`)
+### 6.2.2 Normal mode (`vi_nmap`)
 
-ノーマルモードには通常のノーマルモードの他に単一コマンドモードがあります。
-単一コマンドモードではコマンドを一つ実行すると元の挿入モードに戻ります。
+Normal mode can be categorized into two modes, (usual) normal mode and insert-normal mode.
+In insert-normal mode, the mode switches to insert mode after one command is applied.
 
-**キャンセル**
+**Cancel**
 
-| Key combination                 | Widget                      | Description |
-|:-------------------------------:|:----------------------------|:------------|
-| <kbd>ESC</kbd>, <kbd>C-[</kbd>  | `vi-command/bell`           | ベル        |
-| <kbd>C-c</kbd>                  | `vi-command/cancel`         | キャンセル  |
+| Key combination                 | Widget                      | Description           |
+|:-------------------------------:|:----------------------------|:----------------------|
+| <kbd>ESC</kbd>, <kbd>C-[</kbd>  | `vi-command/bell`           | Ring bell and cancel  |
+| <kbd>C-c</kbd>                  | `vi-command/cancel`         | Cancel                |
 
 
-**モード切替に関する操作**
+**Switch mode**
 
-| Key combination                 | Widget                                      | Description                           |
-|:-------------------------------:|:--------------------------------------------|:--------------------------------------|
-| <kbd>C-\\ C-n</kbd>             | `nop`                                       | `vi_nmap` (何もしない)                |
-| <kbd>a</kbd>                    | `vi_nmap/append-mode`                       | `vi_imap` 挿入モード @現在の文字の後  |
-| <kbd>A</kbd>                    | `vi_nmap/append-mode-at-end-of-line`        | `vi_imap` 挿入モード @行末            |
-| <kbd>i</kbd>, <kbd>insert</kbd> | `vi_nmap/insert-mode`                       | `vi_imap` 挿入モード @現在の文字の前  |
-| <kbd>I</kbd>                    | `vi_nmap/insert-mode-at-first-non-space`    | `vi_imap` 挿入モード @非空白の行頭    |
-| <kbd>g I</kbd>                  | `vi_nmap/insert-mode-at-beginning-of-line`  | `vi_imap` 挿入モード @行頭            |
-| <kbd>o</kbd>                    | `vi_nmap/insert-mode-at-forward-line`       | `vi_imap` 挿入モード @次に新しい行    |
-| <kbd>O</kbd>                    | `vi_nmap/insert-mode-at-backward-line`      | `vi_imap` 挿入モード @前に新しい行    |
-| <kbd>R</kbd>                    | `vi_nmap/replace-mode`                      | `vi_imap` 置換モード                  |
-| <kbd>g R</kbd>                  | `vi_nmap/virtual-replace-mode`              | `vi_imap` 仮想置換モード              |
-| <kbd>g i</kbd>                  | `vi_nmap/insert-mode-at-previous-point`     | `vi_imap` 前回の位置                  |
-| <kbd>v</kbd>                    | `vi_nmap/charwise-visual-mode`              | `vi_xmap` ビジュアルモード            |
-| <kbd>V</kbd>                    | `vi_nmap/linewise-visual-mode`              | `vi_xmap` 行ビジュアルモード          |
-| <kbd>C-v</kbd>, <kbd>C-q</kbd>  | `vi_nmap/blockwise-visual-mode`             | `vi_xmap` 矩形ビジュアルモード        |
-| <kbd>g v</kbd>                  | `vi-command/previous-visual-area`           | `vi_xmap` 前回のビジュアルモード      |
-| <kbd>g h</kbd>                  | `vi_nmap/charwise-select-mode`              | `vi_smap` 選択モード                  |
-| <kbd>g H</kbd>                  | `vi_nmap/linewise-select-mode`              | `vi_smap` 行選択モード                |
-| <kbd>g C-h</kbd>                | `vi_nmap/blockwise-select-mode`             | `vi_smap` 矩形選択モード              |
+| Key combination                 | Widget                                      | Description                                                         |
+|:-------------------------------:|:--------------------------------------------|:--------------------------------------------------------------------|
+| <kbd>C-\\ C-n</kbd>             | `nop`                                       | `vi_nmap` (Do nothing)                                              |
+| <kbd>a</kbd>                    | `vi_nmap/append-mode`                       | `vi_imap` Enter insert mode after the current character             |
+| <kbd>A</kbd>                    | `vi_nmap/append-mode-at-end-of-line`        | `vi_imap` Enter insert mode at the end of the line                  |
+| <kbd>i</kbd>, <kbd>insert</kbd> | `vi_nmap/insert-mode`                       | `vi_imap` Enter insert mode before the current character            |
+| <kbd>I</kbd>                    | `vi_nmap/insert-mode-at-first-non-space`    | `vi_imap` Enter insert mode at the non-space beginning of the line  |
+| <kbd>g I</kbd>                  | `vi_nmap/insert-mode-at-beginning-of-line`  | `vi_imap` Enter insert mode at the beginning of the line            |
+| <kbd>o</kbd>                    | `vi_nmap/insert-mode-at-forward-line`       | `vi_imap` Enter insert mode at a new line after the current line    |
+| <kbd>O</kbd>                    | `vi_nmap/insert-mode-at-backward-line`      | `vi_imap` Enter insert mode at a new line before the current line   |
+| <kbd>R</kbd>                    | `vi_nmap/replace-mode`                      | `vi_imap` Enter replace mode                                        |
+| <kbd>g R</kbd>                  | `vi_nmap/virtual-replace-mode`              | `vi_imap` Enter virtual replace mode                                |
+| <kbd>g i</kbd>                  | `vi_nmap/insert-mode-at-previous-point`     | `vi_imap` Enter insert mode at the previous position                |
+| <kbd>v</kbd>                    | `vi_nmap/charwise-visual-mode`              | `vi_xmap` Enter characterwise visual mode                           |
+| <kbd>V</kbd>                    | `vi_nmap/linewise-visual-mode`              | `vi_xmap` Enter linewise visual mode                                |
+| <kbd>C-v</kbd>, <kbd>C-q</kbd>  | `vi_nmap/blockwise-visual-mode`             | `vi_xmap` Enter blockwise visual mode                               |
+| <kbd>g v</kbd>                  | `vi-command/previous-visual-area`           | `vi_xmap` Enter previous visual mode with the previous range        |
+| <kbd>g h</kbd>                  | `vi_nmap/charwise-select-mode`              | `vi_smap` Enter characterwise select mode                           |
+| <kbd>g H</kbd>                  | `vi_nmap/linewise-select-mode`              | `vi_smap` Enter linewise select mode                                |
+| <kbd>g C-h</kbd>                | `vi_nmap/blockwise-select-mode`             | `vi_smap` Enter blockwise select mode                               |
 
-**行単位の操作**
+**Linewise operation**
 
-| Key combination     | Widget                                  | Description                     |
-|:-------------------:|:----------------------------------------|:--------------------------------|
-| <kbd>Y</kbd>        | `vi_nmap/copy-current-line`             | 現在の行をコピー                |
-| <kbd>S</kbd>        | `vi_nmap/kill-current-line-and-insert`  | 現在行を切り取り、挿入モードに  |
-| <kbd>D</kbd>        | `vi_nmap/kill-forward-line`             | 行末まで切り取る                |
-| <kbd>C</kbd>        | `vi_nmap/kill-forward-line-and-insert`  | 行末まで切り取り、挿入モードに  |
-| <kbd>J</kbd>        | `vi_nmap/connect-line-with-space`       | 行をスペースで連結              |
-| <kbd>g J</kbd>      | `vi_nmap/connect-line`                  | 行を連結                        |
+| Key combination     | Widget                                  | Description                                                                       |
+|:-------------------:|:----------------------------------------|:----------------------------------------------------------------------------------|
+| <kbd>Y</kbd>        | `vi_nmap/copy-current-line`             | Copy current line                                                                 |
+| <kbd>S</kbd>        | `vi_nmap/kill-current-line-and-insert`  | Cut current line and enter insert mode                                            |
+| <kbd>D</kbd>        | `vi_nmap/kill-forward-line`             | Cut the range between current position and the end of line                        |
+| <kbd>C</kbd>        | `vi_nmap/kill-forward-line-and-insert`  | Cut the range between current position and the end of line and enter insert mode  |
+| <kbd>J</kbd>        | `vi_nmap/connect-line-with-space`       | Join lines by spaces                                                              |
+| <kbd>g J</kbd>      | `vi_nmap/connect-line`                  | Join lines                                                                        |
 
-**スクロール**
+**Scroll**
 
-| Key combination                   | Widget                            | Description                             |
-|:---------------------------------:|:----------------------------------|:----------------------------------------|
-| <kbd>C-d</kbd>                    | `vi-command/forward-line-scroll`  | `N`行[半画面]次の行に移動してスクロール |
-| <kbd>C-e</kbd>                    | `vi-command/forward-scroll`       | `N`行[半画面]だけ次にスクロール         |
-| <kbd>C-u</kbd>                    | `vi-command/backward-line-scroll` | `N`行[半画面]前の行に移動してスクロール |
-| <kbd>C-y</kbd>                    | `vi-command/backward-scroll`      | `N`行[半画面]だけ前にスクロール         |
-| <kbd>C-f</kbd>, <kbd>next</kbd>   | `vi-command/pagedown`             | `N`頁[1頁]次に移動してスクロール        |
-| <kbd>C-b</kbd>, <kbd>prior</kbd>  | `vi-command/pageup`               | `N`頁[1頁]前に移動してスクロール        |
+| Key combination                   | Widget                            | Description                                       |
+|:---------------------------------:|:----------------------------------|:--------------------------------------------------|
+| <kbd>C-d</kbd>                    | `vi-command/forward-line-scroll`  | Move `N` lines [a half page] forward and scroll   |
+| <kbd>C-e</kbd>                    | `vi-command/forward-scroll`       | Scroll forward by `N` lines [a half page]         |
+| <kbd>C-u</kbd>                    | `vi-command/backward-line-scroll` | Move `N` lines [a half page] backward and scroll  |
+| <kbd>C-y</kbd>                    | `vi-command/backward-scroll`      | Scroll backward by `N` lines [a half page]        |
+| <kbd>C-f</kbd>, <kbd>next</kbd>   | `vi-command/pagedown`             | Move `N`[1] pages forward and scroll              |
+| <kbd>C-b</kbd>, <kbd>prior</kbd>  | `vi-command/pageup`               | Move `N`[1] pages backward and scroll             |
 
-**文字単位の操作**
+**Characterwise operation**
 
-| Key combination                 | Widget                                  | Description                           |
-|:-------------------------------:|:----------------------------------------|:--------------------------------------|
-| <kbd>~</kbd>                    | `vi_nmap/forward-char-toggle-case`      | 大文字小文字を切り替えてN[1]文字進む  |
-| <kbd>x</kbd>, <kbd>delete</kbd> | `vi_nmap/kill-forward-char`             | 現在の文字を削除                      |
-| <kbd>s</kbd>                    | `vi_nmap/kill-forward-char-and-insert`  | 現在の文字を削除して、挿入モードに    |
-| <kbd>X</kbd>                    | `vi_nmap/kill-backward-char`            | 前の文字を削除                        |
-| <kbd>r</kbd>                    | `vi_nmap/replace-char`                  | 現在の文字を置換                      |
-| <kbd>g r</kbd>                  | `vi_nmap/virtual-replace-char`          | 現在の文字を仮想置換                  |
+| Key combination                 | Widget                                  | Description                                             |
+|:-------------------------------:|:----------------------------------------|:--------------------------------------------------------|
+| <kbd>~</kbd>                    | `vi_nmap/forward-char-toggle-case`      | Move `N`[1] characters forward toggling the cases       |
+| <kbd>x</kbd>, <kbd>delete</kbd> | `vi_nmap/kill-forward-char`             | Delete the current character                            |
+| <kbd>s</kbd>                    | `vi_nmap/kill-forward-char-and-insert`  | Delete the current character and enter insert mode      |
+| <kbd>X</kbd>                    | `vi_nmap/kill-backward-char`            | Dlete the previous character                            |
+| <kbd>r</kbd>                    | `vi_nmap/replace-char`                  | Replace the current character                           |
+| <kbd>g r</kbd>                  | `vi_nmap/virtual-replace-char`          | Replace the current character considering visual width  |
 
-**整数の操作**
+**Operation to numbers**
 
-| Key combination| Widget              | Description      |
-|:--------------:|:--------------------|:-----------------|
-| <kbd>C-a</kbd> | `vi_nmap/increment` | 整数をN[1]増やす |
-| <kbd>C-x</kbd> | `vi_nmap/decrement` | 整数をN[1]減らす |
+| Key combination| Widget              | Description                   |
+|:--------------:|:--------------------|:------------------------------|
+| <kbd>C-a</kbd> | `vi_nmap/increment` | Increase the number by `N`[1] |
+| <kbd>C-x</kbd> | `vi_nmap/decrement` | Decrease the number by `N`[1] |
 
-**レジスタ・貼り付け・記録・再生**
+**Paste/Record/Replay registers**
 
-| Key combination     | Widget                    | Description         |
-|:-------------------:|:--------------------------|:--------------------|
-| <kbd>p</kbd>        | `vi_nmap/paste-after`     | 現在位置の次に挿入  |
-| <kbd>P</kbd>        | `vi_nmap/paste-before`    | 現在位置の前に挿入  |
-| <kbd>q {char}</kbd> | `vi_nmap/record-register` | マクロの記録開始    |
-| <kbd>@ {char}</kbd> | `vi_nmap/play-register`   | マクロの再生        |
+| Key combination     | Widget                    | Description                         |
+|:-------------------:|:--------------------------|:------------------------------------|
+| <kbd>p</kbd>        | `vi_nmap/paste-after`     | Paste after the current character   |
+| <kbd>P</kbd>        | `vi_nmap/paste-before`    | Paste before the current character  |
+| <kbd>q {char}</kbd> | `vi_nmap/record-register` | Start/End recording a macro         |
+| <kbd>@ {char}</kbd> | `vi_nmap/play-register`   | Replay a macro                      |
 
-**やり直し・繰り返し**
+**Undo and redo**
 
-| Key combination   | Widget                    | Description           |
-|:-----------------:|:--------------------------|:----------------------|
-| <kbd>.</kbd>      | `vi_nmap/repeat`          | 直前の編集を繰り返し  |
-| <kbd>u</kbd>      | `vi_nmap/undo`            | 元に戻す              |
-| <kbd>C-r</kbd>    | `vi_nmap/redo`            | やり直す              |
-| <kbd>U</kbd>      | `vi_nmap/revert`          | 完全に元に戻す        |
+| Key combination   | Widget                    | Description                 |
+|:-----------------:|:--------------------------|:----------------------------|
+| <kbd>.</kbd>      | `vi_nmap/repeat`          | Repeat the previous command |
+| <kbd>u</kbd>      | `vi_nmap/undo`            | Undo                        |
+| <kbd>C-r</kbd>    | `vi_nmap/redo`            | Redo                        |
+| <kbd>U</kbd>      | `vi_nmap/revert`          | Undo all                    |
 
-**マーク**
+**Mark**
 
-| Key combination     | Widget                    | Description       |
-|:-------------------:|:--------------------------|:------------------|
-| <kbd>m {char}</kbd> | `vi-command/set-mark`     | 現在位置にマーク  |
+| Key combination     | Widget                    | Description                |
+|:-------------------:|:--------------------------|:---------------------------|
+| <kbd>m {char}</kbd> | `vi-command/set-mark`     | Mark the current position  |
 
-**再描画・情報表示**
+**Redraw and show information**
 
 | Key combination                    | Widget                                          |
 |:----------------------------------:|:------------------------------------------------|
@@ -380,110 +380,110 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>z .</kbd>                     | `vi_nmap/scroll-to-center-non-space-and-redraw` |
 | <kbd>C-g</kbd>                     | `vi-command/show-line-info`                     |
 
-**シェルの操作**
+**Shell operations**
 
-| Key combination                   | Widget                                                                | Description                             |
-|:---------------------------------:|:----------------------------------------------------------------------|:----------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `vi-command/accept-line`                                              | コマンド実行                            |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `vi-command/accept-single-line-or vi-command/forward-first-non-space` | 状態に応じてコマンド実行または改行挿入  |
-| <kbd>C-l</kbd>                    | `clear-screen`                                                        | 再描画                                  |
-| <kbd>C-d</kbd>                    | `vi-command/exit-on-empty-line`                                       | 空文字列の時、シェルを終了。他の時、<kbd>C-e</kbd> と同じ |
-| <kbd>K</kbd>, <kbd>f1</kbd>       | `vi_nmap/command-help`                                                | 現在位置のコマンドのヘルプを表示        |
-| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>    | `vi-command:q`                                                        | シェルを終了する                        |
+| Key combination                   | Widget                                                                | Description                                                   |
+|:---------------------------------:|:----------------------------------------------------------------------|:--------------------------------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `vi-command/accept-line`                                              | Run the command                                               |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `vi-command/accept-single-line-or vi-command/forward-first-non-space` | Run the command or insert a new line                          |
+| <kbd>C-l</kbd>                    | `clear-screen`                                                        | Clear screen and redraw the line                              |
+| <kbd>C-d</kbd>                    | `vi-command/exit-on-empty-line`                                       | Exit the shell for empty line, or the same as <kbd>C-e</kbd>  |
+| <kbd>K</kbd>, <kbd>f1</kbd>       | `vi_nmap/command-help`                                                | Show help of the current command                              |
+| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>    | `vi-command:q`                                                        | Exit the shell                                                |
 
-**内部用途**
+**Internal use**
 
 | Key combination                 | Widget                      |
 |:-------------------------------:|:----------------------------|
 | <kbd>\_\_default\_\_</kbd>      | `vi-command/decompose-meta` |
 | <kbd>auto_complete_enter</kbd>  | `auto-complete-enter`       |
 
-### 6.2.3 オペレータ待機モード (`vi_omap`)
+### 6.2.3 Operator-pending mode (`vi_omap`)
 
-| Key combination                                 | Widget                        | Description                                     |
-|:-----------------------------------------------:|:------------------------------|:------------------------------------------------|
-| <kbd>C-\\ C-n</kbd>                             | `nop`                         | (何もしない)                                    |
-| <kbd>ESC</kbd>, <kbd>C-[</kbd>, <kbd>C-c</kbd>  | `vi_omap/cancel`              | キャンセル                                      |
-| <kbd>v</kbd>                                    | `vi_omap/switch-to-charwise`  | 作用対象をinclusive/exclusive反転して文字指向に |
-| <kbd>V</kbd>                                    | `vi_omap/switch-to-linewise`  | 作用対象を行指向に                              |
-| <kbd>C-v</kbd>, <kbd>C-q</kbd>                  | `vi_omap/switch-to-blockwise` | 作用対象を矩形範囲に                            |
-| <kbd>\_\_default\_\_</kbd>                      | `vi_omap/__default__`         | (内部用途)                                      |
+| Key combination                                 | Widget                        | Description                                                      |
+|:-----------------------------------------------:|:------------------------------|:-----------------------------------------------------------------|
+| <kbd>C-\\ C-n</kbd>                             | `nop`                         | (Do nothing)                                                     |
+| <kbd>ESC</kbd>, <kbd>C-[</kbd>, <kbd>C-c</kbd>  | `vi_omap/cancel`              | Cancel                                                           |
+| <kbd>v</kbd>                                    | `vi_omap/switch-to-charwise`  | Force operand to be characterwise and toggle inclusive/exclusive |
+| <kbd>V</kbd>                                    | `vi_omap/switch-to-linewise`  | Force operand to be linewise                                     |
+| <kbd>C-v</kbd>, <kbd>C-q</kbd>                  | `vi_omap/switch-to-blockwise` | Force operand to be blockwise                                    |
+| <kbd>\_\_default\_\_</kbd>                      | `vi_omap/__default__`         | (Internal use)                                                   |
 
-### 6.2.4 ビジュアルモード (`vi_xmap`)
+### 6.2.4 Visual mode (`vi_xmap`)
 
-ビジュアルモードには細かく見ると (文字指向の) ビジュアルモード、行ビジュアルモード、矩形ビジュアルモードがあります。
+Visual mode can be categorized into three minor modes, characterwise visual mode, linewise visual mode and blockwise visual mode.
 
-**モード変更**
+**Switch mode**
 
-| Key combination                                           | Widget                            | Description                   |
-|:---------------------------------------------------------:|:----------------------------------|:------------------------------|
-| <kbd>ESC</kbd>, <kbd>C-[</kbd>                            | `vi_xmap/exit`                    | 終了                          |
-| <kbd>C-c</kbd>, <kbd>C-\\ C-n</kbd>, <kbd>C-\\ C-g</kbd>  | `vi_xmap/cancel`                  | キャンセル                    |
-| <kbd>v</kbd>                                              | `vi_xmap/switch-to-charwise`      | ビジュアルモード              |
-| <kbd>V</kbd>                                              | `vi_xmap/switch-to-linewise`      | 行ビジュアルモード            |
-| <kbd>C-v</kbd>, <kbd>C-q</kbd>                            | `vi_xmap/switch-to-blockwise`     | 矩形ビジュアルモード          |
-| <kbd>g v</kbd>                                            | `vi-command/previous-visual-area` | 前回のビジュアルモードの状態  |
-| <kbd>C-g</kbd>                                            | `vi_xmap/switch-to-select`        | 選択モード                    |
+| Key combination                                           | Widget                            | Description                                   |
+|:---------------------------------------------------------:|:----------------------------------|:----------------------------------------------|
+| <kbd>ESC</kbd>, <kbd>C-[</kbd>                            | `vi_xmap/exit`                    | Exit visual mode                              |
+| <kbd>C-c</kbd>, <kbd>C-\\ C-n</kbd>, <kbd>C-\\ C-g</kbd>  | `vi_xmap/cancel`                  | Cancel visual mode                            |
+| <kbd>v</kbd>                                              | `vi_xmap/switch-to-charwise`      | Switch to characterwise visual mode           |
+| <kbd>V</kbd>                                              | `vi_xmap/switch-to-linewise`      | Switch to linewise visual mode                |
+| <kbd>C-v</kbd>, <kbd>C-q</kbd>                            | `vi_xmap/switch-to-blockwise`     | Switch to blockwise visual mode               |
+| <kbd>g v</kbd>                                            | `vi-command/previous-visual-area` | Restore the state of the previous visual mode |
+| <kbd>C-g</kbd>                                            | `vi_xmap/switch-to-select`        | Switch to select mode                         |
 
-**移動**
+**Move**
 
-| Key combination         | Widget                        |
-|:-----------------------:|:------------------------------|
-| <kbd>o</kbd>            | `vi_xmap/exchange-points`     |
-| <kbd>O</kbd>            | `vi_xmap/exchange-boundaries` |
+| Key combination         | Widget                        | Description                                                                                 |
+|:-----------------------:|:------------------------------|:--------------------------------------------------------------------------------------------|
+| <kbd>o</kbd>            | `vi_xmap/exchange-points`     | Exchange the current position and the starting position                                     |
+| <kbd>O</kbd>            | `vi_xmap/exchange-boundaries` | Exchange the left and right boundaries in blockwise mode, or otherwise the same with above  |
 
-**コピー・貼り付け・矩形挿入**
+**Copy, Paste, Insert block**
+
+| Key combination             | Widget                            | Description                                                                                           |
+|:---------------------------:|:----------------------------------|:------------------------------------------------------------------------------------------------------|
+| <kbd>C</kbd>                | `vi_xmap/replace-block-lines`     | Delete the forward text until the end of line and insert (characterwise mode is treated as linewise)  |
+| <kbd>D</kbd>, <kbd>X</kbd>  | `vi_xmap/delete-block-lines`      | Delete the forward text until the end of line (characterwise mode is treated as linewise)             |
+| <kbd>S</kbd>, <kbd>R</kbd>  | `vi_xmap/delete-lines`            | Delete linewise                                                                                       |
+| <kbd>Y</kbd>                | `vi_xmap/copy-block-or-lines`     | Copy the forward text until the end of line (characterwise mode is treated as linewise)               |
+| <kbd>I</kbd>                | `vi_xmap/insert-mode`             | Insert before the selection                                                                           |
+| <kbd>A</kbd>                | `vi_xmap/append-mode`             | Insert after the selection                                                                            |
+| <kbd>p</kbd>                | `vi_xmap/paste-after`             | Insert after the selection and cut the content of the selection                                       |
+| <kbd>P</kbd>                | `vi_xmap/paste-before`            | Insert before the selection and cut the content of the selection                                      |
+
+**Conversion**
 
 | Key combination             | Widget                            | Description                                           |
 |:---------------------------:|:----------------------------------|:------------------------------------------------------|
-| <kbd>C</kbd>                | `vi_xmap/replace-block-lines`     | 行末まで内容を削除して挿入 (文字指向なら行指向に変換) |
-| <kbd>D</kbd>, <kbd>X</kbd>  | `vi_xmap/delete-block-lines`      | 行末まで内容を削除 (文字指向なら行指向に変換)         |
-| <kbd>S</kbd>, <kbd>R</kbd>  | `vi_xmap/delete-lines`            | 行指向で内容を削除                                    |
-| <kbd>Y</kbd>                | `vi_xmap/copy-block-or-lines`     | 行末まで内容をコピー (文字指向なら行指向に変換)       |
-| <kbd>I</kbd>                | `vi_xmap/insert-mode`             | 後に挿入                                              |
-| <kbd>A</kbd>                | `vi_xmap/append-mode`             | 前に挿入                                              |
-| <kbd>p</kbd>                | `vi_xmap/paste-after`             | 後に貼り付けて、内容を切り取り                        |
-| <kbd>P</kbd>                | `vi_xmap/paste-before`            | 前に貼り付けて、内容を切り取り                        |
+| <kbd>r {char}</kbd>         | `vi_xmap/visual-replace-char`     | Replace characters in the selection                   |
+| <kbd>J</kbd>                | `vi_xmap/connect-line-with-space` | Connect lines with spaces                             |
+| <kbd>g J</kbd>              | `vi_xmap/connect-line`            | Connect lines                                         |
+| <kbd>C-a</kbd>              | `vi_xmap/increment`               | Increase numbers in the selection by `N`[1]           |
+| <kbd>C-x</kbd>              | `vi_xmap/decrement`               | Decrease numbers in the selection by `N`[1]           |
+| <kbd>g C-a</kbd>            | `vi_xmap/progressive-increment`   | Increase k'th number in the selection by `N`[1]*k     |
+| <kbd>g C-x</kbd>            | `vi_xmap/progressive-decrement`   | Decrease k'th number in the selection by `N`[1]*k     |
 
-**範囲内の変換**
-
-| Key combination             | Widget                            | Description                                           |
-|:---------------------------:|:----------------------------------|:------------------------------------------------------|
-| <kbd>r {char}</kbd>         | `vi_xmap/visual-replace-char`     | 範囲内の文字を置換                                    |
-| <kbd>J</kbd>                | `vi_xmap/connect-line-with-space` | 行連結 (スペース区切り)                               |
-| <kbd>g J</kbd>              | `vi_xmap/connect-line`            | 行連結 (スペース区切り)                               |
-| <kbd>C-a</kbd>              | `vi_xmap/increment`               | 範囲内の整数をN[1]増やす                              |
-| <kbd>C-x</kbd>              | `vi_xmap/decrement`               | 範囲内の整数をN[1]減らす                              |
-| <kbd>g C-a</kbd>            | `vi_xmap/progressive-increment`   | 範囲内のk番目の整数をN[1]*k増やす                     |
-| <kbd>g C-x</kbd>            | `vi_xmap/progressive-decrement`   | 範囲内のk番目の整数をN[1]*k増やす                     |
-
-**シェルの操作**
+**Shell operation**
 
 | Key combination             | Widget                 | Description                          |
 |:---------------------------:|:-----------------------|:-------------------------------------|
-| <kbd>f1</kbd>, <kbd>K</kbd> | `vi_xmap/command-help` | 現在位置のコマンドのヘルプを表示する |
+| <kbd>f1</kbd>, <kbd>K</kbd> | `vi_xmap/command-help` | Show help of the current command     |
 
-**内部用途**
+**Internal use**
 
 | Key combination             | Widget                        |
 |:---------------------------:|:------------------------------|
 | <kbd>\_\_default\_\_</kbd>  | `vi-command/decompose-meta`   |
 
-### 6.2.5 選択モード (`vi_smap`)
+### 6.2.5 Select mode (`vi_smap`)
 
-選択モードには細かく見ると (文字指向の) 選択モード、行選択モード、矩形選択モードがあります。
+Select mode has three minor modes, characterwise select mode, linewise select mode and blockwise select mode.
 
-**モード変更**
+**Switch mode**
 
-| Key combination                                           | Widget                                | Description           |
-|:----------------------------------------------------------|:--------------------------------------|-----------------------|
-| <kbd>ESC</kbd>, <kbd>C-[</kbd>                            | `vi_xmap/exit`                        | 終了                  |
-| <kbd>C-c</kbd>, <kbd>C-\\ C-n</kbd>, <kbd>C-\\ C-g</kbd>  | `vi_xmap/cancel`                      | キャンセル            |
-| <kbd>C-\\ C-n</kbd>                                       | `nop`                                 | (何もしない)          |
-| <kbd>C-v</kbd>, <kbd>C-q</kbd>                            | `vi_xmap/switch-to-visual-blockwise`  | 矩形ビジュアルモード  |
-| <kbd>C-g</kbd>                                            | `vi_xmap/switch-to-visual`            | ビジュアルモード      |
+| Key combination                                           | Widget                                | Description                           |
+|:----------------------------------------------------------|:--------------------------------------|---------------------------------------|
+| <kbd>ESC</kbd>, <kbd>C-[</kbd>                            | `vi_xmap/exit`                        | Exit select mode                      |
+| <kbd>C-c</kbd>, <kbd>C-\\ C-n</kbd>, <kbd>C-\\ C-g</kbd>  | `vi_xmap/cancel`                      | Cancel select mode                    |
+| <kbd>C-\\ C-n</kbd>                                       | `nop`                                 | (Do nothing)                          |
+| <kbd>C-v</kbd>, <kbd>C-q</kbd>                            | `vi_xmap/switch-to-visual-blockwise`  | Switch to blockwise visual mode       |
+| <kbd>C-g</kbd>                                            | `vi_xmap/switch-to-visual`            | Switch to character wise visual mode  |
 
-**移動: 文字単位**
+**Characterwise motion**
 
 | Key combination                                                       | Widget                                            |
 |:---------------------------------------------------------------------:|:--------------------------------------------------|
@@ -496,7 +496,7 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>S-C-?</kbd>, <kbd>S-DEL</kbd>, <kbd>S-C-h</kbd>, <kbd>S-BS</kbd> | `vi-command/backward-char wrap`                   |
 | <kbd>S-SP</kbd>                                                       | `vi-command/forward-char wrap`                    |
 
-**移動: 単語単位**
+**Wordwise motion**
 
 | Key combination       | Widget                                        |
 |:----------------------|:----------------------------------------------|
@@ -505,7 +505,7 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>S-C-right</kbd>  | `vi-command/forward-vword`                    |
 | <kbd>S-C-left</kbd>   | `vi-command/backward-vword`                   |
 
-**移動: 行頭・行末**
+**Motion to beginning/end of line**
 
 | Key combination                     | Widget                                                  |
 |:-----------------------------------:|:--------------------------------------------------------|
@@ -516,7 +516,7 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>S-end</kbd>                    | `vi-command/forward-eol`                                |
 | <kbd>S-C-m</kbd>, <kbd>S-RET</kbd>  | `vi-command/forward-first-non-space`                    |
 
-**移動: 行単位**
+**Linewise motion**
 
 | Key combination                                       | Widget                                        |
 |:------------------------------------------------------|:----------------------------------------------|
@@ -529,22 +529,22 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 | <kbd>S-C-home</kbd>                                   | `vi-command/nth-line`                         |
 | <kbd>S-C-end</kbd>                                    | `vi-command/last-line`                        |
 
-**編集**
+**Edit**
 
-| Key combination                                                                  | Widget                  | Description                |
-|:---------------------------------------------------------------------------------|:------------------------|----------------------------|
-| <kbd>\_\_defchar\_\_</kbd>                                                       | `vi_smap/self-insert`   | 選択範囲を削除して文字挿入 |
-| <kbd>delete</kbd>, <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `vi-command/operator d` | 選択範囲を削除             |
-| <kbd>C-a</kbd>                                                                   | `vi_xmap/increment`     | 範囲内の整数を1増やす      |
-| <kbd>C-x</kbd>                                                                   | `vi_xmap/decrement`     | 範囲内の整数を1減らす      |
+| Key combination                                                                  | Widget                  | Description                                    |
+|:---------------------------------------------------------------------------------|:------------------------|------------------------------------------------|
+| <kbd>\_\_defchar\_\_</kbd>                                                       | `vi_smap/self-insert`   | Delete the selection and insert the character  |
+| <kbd>delete</kbd>, <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `vi-command/operator d` | Delete the selection                           |
+| <kbd>C-a</kbd>                                                                   | `vi_xmap/increment`     | Increment number in the selection              |
+| <kbd>C-x</kbd>                                                                   | `vi_xmap/decrement`     | Decrement number in the selection              |
 
-**シェルの操作**
+**Shell operation**
 
 | Key combination             | Widget                        | Description                       |
 |:----------------------------|:------------------------------|:----------------------------------|
-| <kbd>f1</kbd>               | `vi_xmap/command-help`        | 現在位置のコマンドのヘルプを表示  |
+| <kbd>f1</kbd>               | `vi_xmap/command-help`        | Show help of the current command  |
 
-**内部用途**
+**Internal use**
 
 | Key combination             | Widget                        |
 |:----------------------------|:------------------------------|

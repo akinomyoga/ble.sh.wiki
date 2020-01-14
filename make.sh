@@ -7,6 +7,8 @@ function ble/is-function {
   declare -F "$1" &>/dev/null
 }
 
+#------------------------------------------------------------------------------
+
 TitleJP=()
 NameJP=()
 TitleUS=()
@@ -25,6 +27,7 @@ linkbar/register-section '§5 Emacs'  説明書-§5-Emacs              '§5 Emac
 linkbar/register-section '§6 Vim'    説明書-§6-Vim                '§6 Vim'   Manual-§6-Vim-Mode       
 linkbar/register-section '§7 補完'   説明書-§7-補完               '§7 Comp'  Manual-§7-Completion     
 linkbar/register-section '§8 他'     説明書-§8-その他             '§8 Misc'  Manual-§8-Miscellaneous  
+MaxSection=8
 
 function sub:generate-linkbar-english {
   local I=$1
@@ -45,6 +48,23 @@ function sub:generate-linkbar-english {
     fi
   done
 }
+
+function sub:generate-english-manual {
+  local i
+  for ((i=0;i<${#TitleJP[@]};i++)); do
+    local src=${NameJP[i]}.md
+    local dst=${NameUS[i]}.md
+    [[ -f $dst ]] && continue
+    local linkbar=$(sub:generate-linkbar-english "$i")
+    {
+      echo "$linkbar" &&
+        sed "/^\[ \*\*日本語\*\*/,/§$MaxSection/d" "$src" &&
+        echo "$linkbar"
+    } >> "$dst.part" && mv -i "$dst.part" "$dst"
+  done
+}
+
+#------------------------------------------------------------------------------
 
 if ble/is-function "sub:$1"; then
   sub:"$@"

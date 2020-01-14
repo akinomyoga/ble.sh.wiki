@@ -291,7 +291,7 @@ In the menu completion mode, the following bindings are available.
 bleopt complete_menu_complete=1
 ```
 
-If an non-empty value is set,
+If a non-empty value is set,
 <kbd>C-i</kbd> and <kbd>TAB</kbd> (or the widget `complete`)
 triggers the menu completion mode when the menu is shown.
 If this has an empty value,
@@ -491,7 +491,7 @@ The key sequence <kbd>C-x C-r</kbd> starts the dabbrev expansion mode.
 
 In dabbrev expansion mode, the following bindings are available.
 
-| Key combinations                 | Widget                 | Description                                                 |
+| Key combination                  | Widget                 | Description                                                 |
 |:--------------------------------:|:-----------------------|:------------------------------------------------------------|
 | <kbd>C-r</kbd>                   | `dabbrev/next`         | Go to next expansion                                        |
 | <kbd>C-s</kbd>                   | `dabbrev/prev`         | Go to previous expansion                                    |

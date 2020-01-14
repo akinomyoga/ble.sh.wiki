@@ -72,6 +72,7 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 ### 6.1.4 移動コマンド (motion)
 
+移動コマンドは現在位置を移動するコマンドでオペレータと組み合わせて使うこともできます。
 移動コマンドは `vi_nmap`, `vi_omap`, `vi_xmap` で利用可能です。
 `vi_nmap` 及び `vi_xmap` で移動コマンドを実行した時は対応する位置に移動します。
 `vi_omap` で移動コマンドを実行した時は、
@@ -138,7 +139,7 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 | <kbd>L</kbd>        | `vi-command/nth-last-line`      | linewise/jump | 下から`N`[1]行目の非空白行頭                                        |
 | <kbd>g g</kbd>      | `vi-command/history-beginning`  | linewise      | `N`個目[最初]の履歴項目 (nmap) / `N`行目[1行目]の非空白行頭 (omap)  |
 | <kbd>G</kbd>        | `vi-command/history-end`        | linewise      | `N`個目[最後]の履歴項目 (nmap) / `N`行目[最終行]の非空白行頭 (omap) |
-| <kbd>C-home</kbd>   | `vi-command/first-nol`          | linewise      | `N`行目[1行目]の非空白行頭 (omap)                                   |
+| <kbd>C-home</kbd>   | `vi-command/first-nol`          | linewise      | `N`行目[1行目]の非空白行頭                                          |
 | <kbd>C-end</kbd>    | `vi-command/last-eol`           | inclusive     | `N`行目[最終行]の行末                                               |
 
 **対応する括弧に移動する操作**

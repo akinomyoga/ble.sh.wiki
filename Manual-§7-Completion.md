@@ -20,7 +20,7 @@ function my/complete-load-hook {
 }
 
 blehook/eval-after-load complete my/complete-load-hook
-# <= ble-0.3
+# ble-0.3 and before
 # ble/array#push _ble_complete_load_hook my/complete-load-hook
 ```
 
@@ -73,12 +73,12 @@ OPTIONS
 By default, completion can be trigger by <kbd>C-i</kbd> or <kbd>TAB</kbd>.
 When the menu of completions are already shown, it enters the menu completion mode (described later).
 The first step of the process of the completion is to generate possible completions.
-Initially the programmable completion from the setting Bash builtin `complete` are checked,
-and if it is not available the completion generator of `ble.sh` is performed.
+Initially the programmable completion from the setting by Bash builtin `complete` are checked,
+and if it is not available the completion generator built in `ble.sh` is used instead.
 If there are no possible completions, ambiguous completion generation is performed.
 The next step is to insert the completion.
-It inserts the longest common prefix among possible completions and the text already inserted.
-In addition, when the possible completion is unique, suffixes and closing quotations are inserted.
+It inserts the longest common prefix among possible completions and the existing text.
+In addition, when the possible completion is unique, suffixes and closing quotations are inserted if needed.
 When there are multiple possible completions, a menu of the possible completions is shown.
 
 When <kbd>M-?</kbd> is pressed in Emacs editing mode (or when the widget `complete` receives `show_menu` as an argument),

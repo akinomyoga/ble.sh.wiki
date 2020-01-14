@@ -85,7 +85,7 @@ These control characters (originally received as characters) are converted to ke
 | <kbd>SS2</kbd>                | 142       | <kbd>PM</kbd>   | 158       |
 | <kbd>SS3</kbd>                | 143       | <kbd>APC</kbd>  | 159       |
 
-<i>keyname</i>s which represent the modifier keys themself are shown in the following table.
+<i>keyname</i>s which represent the modifier keys themselves are shown in the following table.
 
 | <i>keyname</i>     | Description |
 |:------------------:|:-----------:|
@@ -210,7 +210,7 @@ generated before/after the widgets invoked through
 ble-bind [-m KEYMAP] -f KSPECS WIDGET
 ```
 
-The function binds `KSPECS` to `WIDGERT`,
+The function binds `KSPECS` to `WIDGET`,
 i.e., registers the `WIDGET` as the widget to be called when the <i>kspecs</i> `KSPECS` is received.
 `KEYMAP` specifies a keymap in which the binding is registered.
 If `KEYMAP` is omitted, the base keymap for the current editing mode will be used.
@@ -254,7 +254,7 @@ ble-bind [-m KEYMAP] -s KSPECS KEYSEQ
 ```
 
 This binds `KSPECS` to a keyboard macro `KEYSEQ`
-specified with the form used in the `keyseq` for the Bash buitin `bind`.
+specified with the form used in the `keyseq` for the Bash builtin `bind`.
 
 ### 3.4.5 Removing binding
 
@@ -417,7 +417,7 @@ so `ble.sh` receives <kbd>ESC</kbd> always accompanied by the next byte.
 If you want to distinguish "isolated <kbd>ESC</kbd>" from "modifier <kbd>ESC</kbd>",
 please avoid to use Screen's command `bindkey -t` for the key sequences starting from <kbd>ESC</kbd>.
 
-### 3.5.4 Timeout of the terminal multiplexter `tmux` (`~/.tmux.conf`)
+### 3.5.4 Timeout of the terminal multiplexer `tmux` (`~/.tmux.conf`)
 
 When the terminal multiplexer `tmax` is in use,
 the timeout should be configured as well.
@@ -453,22 +453,20 @@ the setting `esc` or `auto` is useful.
 
 ## 3.6 Settings for `modifyOtherKeys`
 
-`ble.sh` では様々なキー操作を区別する為に、
-端末の `modifyOtherKeys` 機能を操作します。
-端末が対応している場合、`modifyOtherKeys` には3つの状態があります。
-状態 `0` は通常の状態で、様々なキー入力はそのまま端末から送信されます。
-状態 `1` は修飾キーと一緒に通常の文字を入力した時に、
-修飾が判別できるように特別なシーケンスとして端末から送信されます。
-状態 `2` は <kbd>RET</kbd> キーや <kbd>TAB</kbd> キーも含めて、
-全ての入力が修飾の状態を持った特別なシーケンスとして端末から送信されます。
-`ble.sh` は端末の `modifyOtherKeys` を変更するために制御シーケンスを端末に送信します。
-状態 `0` にする時は <kbd>CSI > 4 m</kbd> を、
-状態 `1` にする時は <kbd>CSI > 4 ; 1 m</kbd> を、
-状態 `2` にする時は <kbd>CSI > 4 ; 2 m</kbd> を送信します。
+`ble.sh` uses the terminal feature `modifyOtherKeys`
+to distinguish various key board inputs by users.
+When the terminal supports this feature, `modifyOtherKeys` have three states.
+The state `0` is the normal state in which the key inputs are sent to the terminal with the simplest modifications.
+The state `1` is the one in which the escape sequence of normal character keys are modified by modifier keys
+to allow terminal applications distinguish them.
+The state `2` allows every inputs including <kbd>RET</kbd> key and <kbd>TAB</kbd> key
+have distinguishable escape sequences with modifications by modifier keys.
+`ble.sh` sends control sequences to attempt to change the terminal's `modifyOtherKeys` state.
+The control sequences <kbd>CSI > 4 m</kbd>, <kbd>CSI > 4 ; 1 m</kbd> and <kbd>CSI > 4 ; 2 m</kbd>
+are sent to turn the state to `0`, `1` and `2`, respectively.
 
-
-以下に説明する設定変数を用いて、`ble.sh` がキー入力を待つ時の `modifyOtherKeys` の状態と、
-それ以外 (コマンド実行時など) の `modifyOtherKeys` の状態をそれぞれ設定することができます。
+The following options can be used to configure the `modifyOtherKeys` state
+when `ble.sh` is waiting user inputs and when it is in another states.
 
 ### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (v0.3)
 
@@ -477,13 +475,14 @@ the setting `esc` or `auto` is useful.
 bleopt term_modifyOtherKeys_internal=auto
 ```
 
-`ble.sh` がキー入力を待つ状態に入る時に、端末の `modifyOtherKeys` をどう変更するかを設定します。
-この設定変数に `0` または `1` または `2` が設定されている場合、その状態に変更します。
-この設定変数に `auto` が設定されている場合、
-端末の <kbd>DA2</kbd> 応答が `1;` で始まっている場合を除いて状態 `2` にします。
-<kbd>DA2</kbd> 応答が `1;` で始まっている場合は、
-制御シーケンスに対応していない `libvte` の可能性があるので状態を変更しません (制御シーケンスは送りません)。
-それ以外の値が設定されている場合、状態を変更しません (制御シーケンスは送りません)。
+This setting controls how the terminal's `modifyOtherKeys` is updated
+on entering the mode in which `ble.sh` waits the user inputs.
+When the value is `0`, `1` or `2`, the state will be changed to the corresponding states, respectively.
+When the value is `auto`, the terminal's <kbd>DA2</kbd> response doesn't start with `1;`, the state will be changed to `2`.
+If the terminal's <kbd>DA2</kbd> response starts with `1;`,
+the terminal is possibly `libvte` which have bugs in parsing control sequences,
+so no control sequences are sent for `modifyOtherKeys`.
+When other values are set, no control sequences are sent.
 
 ### 3.6.2 Bleopt `term_modifyOtherKeys_external` (v0.3)
 
@@ -492,14 +491,12 @@ bleopt term_modifyOtherKeys_internal=auto
 bleopt term_modifyOtherKeys_external=auto
 ```
 
-コマンド実行時など `ble.sh` 以外がキー入力を受け取る可能性がある状態に入る時に、
-端末の `modifyOtherKeys` をどう変更するかを設定します。
-この設定変数に `0` または `1` または `2` が設定されている場合、その状態に変更します。
-端末の `modifyOtherKeys` をその状態に変更します。
-この設定変数に `auto` が設定されている場合、
-`term_modifyOtherKeys_internal` と同様に、
-端末の <kbd>DA2</kbd> 応答が `1;` で始まっている場合を除いて状態 `1` にします。
-それ以外の値が設定されている場合、状態を変更しません (制御シーケンスは送りません)。
+This setting controls how the terminal's `modifyOtherKeys` is updated
+when exiting the mode in which `ble.sh` waits the user inputs.
+When the value is `0`, `1` or `2`, the state will be changed to the corresponding states, respectively.
+When the value is `auto`, just like the case of `term_modifyOtherKeys_internal`
+the state will be changed to `1` when the terminal's <kbd>DA2</kbd> response doesn't start with `1;`.
+When other values are set, no control sequences are sent.
 
 ### 3.6.3 Settings for terminals without `modifyOtherKeys` feature
 
@@ -509,7 +506,7 @@ However, there will be restrictions of the terminal that a special key combinati
 such as <kbd>C-1</kbd>, <kbd>C-S-a</kbd>, <kbd>S-TAB</kbd> and <kbd>C-RET</kbd>,
 cannot be sent from the terminal.
 If the terminal allows the configuration of escape sequences for each key combination,
-please configura so that the key combination sends an escape sequence of the form
+please configure so that the key combination sends an escape sequence of the form
 <kbd>ESC [ <i>code</i> ; <i>mod</i> u</kbd>,
 where <i>code</i> is the integer that represents Unicode of the character in decimal number,
 and <i>mod</i> is "1 + (the sum of the values of modifiers)" in decimal numbers.
@@ -549,8 +546,8 @@ Here is examples of escape sequences.
 bleopt decode_abort_char=28
 ```
 
-この変数は大量の入力を処理している時にそれを中断する為に使う入力のバイト値を指定します。
-既定で <kbd>C-\\</kbd> に対応する `28` が設定されています。
+This setting specifies a byte code which can be used to cancel the processing of the massive inputs.
+The default value is `28` which corresponds to <kbd>C-\\</kbd>
 
 ### 3.7.2 Bleopt `decode_error_char_abell` (空/非空)
 
@@ -560,8 +557,9 @@ bleopt decode_error_char_abell=     # ble-0.2以降
 bleopt error_char_abell=            # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-不正に符号化された文字を受け取った時にベルを鳴らします (<kbd>BEL</kbd> を送信します)。
+When this setting has a non-empty value,
+the audible bell is used to notify the reception of incorrectly encoded characters.
+Specifically it sends a control character <kbd>BEL</kbd>.
 
 ### 3.7.3 Bleopt `decode_error_char_vbell` (Empty/Non-empty)
 
@@ -571,8 +569,8 @@ bleopt decode_error_char_vbell=1    # ble-0.2以降
 bleopt error_char_vbell=1           # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-不正に符号化された文字を受け取った時にビジュアルベルを表示します。
+When this setting has a non-empty value,
+a visual bell is used to notify the reception of incorrectly encoded characters.
 
 ### 3.7.4 Bleopt `decode_error_char_discard` (Empty/Non-empty)
 
@@ -582,10 +580,10 @@ bleopt decode_error_char_discard=   # ble-0.2以降
 bleopt error_char_discard=          # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-不正に符号化された文字を受信した文字の列から除去します。
-空文字列が設定されている場合は、
-エラーを無視して復元された文字を続く処理に渡します。
+When this setting has a non-empty value,
+incorrectly encoded characters are removed from the character sequences.
+When this setting has an empty value,
+the incorrectly encoded characters are passed to the subsequent processes by ignoring the error.
 
 ### 3.7.5 Bleopt `decode_error_cseq_abell` (Empty/Non-empty) (v0.3)
 
@@ -594,8 +592,8 @@ bleopt error_char_discard=          # ble-0.1
 bleopt decode_error_cseq_abell=
 ```
 
-この設定変数に非空文字列が設定されている場合、
-認識できない CSI シーケンスを受け取った時にベルを鳴らします (<kbd>BEL</kbd> を送信します)。
+When this has a non-empty value,
+unrecognized CSI sequences trigger the audible bell.
 
 ### 3.7.6 Bleopt `decode_error_cseq_vbell` (Empty/Non-empty) (v0.3)
 
@@ -604,8 +602,8 @@ bleopt decode_error_cseq_abell=
 bleopt decode_error_cseq_vbell=1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-認識できない CSI シーケンスを受け取った時にビジュアルベルを表示します。
+When this has a non-empty value,
+unrecognized CSI sequences trigger the visual bell.
 
 ### 3.7.7 Bleopt `decode_error_cseq_discard` (Empty/Non-empty) (v0.3)
 
@@ -614,10 +612,10 @@ bleopt decode_error_cseq_vbell=1
 bleopt decode_error_cseq_discard=
 ```
 
-この設定変数に非空文字列が設定されている場合、
-認識できない CSI シーケンスを無視します。
-空文字列が設定されている場合は、
-改めて CSI シーケンスを構成する一つ一つの文字を解釈します。
+When this has a non-empty value,
+the entire unrecognized CSI sequences is ignored.
+When this has an empty value,
+the bytes consisting the CSI sequences are processed separately.
 
 ### 3.7.8 Bleopt `decode_error_kseq_abell` (Empty/Non-empty)
 
@@ -627,8 +625,8 @@ bleopt decode_error_kseq_abell=1    # ble-0.2以降
 bleopt error_kseq_abell=1           # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-受信したキー列に対応する束縛が存在しない時にベルを鳴らします (<kbd>BEL</kbd> を送信します)。
+When this has a non-empty value,
+the audible bell is used to notify that there are no binding corresponding to the received key sequences.
 
 
 ### 3.7.9 Bleopt `decode_error_kseq_vbell` (Empty/Non-empty)
@@ -639,8 +637,8 @@ bleopt decode_error_kseq_vbell=1    # ble-0.2以降
 bleopt error_kseq_vbell=1           # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-受信したキー列に対応する束縛が存在しない時にビジュアルベルを表示します。
+When this has a non-empty value,
+the visual bell is used to notify that there are no binding corresponding to the received key sequences.
 
 ### 3.7.10 Bleopt `decode_error_kseq_discard` (Empty/Non-empty)
 
@@ -650,10 +648,10 @@ bleopt decode_error_kseq_discard=1  # ble-0.2以降
 bleopt error_kseq_discard=1         # ble-0.1
 ```
 
-この設定変数に非空文字列が設定されている場合、
-受信したキー列に対応する束縛が存在しない時にそれまで読み取った全てのキーを廃棄します。
-空文字列が設定されている場合は、
-最初のキーだけを除去して2つ目以降のキーから再解釈します。
+When this has a non-empty value,
+the entire key sequence is discarded if there are no binding corresponding to the received key sequences.
+When this has an empty value,
+the first key is discarded, and the subsequent keys are used to search the next matching key sequences.
 
 ### 3.7.11 Bleopt `default_keymap`
 
@@ -662,12 +660,12 @@ bleopt error_kseq_discard=1         # ble-0.1
 bleopt default_keymap=auto
 ```
 
-この設定変数は既定の編集モードを設定します。
-値 `auto` は、Bash の編集モードに応じて切り替えることを意味します。
-Bash が Emacs 編集モード (`set -o emacs` 既定) の時、`ble.sh` の Emacs 編集モードが有効になります。
-Bash が Vi 編集モード (`set -o vi`) の時、`ble.sh` の Vim 編集モードが有効になります。
-値 `emacs` を指定した時は、Bash の編集モードによらずに、常に `ble.sh` の Emacs 編集モードを使用します。
-値 `vi` を指定した時は、常に `ble.sh` の Vim 編集モードを使用します。
+This setting controls the default editing mode.
+The value `auto` means that the editing mode follows the Bash's editing mode.
+When Bash is in Emacs editing mode (`set -o emacs`, default), Emacs editing mode of `ble.sh` is enabled.
+When Bash is in Vi editing mode (`set -o vi`), Vim editing mode of `ble.sh` is enabled.
+When the value `emacs` is set, Emacs editing mode of `ble.sh` is always used regardless of the state of Bash's editing mode.
+When the value `vi` is set, Vim editing mode of `ble.sh` is always used.
 
 ----
 [ [[日本語|説明書-§3-キーバインディング]] | **English** ] ≫

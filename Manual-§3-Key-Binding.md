@@ -36,9 +36,9 @@ When <i>keyname</i> is a string with more than one character, it represents a sp
 
 The following table shows <i>keyname</i>s for special characters.
 
-| <i>keyname</i>                | Char code | <i>keyname</i>  | Char code |
-|:-----------------------------:|:---------:|:---------------:|:---------:|
-| <kbd>SP</kbd>                 | 32 (空白) | <kbd>DEL</kbd>  | 127       |
+| <i>keyname</i>                | Char code  | <i>keyname</i>  | Char code |
+|:-----------------------------:|:----------:|:---------------:|:---------:|
+| <kbd>SP</kbd>                 | 32 (space) | <kbd>DEL</kbd>  | 127       |
 
 <i>keyname</i>s for C0 control characters are summarized in the following table.
 <kbd>HT</kbd> and <kbd>CR</kbd> are treated as aliases of <kbd>TAB</kbd> and <kbd>RET</kbd>, respectively.

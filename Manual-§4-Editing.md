@@ -23,8 +23,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.2 Selection
 
-現在位置の他にマークと呼ばれる位置が管理されます。
-選択状態にある時、選択範囲はマークと現在位置の間の文字列と解釈されます。
+There is another recorded position called *mark* in addition to the current position.
+When `ble.sh` is in the selection state, the text between the current position and *mark* is considered the selected region.
 
 | Key combination                                                               | Widget                      | Description                                     |
 |:-----------------------------------------------------------------------------:|:----------------------------|:------------------------------------------------|
@@ -50,14 +50,14 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.4 Wordwise movement and operation
 
-`ble.sh` には5種類の単語があります。
-`eword` はアルファベット・数字からなる英単語です。
-`cword` は C の単語で、アルファベット・数字・アンダースコアからなる文字列です。
-`uword` は Unix 単語で、シェル変数 `IFS` に含まれる文字 (または空白類) で区切られる文字列です。
-`sword` はシェル単語で、空白類またはシェルの特殊文字で区切られる文字列です。
-`fword` はファイル名で、シェル変数 `IFS` に含まれる文字 (または空白類) またはスラッシュ `/` で区切られる文字列です。
+There are five types of words in `ble.sh`.
+`eword` is an English word consists of alphabets and digits.
+`cword` is a C word consists of alphabets, digits and underscores.
+`uword` is a Unix word consists of non-space characters which are not in the shell variable `IFS`.
+`sword` is a shell word consists of characters which are not spaces or special characters of the shell.
+`fword` is a filename consists of characters which are not spaces or slashes.
 
-以下は既定で割り当てられている `cword` 単位の操作です。
+The following table shows the operations related to `cword` which have default bindings.
 
 | Key combination                                                     | Widget                     | Description                                            |
 |:-------------------------------------------------------------------:|:---------------------------|:-------------------------------------------------------|
@@ -70,7 +70,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>C-delete</kbd>                                                 | `delete-forward-cword`     | Delete the next `cword`                                |
 | <kbd>C-_</kbd>, <kbd>C-DEL</kbd>, <kbd>C-BS</kbd>                   | `delete-backward-cword`    | Delete the previous `cword`                            |
 
-以下は既定で割り当てられている `sword` 単位の操作です。
+The following table shows the operations related to `sword`.
 
 | Key combination                                                               | Widget                      | Description                                             |
 |:-----------------------------------------------------------------------------:|:----------------------------|:--------------------------------------------------------|
@@ -81,7 +81,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>M-delete</kbd> (Emacs)                                                   | `copy-forward-sword`        | Copy the next `cword`                                   |
 | <kbd>M-C-?</kbd>, <kbd>M-DEL</kbd>, <kbd>M-C-h</kbd>, <kbd>M-BS</kbd> (Emacs) | `copy-backward-sword`       | Copy the previous `cword`                               |
 
-以下は `eword` 単位の操作です。
+The following table shows the operations related to `eword`.
 
 | Key combination        | Widget             | Description                                             |
 |:----------------------:|:-------------------|:--------------------------------------------------------|
@@ -89,7 +89,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>M-l</kbd> (Emacs) | `downcase-eword`   | Convert to lowercase until the end of the next `eword`  |
 | <kbd>M-u</kbd> (Emacs) | `upcase-eword`     | Convert to uppercase until the end of the next `eword`  |
 
-他に空白に対する操作もあります。
+There is an operation related to the spaces as well.
 
 | Key combination         | Widget                    | Description                               |
 |:-----------------------:|:--------------------------|:------------------------------------------|
@@ -139,14 +139,14 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.9 Incremental search (`isearch`)
 
-逐次検索の開始操作は以下の通りです。
+The incremental search can be started by the following commands.
 
 | Key combination | Widget                      | Description                       |
 |:---------------:|:----------------------------|:----------------------------------|
 | <kbd>C-r</kbd>  | `history-isearch-backward`  | Start incremental search forward  |
 | <kbd>C-s</kbd>  | `history-isearch-forward`   | Start incremental search backward |
 
-逐次検索中の操作は以下の通りです。
+In the incremental search mode, the following key bindings are available:
 
 | Key combination                                               | Widget                              | Description                                               |
 |:-------------------------------------------------------------:|:------------------------------------|:----------------------------------------------------------|
@@ -162,6 +162,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.10 Non-incremental search (`nsearch`)
 
+The non-incremental search can be started by the following commands.
 非逐次検索の開始操作は以下の通りです。
 
 | Key combination                         | Widget                              | Description                                                                                                       |
@@ -173,7 +174,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>C-x <</kbd>                        | `history-nsearch-backward`          | Start non-incremental prefix-search in forward direction with a user-provided string                              |
 | <kbd>C-x ></kbd>                        | `history-nsearch-forward`           | Start non-incremental prefix-search in backward direction backward with a user-provided string                    |
 
-非逐次検索中の操作は以下の通りです。
+In the non-incremental search mode, the following key bindings are available:
 
 | Key combination                                 | Widget                  | Description                                         |
 |:-----------------------------------------------:|:------------------------|:----------------------------------------------------|
@@ -191,7 +192,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | <kbd>M-.</kbd>, <kbd>M-_</kbd> (Emacs) | `insert-last-argument` | Insert the last argument of the previous command      |
 | <kbd>C-M-y</kbd> (Emacs)               | `insert-nth-argument`  | Insert the `N`[1]th argument of the previous command  |
 
-`insert-last-argument` を実行すると単語挿入 (keymap `lastarg`) モードに入ります。単語挿入モードでは以下の操作を使用できます。
+`ble.sh` enters the lastarg mode on the widget `insert-last-argument`.
+In the lastarg mode, the following bindings are available.
 
 | Key combination                                                   | Widget                 | Description                                                     |
 |:-----------------------------------------------------------------:|:-----------------------|:----------------------------------------------------------------|
@@ -212,7 +214,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 bleopt indent_offset=4
 ```
 
-インデントの幅を指定します。
+This option specifies the unit width of indentation.
 
 ### 4.12.2 Bleopt `indent_tabs` (Arithmetic) (v0.2)
 
@@ -221,9 +223,9 @@ bleopt indent_offset=4
 bleopt indent_tabs=1
 ```
 
-インデントにタブ文字を使用するかどうかを指定します。
-0 を指定した時に空白のみでインデントします。
-それ以外の時にインデントにタブ文字を使用します。
+This option controls whether tabs are used for indentation or not.
+If `0` is specified, indentation will be made with only spaces,
+or otherwise tabs are also used for indentation.
 
 ### 4.12.3 Bleopt `edit_forced_textmap` (Arithmetic) (v0.2)
 
@@ -232,10 +234,12 @@ bleopt indent_tabs=1
 bleopt edit_forced_textmap=1
 ```
 
-移動操作 (<kbd>up</kbd>, <kbd>down</kbd>) などにおいて、
-必ず文字の配置を考慮した操作を行う事を指定します。
-0 を指定した時は、文字の配置情報が最新の時にのみ配置情報を利用します。
-それ以外の時、文字の配置情報が最新でなければ文字の配置情報を更新して利用します。
+This option controls the usage of the layout information
+for the operations such as movement <kbd>up</kbd>, <kbd>down</kbd>.
+If this option has the value `0`,
+the layout information is used only when it is up to date.
+Otherwise, when the layout information is out of date,
+it is updated to be used for the operations.
 
 ### 4.12.4 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)
 
@@ -244,9 +248,11 @@ bleopt edit_forced_textmap=1
 bleopt delete_selection_mode=1
 ```
 
-非空文字列が設定されている場合、
-選択範囲がある時に文字挿入で選択範囲の文字列を削除してから文字を挿入します。
-空文字列が設定されている場合、選択範囲を解除してから現在位置に文字を挿入します。
+This option controls the behavior of insertion when the selection is activated.
+If this option has a non-empty value,
+the contents of the selection is deleted before characters are inserted.
+If this option is empty,
+the selection is cleared before characters are inserted.
 
 ### 4.12.5 Bleopt `undo_point` (v0.2)
 
@@ -255,10 +261,10 @@ bleopt delete_selection_mode=1
 bleopt undo_point=end
 ```
 
-`undo` が実行された直後のカーソル位置を指定します。
-`end` を指定した場合、変更範囲の末端にカーソルを移動します。
-`beg` を指定した場合、変更範囲の先頭にカーソルを移動します。
-それ以外の場合、状態が記録された時のカーソル位置を復元します。
+This option specifies the cursor position after `undo`.
+If the value is `end`, the cursor is moved to the end of the dirty section.
+If the value is `beg`, the cursor is moved to the beginning of the dirty section.
+Otherwise, the cursor position is restored to the original position when the state is recorded.
 
 ### 4.12.6 Bleopt `history_preserve_point` (Empty/Non-empty)
 
@@ -267,12 +273,11 @@ bleopt undo_point=end
 bleopt history_preserve_point=
 ```
 
-履歴移動 (既定の <kbd>up</kbd> や <kbd>down</kbd> など) を行った後のカーソル位置を指定します。
-非空文字列が設定されている場合、できるだけ移動前のカーソル位置を保持します。
-移動後の文字列が移動前のカーソル位置よりも短い時は、移動後の文字列の末尾に移動します。
-空文字列が設定されている場合、
-履歴移動でより昔の履歴に遡った時は最終行の行末に、
-より最近の履歴に下った時は最初の行の行末に移動します。
+This option specifies the cursor position after the move between the history entries.
+If a non-empty value is specified, `ble.sh` tries to preserve the position.
+When the string after the move is shorter than the original position, the cursor position is moved to the end of text.
+If the value is empty, the cursor position is moved to the end of text when it moved to the older history entry,
+or the beginning of text when it moved to the recent history entry.
 
 ### 4.12.7 Bleopt `term_cursor_external` (Arithmetic) (v0.2)
 
@@ -281,10 +286,11 @@ bleopt history_preserve_point=
 bleopt term_cursor_external=0
 ```
 
-外部コマンドを実行する時のカーソルの形状を `DECSCUSR` の引数として設定します。
-`terminfo` に `Ss` が登録されている時に有効です。
-`terminfo` に登録されていない場合でも端末が `DECSCUSR` に対応している場合には、
-`blerc` に以下を記述して下さい。
+This option controls the cursor shape when external commands are executed.
+The value is specified with the parameter of `DECSCUSR`.
+It is enabled when `terminfo` (or `termcap`) has the entry `Ss`.
+If your terminal actually supports `DECSCUSR` even though it is not shown up in `terminfo`,
+please add the following setting to `~/.blerc`.
 
 ```bash
 _ble_term_Ss=$'\e[@1 q'
@@ -297,9 +303,10 @@ _ble_term_Ss=$'\e[@1 q'
 bleopt allow_exit_with_jobs=
 ```
 
-空文字列が設定されている場合、ジョブが残っている場合には
-`delete-forward-char-or-exit` (既定 <kbd>C-d</kbd>) でシェルを終了しません。
-非空文字列が設定されている場合、ジョブが残っている場合でもシェルを終了します。
+If the value is empty,
+the shell will not exit with `delete-forward-char-or-exit` (defaultly to which <kbd>C-d</kbd> is bounded)
+when there are remaining jobs.
+If a non-empty value is specified, the shell exits even if there are remaining jobs.
 
 ### 4.12.9 Bleopt `rps1` (Prompt strings) (v0.3)
 
@@ -308,10 +315,10 @@ bleopt allow_exit_with_jobs=
 bleopt rps1=
 ```
 
-右プロンプトを指定します。
+The option sets the right prompt.
 
 ```bash
-# 時刻を表示する設定例
+# Example: show current time
 bleopt rps1='\t'
 ```
 
@@ -322,27 +329,27 @@ bleopt rps1='\t'
 bleopt rps1_transient=
 ```
 
-非空文字列が設定されている場合、
-新しい行に移動する時に設定変数 `rps1` によって表示されている右プロンプトを消去します。
+When a non-empty value is specified,
+the right prompt specified by bleopt option `rps` is erased before going to a new line.
 
-### 4.12.11 Bleopt `prompt_eol_mark` (ANSI制御シーケンス) (v0.3)
+### 4.12.11 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
 
 ```bash
 # default
 bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 ```
 
-コマンドが行頭で終了しなかった時に表示する文字列を指定します。
+This option specifies the string when the command did not end at the beginning of line in the termal.
 
-### 4.12.12 Bleopt `exec_errexit_mark` (ANSI制御シーケンス) (v0.4)
+### 4.12.12 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
 
 ```bash
 # default
 bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 ```
 
-コマンドの終了ステータスが非零の時に表示する文字列を指定します。
-この設定が空文字列の時、終了ステータスの表示は行いません。
+This option specifies the string printed when the command exited with non-zero exit status.
+When the value is empty, the exit status line will not be shown.
 
 ### 4.12.13 Bleopt `history_share` (Empty/Non-empty) (v0.4)
 
@@ -351,7 +358,8 @@ bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 bleopt history_share=
 ```
 
-非空文字列が設定されている時、コマンドが実行される度に `$HISTFILE` と履歴の同期を行います。
+When this option has a non-empty value,
+the history is synchronized to `$HISTFILE` every time a command is executed.
 
 ### 4.12.14 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
 
@@ -360,10 +368,11 @@ bleopt history_share=
 bleopt accept_line_threshold=5
 ```
 
-編集関数 `accept-single-line-or-newline` の単一行モードにおける振る舞いを制御します。
-負の整数に評価された時、常にコマンドを実行します。
-0 に評価された時、ユーザの入力がある場合は改行を挿入して複数行モードに入ります。
-正の整数 n の時、未処理のユーザ入力が n 以上の時に改行を挿入して複数行モードに入ります。
+This option controls the behavior of widget `accept-single-line-or-newline` in the single-line mode.
+If this option is evaluated to a negative integer, the command is always executed.
+If this option is evaluated to `0`, the widget inserts a newline when there is unprocessed user inputs.
+If this option is evaluated to a positive integer *n*,
+the widget inserts a newline when there is *n* or more user inputs.
 
 ----
 [ [[日本語|説明書-§4-編集]] | **English** ] ≫

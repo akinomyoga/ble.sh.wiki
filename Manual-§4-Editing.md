@@ -38,9 +38,9 @@ When `ble.sh` is in the selection state, the text between the current position a
 
 | Key combination                                               | Widget                                  | Description                                             |
 |:-------------------------------------------------------------:|:----------------------------------------|:--------------------------------------------------------|
-| <kbd>C-f</kbd>, <kbd>right</kbd>                              | `@nomarked forward-char`                | Go to the next characater                               |
+| <kbd>C-f</kbd>, <kbd>right</kbd>                              | `@nomarked forward-char`                | Go to the next character                                |
 | <kbd>C-b</kbd>, <kbd>left</kbd>                               | `@nomarked backward-char`               | Go to the previous character                            |
-| <kbd>S-C-f</kbd>, <kbd>S-right</kbd>                          | `@marked forward-char`                  | Go to the next characater with selection                |
+| <kbd>S-C-f</kbd>, <kbd>S-right</kbd>                          | `@marked forward-char`                  | Go to the next character with selection                 |
 | <kbd>S-C-b</kbd>, <kbd>S-left</kbd>                           | `@marked backward-char`                 | Go to the previous character with selection             |
 | <kbd>C-d</kbd>, <kbd>delete</kbd>                             | `delete-region-or delete-forward-char`  | Delete the current selection or the next character      |
 | <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `delete-region-or delete-backward-char` | Delete the current selection or the previous character  |
@@ -339,7 +339,7 @@ the right prompt specified by bleopt option `rps` is erased before going to a ne
 bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 ```
 
-This option specifies the string when the command did not end at the beginning of line in the termal.
+This option specifies the string when the command did not end at the beginning of line in the terminal.
 
 ### 4.12.12 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
 

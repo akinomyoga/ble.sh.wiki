@@ -99,7 +99,7 @@ bleopt suppress_bash_output=1           # ble-0.2 and before
 
 When a non-empty value is specified to this option, the standard output and standard error from Bash is not output to the terminal.
 When the value is empty, `ble.sh` tries to realize the line editing allowing Bash to output its own standard output and error.
-This setting has a flickering problem and only left for debuggin purpose, so it is not tested.
+This setting has a flickering problem and only left for debugging purpose, so it is not tested.
 Normally a non-empty value should be specified so as to suppress the standard output and error from Bash.
 
 ### 8.3.4 Bleopt `internal_stackdump_enabled` (Arithmetic) (v0.2)
@@ -143,7 +143,7 @@ bleopt_openat_base=30
 ```
 
 This setting needs to be set before `ble.sh` is loaded.
-Thefore the value should be assigned directly to the shell variable `bleopt_openat_base` instead of using `bleopt` command.
+Therefore the value should be assigned directly to the shell variable `bleopt_openat_base` instead of using `bleopt` command.
 This setting specifies the starting number of the file descriptors which `ble.sh` internally uses.
 The value of this setting is used as the number for the first file descriptor of internal use,
 and the next value is used for the second file descriptor, and so on.

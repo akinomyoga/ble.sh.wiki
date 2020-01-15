@@ -32,7 +32,7 @@ This replaces the default line editor of Bash, GNU Readline, to provide various 
 
 The `ble.sh` is available from [the repository on GitHub](https://github.com/akinomyoga/ble.sh)
 under [3-Clause BSD License](https://github.com/akinomyoga/ble.sh/blob/master/LICENSE.md).
-In the following description, please replace `$HOME/.local/share/blesh` with the place you like to install the blesh.
+In the following description, please replace `$HOME/.local/share/blesh` with the directory path you like to install the blesh.
 
 **Option 1: When you do not have GitHub account, or have not registered SSH public keys**
 
@@ -95,30 +95,30 @@ make
 make INSDIR="$HOME/.local/share/blesh" install
 ```
 
-## 1.2 Settings
+## 1.2 Set up `ble.sh` in `~/.bashrc`
 
-設定の一例です。`~/.bashrc` に以下のように記述します。
+This is an example of settings. Add the settings lines in `~/.bashrc`.
 
 ```bash
 # bashrc
 
-# .bashrc の先頭近くに以下を記述します
+# Write the following line near the top of .bashrc
 [[ $- == *i* ]] &&
-  source "$HOME/.local/share/blesh/ble.sh" --noattach --rcfile "$HOME/.blerc"
+  source "$HOME/.local/share/blesh/ble.sh" --rcfile "$HOME/.blerc"
 
-# 通常の設定は間に書きます。
+# Normal settings can be placed in between.
 
-# .bashrc の末端近くに以下を記述します。
+# Write the following line at the bottom of .bashrc
 ((_ble_bash)) && ble-attach
 ```
 
-`~/.blerc` に `ble.sh` 専用の設定を記述します。
-例えば以下のようにして設定コマンドを並べます。
-`~/.blerc` は Bash スクリプトとして `source` されるので、
-通常のコマンドや `if`, `while` などの制御構文を使うことができます。
+The settings for `ble.sh` can be written in the file `~/.blerc`.
+For example, you can put the setting commands as follows.
+The file `~/.blerc` is sourced as a Bash script,
+so common commands and control statements such as `if`, `while`, `function`, etc., can be used in `~/.bashrc`.
 
 ```bash
-# blerc (例)
+# blerc (Example)
 
 bleopt char_width_mode=east
 bleopt input_encoding=UTF-8
@@ -126,80 +126,76 @@ bleopt edit_abell=1
 bleopt edit_vbell= vbell_default_message=' Wuff, -- Wuff!! ' vbell_duration=2000
 ```
 
-### 1.2.1 Function `bleopt [name[=value|:=value]...]` (設定変数の設定)
+### 1.2.1 Function `bleopt [name[=value|:=value]...]` ―Set bleopt variables―
 
-現在の設定を表示、または設定を変更するのに使う関数です。
-引数無しで呼び出すと、全ての設定変数について現在の設定を出力します。
-`name=value` の形式の引数を指定すると、既存の設定変数 `name` に値 `value` を設定します。
-設定変数 `name` が存在しない場合はエラーとなります。
-`value` に無効な値を指定した場合はエラーとなります。
-`name:=value` の形式の引数を指定すると、設定変数 `name` がなければ新しく作成し、値 `value` を設定します。
-`name` の形式の引数を指定すると、その設定変数の現在の値を出力します。
-設定変数 `name` が存在しない場合はエラーとなります。
+This function shows or changes the current setting variables (*bleopt variables*).
+When this function is called without arguments, it prints a list of the bleopt variables.
+When an argument of the form `name=value` is provided, it sets `value` to the existing bleopt variable `name`.
+If the bleopt variable `name` does not exist, the command fails.
+If an invalid value is specified to `value`, the command fails.
+When an argument of the form `name:=value` is provided, it sets `value` to the bleopt variable `name` after creating the new variable if needed.
+When an argument of the form `name`, it prints the current setting of the bleopt variable `name`.
+If the bleopt variable `name` does not exist, the command fails.
 
-以下に中でも基本的な設定変数について説明します。
-それ以外の設定変数は関連する各記述の場所において説明します。
+Some basic bleopt variables are described in the next section 1.3.
+The other bleopt variables are described in related sections.
 
-### 1.2.2 Function `blehook [hook_name+=shell-command]` (フックの設定)
+### 1.2.2 Function `blehook [hook_name+=shell-command]` (v0.4) ―Set hooks―
 
-(ble-0.4以降) 指定した名前のフックに対してハンドラを追加します。
-引数を何も指定しなかった場合は現在登録されているフックとハンドラの一覧を出力します。
+This function registers a handler to the specified hook.
+When no argument is provided, the list of the current hooks and handlers are printed.
 
 ```bash
-# ハンドラの登録
+# Register handler
 blehook hook_name+=shell-command
 
-# ハンドラの削除
+# Delete handler
 blehook hook_name-=shell-command
 
-# ハンドラの設定 (既存のハンドラは破棄)
+# Overwrite handler (remove existing handlers)
 blehook hook_name=shell-command
 
-# フックとハンドラの一覧
+# List hooks and handlers
 blehook
 ```
 
-基本的なフック名として以下のものが用意されています。
+`ble.sh` provides the following basic hooks.
 
-| フック名     | 引数     | Description                                                                           |
-|:------------:|:---------|:--------------------------------------------------------------------------------------|
-| `PRECMD`     | なし     | プロンプト更新時 (`PROMPT_COMMAND` の直後)                                            |
-| `ADDHISTORY` | コマンド | コマンド履歴に行を追加する時 (終了ステータスが失敗の時、履歴追加がキャンセルされます) |
-| `PREEXEC`    | コマンド | コマンド実行直前                                                                      |
-| `POSTEXEC`   | なし     | コマンド実行直後                                                                      |
-| `ERR`        | なし     | コマンド実行直後、終了ステータスが非零の時                                            |
-| `CHPWD`      | なし     | コマンド実行終了後にカレントディレクトリ `$PWD` が変化していた時                      |
-| `EXIT`       | なし     | Bash が終了する時                                                                     |
+| Hook name    | Argument | Description                                                                                                               |
+|:------------:|:---------|:--------------------------------------------------------------------------------------------------------------------------|
+| `PRECMD`     | N/A      | Called before updating prompt (after execution of `PROMPT_COMMAND`)                                                       |
+| `ADDHISTORY` | command  | Called when a command is added to the command history. If the handler fails the command will not be added to the history. |
+| `PREEXEC`    | command  | Called before a command is executed                                                                                       |
+| `POSTEXEC`   | N/A      | Called after a command is executed                                                                                        |
+| `ERR`        | N/A      | Called after a command is executed if the command failed                                                                  |
+| `CHPWD`      | N/A      | Called after a command is executed if the current directory has been changed                                              |
+| `EXIT`       | N/A      | Called before Bash exits                                                                                                  |
 
 ## 1.3 Basic settings
 
-### 1.3.1 Bleopt `char_width_mode` (East_Asian_Width)
+### 1.3.1 Bleopt `char_width_mode` ―East_Asian_Width―
 
 ```bash
 # default
 
-bleopt char_width_mode=auto # ble-0.3以降
-bleopt char_width_mode=east # ble-0.2以前
+bleopt char_width_mode=auto # ble-0.3 and later
+bleopt char_width_mode=east # ble-0.2 and before
 ```
 
-設定 `char_width_mode` を用いて、曖昧文字幅を持つ文字 (Unicode 参考特性 `East_Asian_Width` が `A` (Ambiguous) の文字) の幅を制御できます。
-現在は 4 つの選択肢 `emacs`, `west`, `east`, 'auto' が用意されています。
-設定値 `emacs` を指定した場合、GNU Emacs における既定の文字幅と同じ物を使います。
-設定値 `west` を指定した場合、全ての曖昧文字幅を 1 (半角) と解釈します。
-設定値 `east` を指定した場合、全ての曖昧文字幅を 2 (全角) と解釈します。
-設定値 `auto` を指定した場合、`west` か `east` かを端末とのやり取りに基づいて自動判定します。
-既定値は `auto` です。この設定変数は、利用している端末の振る舞いに応じて適切に設定する必要があります。
-例えば `west` に設定する場合は以下の様にします:
+The option `char_width_mode` controls the width of the Unicode characters with `East_Asian_Width=A` (Ambiguous characters).
+Currently four values `emacs`, `west`, `east`, and `auto` are supported. With the value `emacs`, the default width in emacs is used.
+With `west` all the ambiguous characters have width 1 (Hankaku). With `east` all the ambiguous characters have width 2 (Zenkaku).
+With `auto` the width mode `west` or `east` is automatically chosen based on the terminal behavior.
+The default value is `auto`. Appropriate value should be chosen in accordance with your terminal behavior.
+For example, the value can be changed to `west` as:
 
 ```bash
 bleopt char_width_mode='west'
 ```
 
-### 1.3.2 Bleopt `input_encoding` (Character encoding)
+### 1.3.2 Bleopt `input_encoding` ―Character encoding―
 
-設定 `input_encoding` は入力の文字コードを制御するのに使います。現在 `UTF-8` と `C` のみに対応しています。
-設定値 `C` を指定した場合は、受信したバイト値が直接文字コードであると解釈されます。
-既定値は `UTF-8` です。`C` に設定を変更する場合には以下の様にします:
+The option `input_encoding` controls the encoding scheme used in the decode of input. Currently `UTF-8` and `C` are available. With the value `C`, byte values are directly interpreted as character codes. The default value is `UTF-8`. For example, the value can be changed to `C` as:
 
 ```bash
 bleopt input_encoding='C'
@@ -212,29 +208,30 @@ bleopt input_encoding='C'
 bleopt pager=
 ```
 
-`ble.sh` が情報を表示するに使用するページャを指定します。
-この値が空文字列の時、シェル変数 `$PAGER` の値が使用されます。
-シェル変数 `$PAGER` も空文字列の時、
-`less`, `pager`, `more`, `cat` の順にコマンドが試されます。
+This option specifies the pager which is used when `ble.sh` show some information.
+When this value is empty, the value of the shell variable `PAGER` is used.
+When `PAGER` is empty as well, `ble.sh` tries to use the commands `less`, `pager`, `more` and `cat` in order.
 
 
 ## 1.4 Tips
 
-### 1.4.1 Multi-line mode
+### 1.4.1 Multiline mode
 
-コマンドラインに改行が含まれている場合、複数行モード (`MULTILINE` モード) になります。
+When the command line string contains a newline character, `ble.sh` enters the MULTILINE mode.
 
-<kbd>C-v RET</kbd> または <kbd>C-q RET</kbd> または (Emacs 編集モードで) <kbd>M-RET</kbd> とすると改行をコマンドラインの一部として入力できます。
-複数行モードでは、<kbd>RET</kbd> (<kbd>C-m</kbd>) はコマンドの実行ではなく新しい改行の挿入になります。
-複数行モードでは、<kbd>C-j</kbd> を用いてコマンドを実行して下さい。
+By typing <kbd>C-v RET</kbd> or <kbd>C-q RET</kbd>, you can insert a newline character in the command line string.
+In the MULTILINE mode, <kbd>RET</kbd> (<kbd>C-m</kbd>) causes insertion of a new newline character.
+In the MULTILINE mode, the command can be executed by typing <kbd>C-j</kbd>.
 
-`shopt -s cmdhist` が設定されているとき (既定)、もし <kbd>RET</kbd> (<kbd>C-m</kbd>) を押した時にコマンドラインが構文的に閉じていなければ、コマンドの実行ではなく改行の挿入を行います。
+When the shell option `shopt -s cmdhist` is set (which is the default),
+<kbd>RET</kbd> (<kbd>C-m</kbd>) inserts a newline if the current command line string is syntactically incomplete.
 
 ### 1.4.2 Vim editing mode
 
-`ble.sh` には Bash 既定の Readline と同様に Emacs 編集モード (既定) と Vim 編集モードがあります。
-`.bashrc` (もしくは `.blerc`) に `set -o vi` が設定されているとき、または `.inputrc` に `set editing-mode vi` が設定されているとき、Vim 編集モードが有効になります。
-Vim モードの簡単な設定については [[Vimモードの導入|Vi-(Vim)-編集モード]] を御覧ください。
+`ble.sh` has two editing modes, Emacs editing mode (default) and Vim editing mode, like GNU Readline.
+If `set -o vi` is specified in `.bashrc` (or in `.blerc`), or `set editing-mode vi` is specified in `.inputrc`, the vim mode is enabled.
+For details, please check the [Wiki page](https://github.com/akinomyoga/ble.sh/wiki/Vi-(Vim)-editing-mode).
+
 
 ----
 [ [[日本語|説明書-§1-基本]] | **English** ] ≫

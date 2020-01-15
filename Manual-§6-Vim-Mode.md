@@ -143,7 +143,7 @@ the recorded operator is applied to the region between the current position and 
 | <kbd>C-home</kbd>   | `vi-command/first-nol`          | linewise      | Go to the non-space beginning of the `N`[1]th line                                                                |
 | <kbd>C-end</kbd>    | `vi-command/last-eol`           | inclusive     | Go to the end of the `N`th[last] line                                                                             |
 
-**Motion to corresonding brackets**
+**Motion to corresponding brackets**
 
 | Key combination     | Widget                                                      | Type                  |
 |:-------------------:|:------------------------------------------------------------|:---------------------:|
@@ -200,7 +200,7 @@ When text objects are used in `vi_xmap`, the selection is extended to include th
 | <kbd>"</kbd>                              | Range enclosed by double quotations       |
 | <kbd>'</kbd>                              | Range enclosed by single quotations       |
 | <kbd>`</kbd>                              | Range enclosed by back quotations         |
-| <kbd>(</kbd>, <kbd>)</kbd>, <kbd>b</kbd>  | Range enclosed by parens (..)             |
+| <kbd>(</kbd>, <kbd>)</kbd>, <kbd>b</kbd>  | Range enclosed by parentheses (..)        |
 | <kbd>{</kbd>, <kbd>}</kbd>, <kbd>B</kbd>  | Range enclosed by braces {..}             |
 | <kbd><</kbd>, <kbd>></kbd>                | Range enclosed by angle brackets <..>     |
 | <kbd>[</kbd>, <kbd>]</kbd>                | Range enclosed by brackets [..]           |
@@ -229,7 +229,7 @@ The following commands are available in any of `vi_nmap`, `vi_omap`, `vi_xmap` a
 ### 6.2.1 Insert mode (`vi_imap`)
 
 Insert mode can be categorized into three minor modes, (usual) insert mode, replace mode and virtual replace mode.
-The key bindings of insert mode is the same as the one described in [[§4 Edit|Manual-§4-Editing]] exept for the following ones.
+The key bindings of insert mode is the same as the one described in [[§4 Edit|Manual-§4-Editing]] except for the following ones.
 
 **Switch mode**
 
@@ -254,7 +254,7 @@ The key bindings of insert mode is the same as the one described in [[§4 Edit|M
 | <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                                     | Run command                                |
 | <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `vi_imap/accept-single-line-or vi_imap/newline`   | Run command or insert a new line           |
 | <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                                            | Ring bell and cancel the current operation |
-| <kbd>C-l</kbd>                                  | `clear-screen`                                    | Clera screen and redraw the line           |
+| <kbd>C-l</kbd>                                  | `clear-screen`                                    | Clear screen and redraw the line           |
 | <kbd>f1</kbd>                                   | `command-help`                                    | Show help of the current command           |
 | <kbd>C-x C-v</kbd>                              | `display-shell-version`                           | Show the shell version                     |
 | <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`                        | Edit command in the editor and run         |
@@ -332,7 +332,7 @@ In insert-normal mode, the mode switches to insert mode after one command is app
 | <kbd>~</kbd>                    | `vi_nmap/forward-char-toggle-case`      | Move `N`[1] characters forward toggling the cases       |
 | <kbd>x</kbd>, <kbd>delete</kbd> | `vi_nmap/kill-forward-char`             | Delete the current character                            |
 | <kbd>s</kbd>                    | `vi_nmap/kill-forward-char-and-insert`  | Delete the current character and enter insert mode      |
-| <kbd>X</kbd>                    | `vi_nmap/kill-backward-char`            | Dlete the previous character                            |
+| <kbd>X</kbd>                    | `vi_nmap/kill-backward-char`            | Delete the previous character                           |
 | <kbd>r</kbd>                    | `vi_nmap/replace-char`                  | Replace the current character                           |
 | <kbd>g r</kbd>                  | `vi_nmap/virtual-replace-char`          | Replace the current character considering visual width  |
 
@@ -618,7 +618,7 @@ bleopt keymap_vi_keymodel=
 ```
 
 This option controls the behavior of motion in select mode.
-The value is a list of words separated by commans.
+The value is a list of words separated by commas.
 When the word `stopsel` is contained in this option,
 `ble.sh` exits the select mode with a motion in select mode.
 
@@ -642,7 +642,7 @@ This option sets the upper limit of the maximal depth of recurrence of replaying
 bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
 ```
 
-This option specifies the string shown below the editted line in normal mode.
+This option specifies the string shown below the edited line in normal mode.
 For example, if you want to show an explicit name of the mode like in other modes, please use the following setting:
 
 ```bash
@@ -767,9 +767,9 @@ This option specifies the timeout which are used for `ble/lib/vim-arpeggio.sh/bi
 ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 ```
 
-`KEYS` specifies the keycombination: two characters followed by zero or modifiers such as `C-S-M-A-s-H-`.
+`KEYS` specifies the key combination: two characters followed by zero or modifiers such as `C-S-M-A-s-H-`.
 For example, when `jk` is specified for `KEYS`, it sets up the binding for the keys <kbd>j</kbd> and <kbd>k</kbd> pressed simultaneously.
-For another example, when `C-df` is speficied for `KEYS`, it sets up the binding for the keys <kbd>C-d</kbd> and <kbd>C-f</kbd> pressed simultaneously.
+For another example, when `C-df` is specified for `KEYS`, it sets up the binding for the keys <kbd>C-d</kbd> and <kbd>C-f</kbd> pressed simultaneously.
 
 ----
 [ [[日本語|説明書-§6-Vim]] | **English** ] ≫

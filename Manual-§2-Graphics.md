@@ -12,59 +12,58 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 2.1 Graphics specifier (<i>gspec</i>)
 
-描画属性指定子 (<i>gspec</i>) は描画スタイル (着色や下線などの修飾) を指定する文字列です。
-<i>gspec</i> はカンマ (`,`) 区切りで複数の単一指定を繋げた形式をしています。
-単一指定は以下の何れかの形式をしています。
+Graphics specifier (<i>gspec</i>) is a string which describes the style of graphics rendition such as highlighting, underline and other text decorations.
+<i>gspec</i> is a list of single specifiers sperated by commas.
+Single specifiers have one of the following forms.
 
-| 指定        | 属性                                                    |
-|:-----------:|:--------------------------------------------------------|
-| `bold`      | 太字 (端末によっては高輝度の前景色)                     |
-| `underline` | 下線                                                    |
-| `blink`     | 点滅 (端末によっては低輝度の前景色または高輝度の背景色) |
-| `invis`     | 文字不可視                                              |
-| `reverse`   | 反転 (端末によっては文字色・背景色の交換)               |
-| `strike`    | 打ち消し線                                              |
-| `italic`    | イタリック                                              |
-| `standout`  | 強調。これは `bold,reverse` の省略記法です              |
-| `fg=name`   | 前景色(文字色) (`name` は後述の色名または色番号)        |
-| `bg=name`   | 背景色 (`name` は後述の色名または色番号)                |
-| `none`      | 属性なし (これより先に指定した属性は消去されます)       |
+| Specifier   | Attribute                                                                       |
+|:-----------:|:--------------------------------------------------------------------------------|
+| `bold`      | Bold (high intensity in some terminals)                                         |
+| `underline` | Underline                                                                       |
+| `blink`     | Blink (low intensity foreground or high intensity background in some terminals) |
+| `invis`     | Invisible characters                                                            |
+| `reverse`   | Reversed video (exchange foreground and background in some terminals)           |
+| `strike`    | Strike line                                                                     |
+| `italic`    | Italic shape                                                                    |
+| `standout`  | Emphasize. This is synonym for `bold,reverse`                                   |
+| `fg=name`   | Set foreground color, where `name` specifies the color as described next        |
+| `bg=name`   | Set background color, where `name` specifies the color as described next        |
+| `none`      | No attribute (preceeding attributes are ignored)                                |
 
-上記の色名 <i>name</i> には以下の何れかを指定します。
+The following color names can be specified for <i>name</i> in the above table.
 
-| 指定            | 色            | 指定            | 色            |
-|:---------------:|:-------------:|:---------------:|:-------------:|
-| `default`       | 既定色        | `transparent`   | 既定色        |
-| `black`         | 黒色 (低輝度) | `gray`          | 黒色 (高輝度) |
-| `brown`         | 赤色 (低輝度) | `red`           | 赤色 (高輝度) |
-| `green`         | 緑色 (低輝度) | `lime`          | 緑色 (高輝度) |
-| `olive`         | 黄色 (低輝度) | `yellow`        | 黄色 (高輝度) |
-| `navy`          | 青色 (低輝度) | `blue`          | 青色 (高輝度) |
-| `purple`        | 紫色 (低輝度) | `magenta`       | 紫色 (高輝度) |
-| `teal`          | 水色 (低輝度) | `cyan`          | 水色 (高輝度) |
-| `silver`        | 白色 (低輝度) | `white`         | 白色 (高輝度) |
-| `orange`        | オレンジ      |                 |               |
+| Color name      | Color                   | Color name      | Color                    |
+|:---------------:|:-----------------------:|:---------------:|:------------------------:|
+| `default`       | Default                 | `transparent`   | Default                  |
+| `black`         | Black   (low intensity) | `gray`          | Black   (high intensity) |
+| `brown`         | Red     (low intensity) | `red`           | Red     (high intensity) |
+| `green`         | Green   (low intensity) | `lime`          | Green   (high intensity) |
+| `olive`         | Yellow  (low intensity) | `yellow`        | Yellow  (high intensity) |
+| `navy`          | Blue    (low intensity) | `blue`          | Blue    (high intensity) |
+| `purple`        | Magenta (low intensity) | `magenta`       | Magenta (high intensity) |
+| `teal`          | Cyan    (low intensity) | `cyan`          | Cyan    (high intensity) |
+| `silver`        | White   (low intensity) | `white`         | White   (high intensity) |
+| `orange`        | Orange                  |                 |                          |
 
-<i>name</i> として以下の色空間に基づく指定を行うこともできます。
+The color <i>name</i> can also be specified by the following form based on color spaces.
 
-| 指定            | 色空間    | 引数                                                                |
-|:---------------:|:---------:|:--------------------------------------------------------------------|
-| `I`             | 256色指定 | I は 0-255 の整数 (16 basic colors + 6x6x6 RGB cube + 24 grayscale) |
-| `#RGB`          | RGB       | R, G, B はそれぞれ1桁の16進数                                       |
-| `#RRGGBB`       | RGB       | RR, GG, BB はそれぞれ2桁の16進数                                    |
-| `rgb:R/G/B`     | RGB       | R, G, B はそれぞれ 0-255 の整数または 0%-100% の百分率              |
-| `cmy:C/M/Y`     | CMY       | C, M, Y はそれぞれ 0-255 の整数または 0%-100% の百分率              |
-| `cmyk:C/M/Y/K`  | CMYK      | C, M, Y, K はそれぞれ 0-255 の整数または 0%-100% の百分率           |
-| `hsl:H/S%/L%`   | HSL       | H は整数 (mod 360)、S, L は 0-100 の整数                            |
-| `hsb:H/S%/B%`   | HSB, HSV  | H は整数 (mod 360)、S, B は 0-100 の整数                            |
+| Color name      | Color space     | Arguments                                                                                           |
+|:---------------:|:---------------:|:----------------------------------------------------------------------------------------------------|
+| `I`             | 256 index color | I is an integer in the range 0-255 (16 basic colors + 6x6x6 RGB cube + 24 grayscale)                |
+| `#RGB`          | RGB             | R, G and B are 1 digit hexadecimal numbers                                                          |
+| `#RRGGBB`       | RGB             | RR, GG and BB are 2 digit hexadecimal numbers                                                       |
+| `rgb:R/G/B`     | RGB             | each of R, G and B are an integer in the range 0-255 or a percentile in the range 0%-100%           |
+| `cmy:C/M/Y`     | CMY             | each of C, M and Y are an integer in the range 0-255 or a percentile in the range 0%-100%           |
+| `cmyk:C/M/Y/K`  | CMYK            | each of C, M, Y and K are a decimal number in the range 0-255 or a percentile in the range 0%-100%  |
+| `hsl:H/S%/L%`   | HSL             | H is an integer (with modulo 360), and S and L are integers in the range 0-100                      |
+| `hsb:H/S%/B%`   | HSB, HSV        | H is an integer (with modulo 360), and S and B are integers in the range 0-100                      |
 
-例えば <i>gspec</i> `bg=black,fg=white,bold,underline` は「黒地に白文字で太字の下線つき」という描画属性を表現します。
+For example, <i>gspec</i> `bg=black,fg=white,bold,underline` reprensents a graphic rendition of "underlined white bold characters on the black background".
 
-## 2.2 Graphics setting (<i>face</i>)
+## 2.2 Face (<i>face</i>)
 
-描画設定 (<i>face</i>) は名前のついた描画の設定項目で、
-それぞれに <i>gspec</i> を設定することができます。
-各描画設定は `ble.sh` の構文着色や様々な描画の際に使われます。
+A face (<i>face</i>) is a named graphic setting for which a <i>gspec</i> can be assigned.
+Various faces are used in ble.sh to draw various texts with syntax highlighting, etc.
 
 ### 2.2.1 Function `ble-color-setface`
 
@@ -74,19 +73,20 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 ble-color-setface face_name [type:]spec
 ```
 
-`face_name` で指定した描画設定を設定します。`type` の指定は v0.4 以降です。
+This command can be used to specify a graphics setting for `face_name`.
+The prefix `type`, which is available in ble-0.4 or later, can be used to select the type of the graphics specification.
 
-| `type`           | `spec`                                               |
-|:----------------:|:----------------------------------------------------:|
-| `gspec` (既定値) | 描画属性指定子 *gspec* で指定します                  |
-| `g`              | 描画属性値 (整数値) で指定します                     |
-| `ref`            | 名前または番号で指定した描画設定への参照を指定します |
-| `copy`           | 名前または番号で指定した描画設定をコピーします       |
-| `sgrspec`        | SGRの引数で指定します                                |
-| `ansi`           | ANSI制御シーケンスで描画属性を構築します             |
+| `type`            | `spec`                                                              |
+|:-----------------:|:-------------------------------------------------------------------:|
+| `gspec` (default) | Set graphics setting specified by graphics specifier *gspec*        |
+| `g`               | Set graphics setting specified by integer value *gvalue*            |
+| `ref`             | Create reference to a face specified by its name or index           |
+| `copy`            | Copy a graphics setting from a face specified by its name or index  |
+| `sgrspec`         | Set graphics setting specified by SGR parameters                    |
+| `ansi`            | Construct graphics setting from ANSI Escape sequences               |
 
 ```bash
-# 使用例
+# Example
 
 ble-color-setface region bg=60,fg=white
 ```
@@ -97,7 +97,7 @@ ble-color-setface region bg=60,fg=white
 ble-color-setface
 ```
 
-無引数で `ble-color-setface` を呼び出すと現在の描画設定の一覧を出力します。
+When `ble-color-setface` is called without arguments, a list of the currently available faces is printed.
 
 ### 2.2.2 Face `region`
 
@@ -518,7 +518,7 @@ ble-color-setface filename_ls_colors underline
 値が設定されていない変数名の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_unset fg=124
 ```
 
@@ -527,7 +527,7 @@ ble-color-setface varname_unset fg=124
 環境変数名 (属性 `-x`) の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_export fg=200,bold
 ```
 
@@ -544,7 +544,7 @@ ble-color-setface varname_array fg=orange,bold
 辞書変数名 (属性 `-A`) の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_hash fg=70,bold
 ```
 
@@ -554,7 +554,7 @@ ble-color-setface varname_hash fg=70,bold
 算術式内部での変数名にも用いられます。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_number fg=64
 ```
 
@@ -563,7 +563,7 @@ ble-color-setface varname_number fg=64
 読み取り専用属性 (`-r`) を持つ変数名の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_readonly fg=200
 ```
 
@@ -572,7 +572,7 @@ ble-color-setface varname_readonly fg=200
 大文字 (`-u`)・小文字 (`-l`)・頭文字属性 (`-c`) を持つ変数名の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_transform fg=29,bold
 ```
 
@@ -581,7 +581,7 @@ ble-color-setface varname_transform fg=29,bold
 値が空文字列の変数名の描画設定です。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_empty fg=31
 ```
 
@@ -591,7 +591,7 @@ ble-color-setface varname_empty fg=31
 算術式に於いて整数以外の内容を持つ変数名に用いられます。
 
 ```bash
-#既定
+# default
 ble-color-setface varname_expr fg=92,bold
 ```
 
@@ -604,33 +604,36 @@ ble-color-setface varname_expr fg=92,bold
 bleopt tab_width=
 ```
 
-タブの表示時の幅を指定します。
-空文字列を指定したとき terminfo `tput it` の結果を使用します。
+This option sets the displayed width of tabs on the screen.
+When the empty value is specified, the default value from terminfo `tput it` is used.
 
-### 2.3.2 Bleopt `emoji_width` (v0.2)
+### 2.3.2 Bleopt `emoji_width` (Empty/Integer) (v0.2)
 
 ```bash
 # default
 bleopt emoji_width=2
 ```
 
-絵文字が端末上で表示される時の幅を指定します。
-これは `ble.sh` による座標計算に用いられるので、
-お使いの端末の振る舞いに併せて設定する必要があります。
+This option sets the displayed width of emoji on your terminal.
+If the value is empty, the default width based on Unicode East_Asian_Width property is used.
+The value should be set in accordance of the behavior of your terminal
+because this value is used to calculate the coordinates and layouts in ble.sh.
 
 ### 2.3.3 Bleopt `term_index_colors` (Arithmetic) (v0.3)
 
 ```bash
 # default
-bleopt term_index_colors='256'   # ble.sh ロード時に TERM == [xk]term*|*256color のとき
-bleopt term_index_colors='88'    # ble.sh ロード時に TERM == *88color のとき
-bleopt term_index_colors=        # それ以外の時
+bleopt term_index_colors='256'   # If TERM == [xk]term*|*256color on loading ble.sh
+bleopt term_index_colors='88'    # If TERM == *88color            on loading ble.sh
+bleopt term_index_colors=        # Otherwise
 ```
 
-端末が <kbd>SGR(38;5;色番号)</kbd>, <kbd>SGR(48;5;色番号)</kbd> の形式の色指定に対応している時、
-使用できる色番号の数を指定します。
-空文字列または `0` を指定したとき、端末は色番号による色指定に対応していないと解釈されます。
-既定値は環境変数 `TERM` を元に推測値が設定されます。
+When this option has an integer value,
+the terminal is assumed to support the color settings with the escape sequences <kbd>SGR(38;5;ColorIndex)</kbd> and <kbd>SGR(48;5;ColorIndex)</kbd>.
+The value specifies the number of available colors.
+When this option is empty or `0`,
+the terminal is considered not to support the color specification by the color index.
+The default value is set by a guess based on `TERM`.
 
 ### 2.3.4 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)
 
@@ -639,11 +642,11 @@ bleopt term_index_colors=        # それ以外の時
 bleopt term_true_colors=semicolon
 ```
 
-この値が `semicolon` の時、端末が <kbd>SGR(38;2;R;G;B)</kbd> の形式の色指定に対応している事を示します。
-この値が `colon` の時、端末が <kbd>SGR(38:2:R:G:B)</kbd> の形式の色指定に対応している事を示します。
-この値が空文字列の時、端末が 24 bit color に対応していない事を示します。
-この時 `ble.sh` は 24 bit color で指定された配色を適切に減色して出力します。
-既定値は `semicolon` で 24 bit で指定された色は減色せずにそのまま出力します。
+The value `semicolon` implies that the terminal supports the color setting with the escape sequences of the form <kbd>SGR(38;2;R;G;B)</kbd>.
+The value `colon` implies that the terminal supports the form <kbd>SGR(38:2:R:G:B)</kbd>.
+The empty value implies that the terminal does not support 24 bit color specification.
+In this case, `ble.sh` reduces colors to represent it with the closest colors in 256, 88, 16 or 8 colors based on the terminal color support.
+The default value is `semicolon`. The 24 bit colors are not reduced (if any 24 bit colors are specified for faces).
 
 ### 2.3.5 Bleopt `filename_ls_colors` (v0.3)
 
@@ -652,21 +655,22 @@ bleopt term_true_colors=semicolon
 bleopt filename_ls_colors=
 ```
 
-ファイル名の着色に使用する描画設定を `LS_COLORS` の形式で指定します。
+With this option, the filename highlighting can be configured with `LS_COLORS` format.
 
 ```bash
-# 例
+# Example
 bleopt filename_ls_colors="$LS_COLORS"
 ```
 
-値はコロン区切りの指定 `key=value` のリストです。*value* には SGR の引数を指定します。
-以下は、対応している *key* の種類と、その指定によって上書きされる描画設定の一覧です。
-`filename_ls_colors` 内にこれらの設定があると対応する描画設定は無効になります。
-パターン指定は拡張子 `*.ext` の形式以外には対応しません。
-`*.tar.gz` などの二重拡張子と `*.gz` などの単一の拡張子の両方の設定に合致する場合は、長い方が優先されます。
-認識されない指定に関しては単に無視されます。
+The value is a colon-separated list of specifiers of the form `key=value`.
+SGR parameters can be specified to *value*.
+The following table summarizes the supported *key*, and corresponding faces overwritten by this setting.
+When `filename_ls_colors` contains these settings, the setting of the corresponding face is overridden and ignored.
+Only the pattern of the form `*.ext` is supported for filename patterns.
+If the filename matches with several patterns, such as `*.tar.gz` and `*.gz`, the longer specification is selected.
+Unrecognized *key* is just ignored.
 
-| *key* | 対応する描画設定            |
+| *key* | Corresponding face          |
 |:-----:|:---------------------------:|
 | `di`  | `filename_directory`        |
 | `st`  | `filename_directory_sticky` |
@@ -680,15 +684,17 @@ bleopt filename_ls_colors="$LS_COLORS"
 | `pi`  | `filename_pipe`             |
 | `so`  | `filename_socket`           |
 | `bd`  | `filename_block`            |
-| `*.`*ext* | `filename_other` の物の内、拡張子の一致するもの   |
+| `*.`*ext* | `filename_other` (files which have the extension *ext*) |
 
 ## 2.4 Settings related to notifications
 
 ### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)
 
-設定 `edit_abell` と設定 `edit_vbell` は、編集関数 `bell` の振る舞いを制御します。
-`edit_abell` が非空文字列の場合、音による通知が有効になります (つまり、制御文字の `BEL` (0x07) が `stderr` に出力されます)。既定で有効です。
-音による通知は以下の様にして無効化できます。
+The options `edit_abell` and `edit_vbell` control the behavior of the widget `bell`.
+When `edit_abell` has a non-empty value, the audible bell is enabled,
+i.e., the control character <kbd>BEL</kbd> (0x07) is sent to standard error.
+Defaultly the audible bell is enabled.
+The audible bell can be disabled by the following example.
 
 ```bash
 # default
@@ -700,8 +706,8 @@ bleopt edit_abell=
 
 ### 2.4.2 Bleopt `edit_vbell` (Empty/Non-empty)
 
-`edit_vbell` が非空文字列の場合、画面での通知が有効になります。既定では無効です。
-既定では音による通知が有効で、画面での通知が無効になっています。
+When this option has a non-empty value, the visual bell is enabled.
+Defaultly the visual bell is disabled.
 
 ```bash
 # default
@@ -713,7 +719,7 @@ bleopt edit_vbell=1
 
 ### 2.4.3 Bleopt `vbell_default_message`
 
-設定 `vbell_default_message` は画面での通知で使用するメッセージ文字列を指定します。
+This option specifies the default message of the visual bell.
 
 ```bash
 # default
@@ -725,16 +731,19 @@ bleopt vbell_default_message=' BEL '
 
 ### 2.4.4 Bleopt `vbell_duration` (Arithmetic)
 
-設定 `vbell_duration` は画面での通知を表示する時間の長さを指定します。単位はミリ秒です。既定値は `2000` です。
+This option specifies the time duration of showing the visual bell. The unit is millisecond.
 
 ```bash
+# default
+bleopt vbell_duration=2000
+
 # Example
 bleopt vbell_duration=3000
 ```
 
 ### 2.4.5 Bleopt `vbell_align` (v0.3)
 
-画面での通知を表示する位置を指定します。`left`, `center`, `right` の何れかを指定します。既定値は `right` です。
+This option controls the position of the visual bell. The value is one of `left`, `center` and `right`.
 
 ```bash
 # default
@@ -746,7 +755,7 @@ bleopt vbell_duration=left
 
 ### 2.4.6 Face `vbell`
 
-画面での通知を表示する時の描画属性を指定します。
+This face specifies the graphics setting for the visual bell.
 
 ```bash
 # default
@@ -755,7 +764,7 @@ ble-color-setface vbell reverse
 
 ### 2.4.7 Face `vbell_flash`
 
-画面での通知を表示した瞬間の描画属性を指定します。
+This face specifies the initial graphics setting for the visual bell.
 
 ```bash
 # default
@@ -764,7 +773,7 @@ ble-color-setface vbell_flash reverse,fg=green
 
 ### 2.4.8 Face `vbell_erase`
 
-画面での通知を消去した後の描画属性を指定します。
+This face specifies the graphics setting to erase the visual bell.
 
 ```bash
 # default

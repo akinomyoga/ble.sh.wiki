@@ -12,41 +12,41 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.1 Insertion
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>\_\_defchar\_\_</kbd>     | `self-insert`     | 文字を挿入                |
-| <kbd>M-C-m</kbd>, <kbd>M-RET</kbd> (Emacs) | `newline` | 改行挿入 |
-| <kbd>C-q</kbd>, <kbd>C-v</kbd> | `quoted-insert`   | 次の文字をそのまま挿入    |
-| <kbd>insert</kbd>              | `overwrite-mode`  | 上書きモード・挿入モード切り替え |
-| <kbd>paste_begin</kbd>         | `bracketed-paste` | Bracketed Paste Mode 開始 |
-| <kbd>\_\_batch\_char\_\_</kbd> | `batch-insert`    | 文字をまとめて挿入        |
+| Key combination                             | Widget            | Description                                 |
+|:-------------------------------------------:|:------------------|:--------------------------------------------|
+| <kbd>\_\_defchar\_\_</kbd>                  | `self-insert`     | Insert the character                        |
+| <kbd>M-C-m</kbd>, <kbd>M-RET</kbd> (Emacs)  | `newline`         | Insert a newline                            |
+| <kbd>C-q</kbd>, <kbd>C-v</kbd>              | `quoted-insert`   | Insert the next character before key decode |
+| <kbd>insert</kbd>                           | `overwrite-mode`  | Toggle insert and overwrite mode            |
+| <kbd>paste_begin</kbd>                      | `bracketed-paste` | Start Bracketed Paste Mode                  |
+| <kbd>\_\_batch\_char\_\_</kbd>              | `batch-insert`    | Insert characters in a batch                |
 
 ## 4.2 Selection
 
 現在位置の他にマークと呼ばれる位置が管理されます。
 選択状態にある時、選択範囲はマークと現在位置の間の文字列と解釈されます。
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>C-@</kbd>, <kbd>C-SP</kbd>, <kbd>NUL</kbd> <br/> <kbd>M-SP</kbd> (Emacs) | `set-mark` | 現在位置にマークを設定して選択開始 |
-| <kbd>C-x C-x</kbd> | `exchange-point-and-mark` | 現在位置とマークを交換 |
-| <kbd>C-w</kbd> | `kill-region-or kill-uword` | 現在の選択範囲または uword (後述) を切り取り |
-| <kbd>M-w</kbd> (Emacs) | `copy-region-or copy-uword` | 現在の選択範囲または uword (後述) をコピー |
-| <kbd>C-y</kbd> | `yank` | 貼り付け |
+| Key combination                                                               | Widget                      | Description                                     |
+|:-----------------------------------------------------------------------------:|:----------------------------|:------------------------------------------------|
+| <kbd>C-@</kbd>, <kbd>C-SP</kbd>, <kbd>NUL</kbd> <br/> <kbd>M-SP</kbd> (Emacs) | `set-mark`                  | Set a mark and start selection                  |
+| <kbd>C-x C-x</kbd>                                                            | `exchange-point-and-mark`   | Exchange the current position and the mark      |
+| <kbd>C-w</kbd>                                                                | `kill-region-or kill-uword` | Cut the current selection or uword (see below)  |
+| <kbd>M-w</kbd> (Emacs)                                                        | `copy-region-or copy-uword` | Copy the current selection or uword (see below) |
+| <kbd>C-y</kbd>                                                                | `yank`                      | Paste                                           |
 
 ## 4.3 Characterwise movement and operation
 
-| Key combination                                               | Widget                                  | Description                         |
-|:-------------------------------------------------------------:|:----------------------------------------|:------------------------------------|
-| <kbd>C-f</kbd>, <kbd>right</kbd>                              | `@nomarked forward-char`                | 次の文字に移動                      |
-| <kbd>C-b</kbd>, <kbd>left</kbd>                               | `@nomarked backward-char`               | 前の文字に移動                      |
-| <kbd>S-C-f</kbd>, <kbd>S-right</kbd>                          | `@marked forward-char`                  | 選択しつつ次の文字へ移動            |
-| <kbd>S-C-b</kbd>, <kbd>S-left</kbd>                           | `@marked backward-char`                 | 選択しつつ前の文字へ移動            |
-| <kbd>C-d</kbd>, <kbd>delete</kbd>                             | `delete-region-or delete-forward-char`  | 現在の選択範囲または次の文字を削除  |
-| <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `delete-region-or delete-backward-char` | 現在の選択範囲または前の文字を削除  |
-| <kbd>C-t</kbd>                                                | `transpose-chars`                       | 文字の交換                          |
-| <kbd>C-]</kbd> (Emacs)                                        | `character-search-forward`              | 前方に文字を検索                    |
-| <kbd>M-C-]</kbd> (Emacs)                                      | `character-search-backward`             | 後方に文字を検索                    |
+| Key combination                                               | Widget                                  | Description                                             |
+|:-------------------------------------------------------------:|:----------------------------------------|:--------------------------------------------------------|
+| <kbd>C-f</kbd>, <kbd>right</kbd>                              | `@nomarked forward-char`                | Go to the next characater                               |
+| <kbd>C-b</kbd>, <kbd>left</kbd>                               | `@nomarked backward-char`               | Go to the previous character                            |
+| <kbd>S-C-f</kbd>, <kbd>S-right</kbd>                          | `@marked forward-char`                  | Go to the next characater with selection                |
+| <kbd>S-C-b</kbd>, <kbd>S-left</kbd>                           | `@marked backward-char`                 | Go to the previous character with selection             |
+| <kbd>C-d</kbd>, <kbd>delete</kbd>                             | `delete-region-or delete-forward-char`  | Delete the current selection or the next character      |
+| <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `delete-region-or delete-backward-char` | Delete the current selection or the previous character  |
+| <kbd>C-t</kbd>                                                | `transpose-chars`                       | Exchange the next and previous characters               |
+| <kbd>C-]</kbd> (Emacs)                                        | `character-search-forward`              | Search a character forward                              |
+| <kbd>M-C-]</kbd> (Emacs)                                      | `character-search-backward`             | Search a character backward                             |
 
 ## 4.4 Wordwise movement and operation
 
@@ -59,149 +59,149 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 以下は既定で割り当てられている `cword` 単位の操作です。
 
-| Key combination                                                     | Widget                     | Description                         |
-|:-------------------------------------------------------------------:|:---------------------------|:------------------------------------|
-| <kbd>C-right</kbd> <br/> <kbd>M-f</kbd> (Emacs)                     | `@nomarked forward-cword`  | 次の `cword` の先頭に移動           |
-| <kbd>C-left</kbd>  <br/> <kbd>M-b</kbd> (Emacs)                     | `@nomarked backward-cword` | 前の `cword` の末尾に移動           |
-| <kbd>S-C-right</kbd> <br/> <kbd>M-S-f</kbd>, <kbd>M-F</kbd> (Emacs) | `@marked forward-cword`    | 選択しつつ次の `cword` の先頭に移動 |
-| <kbd>S-C-left</kbd>  <br/> <kbd>M-S-b</kbd>, <kbd>M-B</kbd> (Emacs) | `@marked backward-cword`   | 選択しつつ前の `cword` の末尾に移動 |
-| <kbd>M-d</kbd> (Emacs)                                              | `kill-forward-cword`       | 次の `cword` を切り取り             |
-| <kbd>M-h</kbd> (Emacs)                                              | `kill-backward-cword`      | 前の `cword` を切り取り             |
-| <kbd>C-delete</kbd>                                                 | `delete-forward-cword`     | 次の `cword` を削除                 |
-| <kbd>C-_</kbd>, <kbd>C-DEL</kbd>, <kbd>C-BS</kbd>                   | `delete-backward-cword`    | 前の `cword` を削除                 |
+| Key combination                                                     | Widget                     | Description                                            |
+|:-------------------------------------------------------------------:|:---------------------------|:-------------------------------------------------------|
+| <kbd>C-right</kbd> <br/> <kbd>M-f</kbd> (Emacs)                     | `@nomarked forward-cword`  | Go to the beginning of the next `cword`                |
+| <kbd>C-left</kbd>  <br/> <kbd>M-b</kbd> (Emacs)                     | `@nomarked backward-cword` | Go to the end of the previous `cword`                  |
+| <kbd>S-C-right</kbd> <br/> <kbd>M-S-f</kbd>, <kbd>M-F</kbd> (Emacs) | `@marked forward-cword`    | Go to the beginning of the next `cword` with selection |
+| <kbd>S-C-left</kbd>  <br/> <kbd>M-S-b</kbd>, <kbd>M-B</kbd> (Emacs) | `@marked backward-cword`   | Go to the end of the previous `cword` with selection   |
+| <kbd>M-d</kbd> (Emacs)                                              | `kill-forward-cword`       | Cut the next `cword`                                   |
+| <kbd>M-h</kbd> (Emacs)                                              | `kill-backward-cword`      | Cut the previous `cword`                               |
+| <kbd>C-delete</kbd>                                                 | `delete-forward-cword`     | Delete the next `cword`                                |
+| <kbd>C-_</kbd>, <kbd>C-DEL</kbd>, <kbd>C-BS</kbd>                   | `delete-backward-cword`    | Delete the previous `cword`                            |
 
 以下は既定で割り当てられている `sword` 単位の操作です。
 
-| Key combination                                                               | Widget                      | Description                         |
-|:-----------------------------------------------------------------------------:|:----------------------------|:------------------------------------|
-| <kbd>M-right</kbd> (Emacs)                                                    | `@nomarked forward-sword`   | 次の `sword` の先頭に移動           |
-| <kbd>M-left</kbd>  (Emacs)                                                    | `@nomarked backward-sword`  | 前の `sword` の末尾に移動           |
-| <kbd>M-S-right</kbd> (Emacs)                                                  | `@marked forward-sword`     | 選択しつつ次の `sword` の先頭に移動 |
-| <kbd>M-S-left</kbd>  (Emacs)                                                  | `@marked backward-sword`    | 選択しつつ前の `sword` の末尾に移動 |
-| <kbd>M-delete</kbd> (Emacs)                                                   | `copy-forward-sword`        | 前の `sword` をコピー               |
-| <kbd>M-C-?</kbd>, <kbd>M-DEL</kbd>, <kbd>M-C-h</kbd>, <kbd>M-BS</kbd> (Emacs) | `copy-backward-sword`       | 前の `sword` をコピー               |
+| Key combination                                                               | Widget                      | Description                                             |
+|:-----------------------------------------------------------------------------:|:----------------------------|:--------------------------------------------------------|
+| <kbd>M-right</kbd> (Emacs)                                                    | `@nomarked forward-sword`   | Go to the beginning of the next `cword`                 |
+| <kbd>M-left</kbd>  (Emacs)                                                    | `@nomarked backward-sword`  | Go to the end of the previous `cword`                   |
+| <kbd>M-S-right</kbd> (Emacs)                                                  | `@marked forward-sword`     | Go to the beginning of the next `cword` with selection  |
+| <kbd>M-S-left</kbd>  (Emacs)                                                  | `@marked backward-sword`    | Go to the end of the previous `cword` with selection    |
+| <kbd>M-delete</kbd> (Emacs)                                                   | `copy-forward-sword`        | Copy the next `cword`                                   |
+| <kbd>M-C-?</kbd>, <kbd>M-DEL</kbd>, <kbd>M-C-h</kbd>, <kbd>M-BS</kbd> (Emacs) | `copy-backward-sword`       | Copy the previous `cword`                               |
 
 以下は `eword` 単位の操作です。
 
-| Key combination        | Widget             | Description                                   |
-|:----------------------:|:-------------------|:----------------------------------------------|
-| <kbd>M-c</kbd> (Emacs) | `capitalize-eword` | 次の `eword` 末尾までをキャピタライズします。 |
-| <kbd>M-l</kbd> (Emacs) | `downcase-eword`   | 次の `eword` 末尾までを小文字にします。       |
-| <kbd>M-u</kbd> (Emacs) | `upcase-eword`     | 次の `eword` 末尾までを大文字にします。       |
+| Key combination        | Widget             | Description                                             |
+|:----------------------:|:-------------------|:--------------------------------------------------------|
+| <kbd>M-c</kbd> (Emacs) | `capitalize-eword` | Capitalize until the end of the next `eword`            |
+| <kbd>M-l</kbd> (Emacs) | `downcase-eword`   | Convert to lowercase until the end of the next `eword`  |
+| <kbd>M-u</kbd> (Emacs) | `upcase-eword`     | Convert to uppercase until the end of the next `eword`  |
 
 他に空白に対する操作もあります。
 
-| Key combination         | Widget                    | Description                    |
-|:-----------------------:|:--------------------------|:-------------------------------|
-| <kbd>M-\\</kbd> (Emacs) | `delete-horizontal-space` | 現在位置の周りの空白を全て削除 |
+| Key combination         | Widget                    | Description                               |
+|:-----------------------:|:--------------------------|:------------------------------------------|
+| <kbd>M-\\</kbd> (Emacs) | `delete-horizontal-space` | Delete spaces around the current position |
 
 ## 4.5 Linewise movement and operation
 
-| Key combination                          | Widget                                  | Description                |
-|:----------------------------------------:|:----------------------------------------|:---------------------------|
-| <kbd>C-a</kbd>, <kbd>home</kbd>          | `@nomarked beginning-of-line`           | 行頭に移動                 |
-| <kbd>C-e</kbd>, <kbd>end</kbd>           | `@nomarked end-of-line`                 | 行末に移動                 |
-| <kbd>S-C-a</kbd>, <kbd>S-home</kbd>      | `@marked beginning-of-line`             | 選択しつつ行頭に移動       |
-| <kbd>S-C-e</kbd>, <kbd>S-end</kbd>       | `@marked end-of-line`                   | 選択しつつ行末に移動       |
-| <kbd>M-m</kbd>                   (Emacs) | `@nomarked non-space-beginning-of-line` | 非空白行頭に移動           |
-| <kbd>M-S-m</kbd>, <kbd>M-M</kbd> (Emacs) | `@marked non-space-beginning-of-line`   | 選択しつつ非空白行頭に移動 |
-| <kbd>C-k</kbd>                           | `kill-forward-line`                     | 現在位置から行末までを削除 |
-| <kbd>C-u</kbd>                           | `kill-backward-line`                    | 現在位置から行頭までを削除 |
-| <kbd>S-C-p</kbd>, <kbd>S-up</kbd>        | `@marked backward-line`                 | 選択しつつ前の行に移動     |
-| <kbd>S-C-n</kbd>, <kbd>S-down</kbd>      | `@marked forward-line`                  | 選択しつつ次の行に移動     |
+| Key combination                          | Widget                                  | Description                                                             |
+|:----------------------------------------:|:----------------------------------------|:------------------------------------------------------------------------|
+| <kbd>C-a</kbd>, <kbd>home</kbd>          | `@nomarked beginning-of-line`           | Go to the beginning of line                                             |
+| <kbd>C-e</kbd>, <kbd>end</kbd>           | `@nomarked end-of-line`                 | Go to the end of line                                                   |
+| <kbd>S-C-a</kbd>, <kbd>S-home</kbd>      | `@marked beginning-of-line`             | Go to the beginning of line with selection                              |
+| <kbd>S-C-e</kbd>, <kbd>S-end</kbd>       | `@marked end-of-line`                   | Go to the end of line with selection                                    |
+| <kbd>M-m</kbd>                   (Emacs) | `@nomarked non-space-beginning-of-line` | Go to the non-space beginning of line                                   |
+| <kbd>M-S-m</kbd>, <kbd>M-M</kbd> (Emacs) | `@marked non-space-beginning-of-line`   | Go to the non-space beginning of line with selection                    |
+| <kbd>C-k</kbd>                           | `kill-forward-line`                     | Delete the range between the current position and the end of line       |
+| <kbd>C-u</kbd>                           | `kill-backward-line`                    | Delete the range between the current position and the beginning of line |
+| <kbd>S-C-p</kbd>, <kbd>S-up</kbd>        | `@marked backward-line`                 | Go to the previous line with selection                                  |
+| <kbd>S-C-n</kbd>, <kbd>S-down</kbd>      | `@marked forward-line`                  | Go to the next line with selection                                      |
 
 ## 4.6 Beginning and end of command line
 
-| Key combination     | Widget                        | Description                      |
-|:-------------------:|:------------------------------|:---------------------------------|
-| <kbd>C-home</kbd>   | `@nomarked beginning-of-text` | 編集文字列の先頭に移動           |
-| <kbd>C-end</kbd>    | `@nomarked end-of-text`       | 編集文字列の末尾に移動           |
-| <kbd>S-C-home</kbd> | `@marked beginning-of-text`   | 選択しつつ編集文字列の先頭に移動 |
-| <kbd>S-C-end</kbd>  | `@marked end-of-text`         | 選択しつつ編集文字列の末尾に移動 |
+| Key combination     | Widget                        | Description                                 |
+|:-------------------:|:------------------------------|:--------------------------------------------|
+| <kbd>C-home</kbd>   | `@nomarked beginning-of-text` | Go to the beginning of text                 |
+| <kbd>C-end</kbd>    | `@nomarked end-of-text`       | Go to the end of text                       |
+| <kbd>S-C-home</kbd> | `@marked beginning-of-text`   | Go to the beginning of text with selection  |
+| <kbd>S-C-end</kbd>  | `@marked end-of-text`         | Go to the end of text with selection        |
 
 ## 4.7 Keyboard macros
 
-| Key combination  | Widget                 | Description      |
-|:----------------:|:-----------------------|:-----------------|
-| <kbd>C-x (</kbd> | `start-keyboard-macro` | マクロ記録の開始 |
-| <kbd>C-x )</kbd> | `end-keyboard-macro`   | マクロ記録の終了 |
-| <kbd>C-x e</kbd> | `call-keyboard-macro`  | マクロの再生     |
-| <kbd>C-x P</kbd> | `print-keyboard-macro` | マクロの表示     |
+| Key combination  | Widget                 | Description                   |
+|:----------------:|:-----------------------|:------------------------------|
+| <kbd>C-x (</kbd> | `start-keyboard-macro` | Start recording of the macro  |
+| <kbd>C-x )</kbd> | `end-keyboard-macro`   | End recording of the macro    |
+| <kbd>C-x e</kbd> | `call-keyboard-macro`  | Replay the macro              |
+| <kbd>C-x P</kbd> | `print-keyboard-macro` | Display the macro             |
 
 ## 4.8 History
 
-| Key combination                                  | Widget                            | Description                    |
-|:------------------------------------------------:|:----------------------------------|:-------------------------------|
-| <kbd>C-prior</kbd> <br/> <kbd>M-\<</kbd> (Emacs) | `history-beginning`               | 最初の履歴項目に移動           |
-| <kbd>C-next</kbd>  <br/> <kbd>M-\></kbd> (Emacs) | `history-end`                     | 最後の履歴項目に移動           |
-| <kbd>C-p</kbd>, <kbd>up</kbd>                    | `@nomarked backward-line history` | 前の行または前の履歴項目に移動 |
-| <kbd>C-n</kbd>, <kbd>down</kbd>                  | `@nomarked forward-line history`  | 次の行または次の履歴項目に移動 |
+| Key combination                                  | Widget                            | Description                                            |
+|:------------------------------------------------:|:----------------------------------|:-------------------------------------------------------|
+| <kbd>C-prior</kbd> <br/> <kbd>M-\<</kbd> (Emacs) | `history-beginning`               | Go to the first history entry                          |
+| <kbd>C-next</kbd>  <br/> <kbd>M-\></kbd> (Emacs) | `history-end`                     | Go to the last history entry                           |
+| <kbd>C-p</kbd>, <kbd>up</kbd>                    | `@nomarked backward-line history` | Go to the previous line or the previous history entry  |
+| <kbd>C-n</kbd>, <kbd>down</kbd>                  | `@nomarked forward-line history`  | Go to the next line or the next history entry          |
 
 ## 4.9 Incremental search (`isearch`)
 
 逐次検索の開始操作は以下の通りです。
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>C-r</kbd> | `history-isearch-backward` | 前方に逐次検索を開始 |
-| <kbd>C-s</kbd> | `history-isearch-forward`  | 後方に逐次検索を開始 |
+| Key combination | Widget                      | Description                       |
+|:---------------:|:----------------------------|:----------------------------------|
+| <kbd>C-r</kbd>  | `history-isearch-backward`  | Start incremental search forward  |
+| <kbd>C-s</kbd>  | `history-isearch-forward`   | Start incremental search backward |
 
 逐次検索中の操作は以下の通りです。
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>\_\_defchar\_\_</kbd>        | `isearch/self-insert` | 検索文字列に追記  |
-| <kbd>C-r</kbd>                    | `isearch/backward`    | 前方に検索        |
-| <kbd>C-s</kbd>                    | `isearch/forward`     | 後方に検索        |
-| <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `isearch/prev` | 一つ前の検索状態に戻す |
-| <kbd>\_\_default\_\_</kbd>        | `isearch/exit-default`             | 検索を抜けて既定の動作を実行     |
-| <kbd>C-g</kbd>                    | `isearch/cancel`                   | キャンセルし検索前の状態に復元   |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `isearch/exit`                     | 検索を確定し検索を終了           |
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `isearch/accept-line`              | 検索を抜けて <kbd>RET</kbd> 実行 |
-| <kbd>C-d</kbd>                    | `isearch/exit-delete-forward-char` | 検索を抜けて削除                 |
+| Key combination                                               | Widget                              | Description                                               |
+|:-------------------------------------------------------------:|:------------------------------------|:----------------------------------------------------------|
+| <kbd>\_\_defchar\_\_</kbd>                                    | `isearch/self-insert`               | Append to search target                                   |
+| <kbd>C-r</kbd>                                                | `isearch/backward`                  | Search forward                                            |
+| <kbd>C-s</kbd>                                                | `isearch/forward`                   | Search backward                                           |
+| <kbd>C-?</kbd>, <kbd>DEL</kbd>, <kbd>C-h</kbd>, <kbd>BS</kbd> | `isearch/prev`                      | Go back to the previous search state                      |
+| <kbd>\_\_default\_\_</kbd>                                    | `isearch/exit-default`              | Exit the search and do default                            |
+| <kbd>C-g</kbd>                                                | `isearch/cancel`                    | Cancel the search and restore the state before the search |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                                | `isearch/exit`                      | Exit the search                                           |
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                              | `isearch/accept-line`               | Exit the search and execute <kbd>RET</kbd>                |
+| <kbd>C-d</kbd>                                                | `isearch/exit-delete-forward-char`  | Exit the search and delete a forward character            |
 
 ## 4.10 Non-incremental search (`nsearch`)
 
 非逐次検索の開始操作は以下の通りです。
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>C-x C-p</kbd>, <kbd>C-x up</kbd>   | `history-search-backward` | 現在位置以前の文字列を前方に非逐次検索(先頭一致) |
-| <kbd>C-x C-n</kbd>, <kbd>C-x down</kbd> | `history-search-forward`  | 現在位置以前の文字列を後方に非逐次検索(先頭一致) |
-| <kbd>C-x p</kbd> | `history-substring-search-backward`  | 現在位置以前の文字列を前方に非逐次検索(部分一致)  |
-| <kbd>C-x n</kbd> | `history-substring-search-forward`   | 現在位置以前の文字列を後方に非逐次検索(部分一致)  |
-| <kbd>C-x <</kbd> | `history-nsearch-backward`           | ユーザ入力を取り前方に非逐次検索(先頭一致)        |
-| <kbd>C-x ></kbd> | `history-nsearch-forward`            | ユーザ入力を取り後方に非逐次検索(先頭一致)        |
+| Key combination                         | Widget                              | Description                                                                                                       |
+|:---------------------------------------:|:------------------------------------|:------------------------------------------------------------------------------------------------------------------|
+| <kbd>C-x C-p</kbd>, <kbd>C-x up</kbd>   | `history-search-backward`           | Start non-incremental prefix-search in forward direction with the string before the current position              |
+| <kbd>C-x C-n</kbd>, <kbd>C-x down</kbd> | `history-search-forward`            | Start non-incremental prefix-search in backward direction backward with the string before the current position    |
+| <kbd>C-x p</kbd>                        | `history-substring-search-backward` | Start non-incremental substring-search in forward direction with the string before the current position           |
+| <kbd>C-x n</kbd>                        | `history-substring-search-forward`  | Start non-incremental substring-search in backward direction backward with the string before the current position |
+| <kbd>C-x <</kbd>                        | `history-nsearch-backward`          | Start non-incremental prefix-search in forward direction with a user-provided string                              |
+| <kbd>C-x ></kbd>                        | `history-nsearch-forward`           | Start non-incremental prefix-search in backward direction backward with a user-provided string                    |
 
 非逐次検索中の操作は以下の通りです。
 
-| 操作 | Widget   | 説明 |
-|:--:|:--|:--|
-| <kbd>C-r</kbd>, <kbd>C-p</kbd>, <kbd>up</kbd>   | `nsearch/backward`  | 前方に検索 |
-| <kbd>C-s</kbd>, <kbd>C-n</kbd>, <kbd>down</kbd> | `nsearch/forward`   | 後方に検索 |
-| <kbd>C-g</kbd>                    | `nsearch/cancel`        | キャンセル                      |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `nsearch/exit`          | 確定                            |
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `nsearch/accept-line`   | 確定して <kbd>RET</kbd> を実行  |
-| <kbd>\_\_default\_\_</kbd>        | `nsearch/exit-default`  | 確定して規定の動作を実行        |
+| Key combination                                 | Widget                  | Description                                         |
+|:-----------------------------------------------:|:------------------------|:----------------------------------------------------|
+| <kbd>C-r</kbd>, <kbd>C-p</kbd>, <kbd>up</kbd>   | `nsearch/backward`      | Search forward                                      |
+| <kbd>C-s</kbd>, <kbd>C-n</kbd>, <kbd>down</kbd> | `nsearch/forward`       | Search backward                                     |
+| <kbd>C-g</kbd>                                  | `nsearch/cancel`        | Cancel the current search                           |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `nsearch/exit`          | Exit the current search                             |
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `nsearch/accept-line`   | Exit the current search and execute <kbd>RET</kbd>  |
+| <kbd>\_\_default\_\_</kbd>                      | `nsearch/exit-default`  | Exit the current search and do default              |
 
 ## 4.11 Insert words in history (`lastarg`)
 
-| Key combination                        | Widget                 | Description                           |
-|:--------------------------------------:|:-----------------------|:--------------------------------------|
-| <kbd>M-.</kbd>, <kbd>M-_</kbd> (Emacs) | `insert-last-argument` | 前のコマンドの最後の引数を挿入        |
-| <kbd>C-M-y</kbd> (Emacs)               | `insert-nth-argument`  | 前のコマンドのN番目[最初]の引数を挿入 |
+| Key combination                        | Widget                 | Description                                           |
+|:--------------------------------------:|:-----------------------|:------------------------------------------------------|
+| <kbd>M-.</kbd>, <kbd>M-_</kbd> (Emacs) | `insert-last-argument` | Insert the last argument of the previous command      |
+| <kbd>C-M-y</kbd> (Emacs)               | `insert-nth-argument`  | Insert the `N`[1]th argument of the previous command  |
 
 `insert-last-argument` を実行すると単語挿入 (keymap `lastarg`) モードに入ります。単語挿入モードでは以下の操作を使用できます。
 
-| Key combination                                                   | Widget                 | Description                           |
-|:-----------------------------------------------------------------:|:-----------------------|:--------------------------------------|
-| <kbd>\_\_default\_\_</kbd>                                        | `lastarg/exit-default` | 単語挿入を抜けて既定の動作を実行      |
-| <kbd>C-g</kbd>, <kbd>C-x C-g</kbd>,<br/> <kbd>C-M-g</kbd> (Emacs) | `lastarg/cancel`       | 挿入単語を削除して単語挿入を抜ける    |
-| <kbd>M-.</kbd>, <kbd>M-_</kbd> (Emacs)                            | `lastarg/next`         | N[1]個前の履歴項目の最後の引数に移動  |
-| <kbd>M-C-u</kbd>                                                  | `universal-arg`        | 引数入力の開始・終了                  |
-| <kbd>M--</kbd>, <kbd>M-0</kbd>, <kbd>M-1</kbd>, <kbd>M-2</kbd>, <kbd>M-3</kbd>, <kbd>M-4</kbd>, <kbd>M-5</kbd>, <kbd>M-6</kbd>, <kbd>M-7</kbd>, <kbd>M-8</kbd>, <kbd>M-9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | 引数の指定 |
-| <kbd>C--</kbd>, <kbd>C-0</kbd>, <kbd>C-1</kbd>, <kbd>C-2</kbd>, <kbd>C-3</kbd>, <kbd>C-4</kbd>, <kbd>C-5</kbd>, <kbd>C-6</kbd>, <kbd>C-7</kbd>, <kbd>C-8</kbd>, <kbd>C-9</kbd> | `append-arg-or lastarg/exit-default` | 引数の指定 |
-| <kbd>-</kbd>, <kbd>0</kbd>, <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd>, <kbd>5</kbd>, <kbd>6</kbd>, <kbd>7</kbd>, <kbd>8</kbd>, <kbd>9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | 引数の指定 |
+| Key combination                                                   | Widget                 | Description                                                     |
+|:-----------------------------------------------------------------:|:-----------------------|:----------------------------------------------------------------|
+| <kbd>\_\_default\_\_</kbd>                                        | `lastarg/exit-default` | Exit the lastarg mode and do the default                        |
+| <kbd>C-g</kbd>, <kbd>C-x C-g</kbd>,<br/> <kbd>C-M-g</kbd> (Emacs) | `lastarg/cancel`       | Delete the current word and cancel the lastarg mode             |
+| <kbd>M-.</kbd>, <kbd>M-_</kbd> (Emacs)                            | `lastarg/next`         | Go to the last argument of the `N`[1] entries before in history |
+| <kbd>M-C-u</kbd>                                                  | `universal-arg`        | Start and end the argument input                                |
+| <kbd>M--</kbd>, <kbd>M-0</kbd>, <kbd>M-1</kbd>, <kbd>M-2</kbd>, <kbd>M-3</kbd>, <kbd>M-4</kbd>, <kbd>M-5</kbd>, <kbd>M-6</kbd>, <kbd>M-7</kbd>, <kbd>M-8</kbd>, <kbd>M-9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | Set the argument |
+| <kbd>C--</kbd>, <kbd>C-0</kbd>, <kbd>C-1</kbd>, <kbd>C-2</kbd>, <kbd>C-3</kbd>, <kbd>C-4</kbd>, <kbd>C-5</kbd>, <kbd>C-6</kbd>, <kbd>C-7</kbd>, <kbd>C-8</kbd>, <kbd>C-9</kbd> | `append-arg-or lastarg/exit-default` | Set the argument |
+| <kbd>-</kbd>, <kbd>0</kbd>, <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd>, <kbd>5</kbd>, <kbd>6</kbd>, <kbd>7</kbd>, <kbd>8</kbd>, <kbd>9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | Set the argument |
 
 ## 4.12 Settings for editing and executing commands
 

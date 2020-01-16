@@ -6,7 +6,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]]
 
 # 2. Graphics settings
 
@@ -28,7 +28,7 @@ Single specifiers have one of the following forms.
 | `standout`  | Emphasize. This is synonym for `bold,reverse`                                   |
 | `fg=name`   | Set foreground color, where `name` specifies the color as described next        |
 | `bg=name`   | Set background color, where `name` specifies the color as described next        |
-| `none`      | No attribute (preceeding attributes are ignored)                                |
+| `none`      | No attribute (preceding attributes are ignored)                                 |
 
 The following color names can be specified for <i>name</i> in the above table.
 
@@ -788,4 +788,4 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]]

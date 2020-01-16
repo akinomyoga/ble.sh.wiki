@@ -6,7 +6,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | **§6 Vim**
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]]
 
 # 6. Vim editing mode
 
@@ -780,4 +780,4 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | **§6 Vim**
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]]

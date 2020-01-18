@@ -245,12 +245,11 @@ This binds `KSPECS` to an external command `SHELL-COMMAND`.
 The editing is temporarily stopped, and `SHELL-COMMAND` is executed.
 After the execution, the editing is resumed with the original state.
 
-### 3.4.4 Bind key sequences to keyboard macros
+### 3.4.4 Bind key sequences to keyboard macros (v0.3)
 
 ```bash
+# ble-0.3 and later
 ble-bind [-m KEYMAP] -s KSPECS KEYSEQ
-
-# 互換性: ble-0.3 以降で利用可能
 ```
 
 This binds `KSPECS` to a keyboard macro `KEYSEQ`
@@ -322,11 +321,11 @@ ble-bind -k 'ESC O A' up
 ### 3.4.9 Show current bindings
 
 ```bash
-ble-bind [-m KEYMAP]... -P        # ≧ ble-0.3
-ble-bind [-m KEYMAP]... --print   # ≧ ble-0.3
+ble-bind [-m KEYMAP]... -P        # ble-0.3 and later
+ble-bind [-m KEYMAP]... --print   # ble-0.3 and later
 
 # Use the following form for ble-0.2 and before
-ble-bind -d   # ≦ ble-0.2
+ble-bind -d   # ble-0.2 and before
 ```
 
 This prints the list of bindings currently registered to the keymaps specified by `-m KEYMAP`.
@@ -336,7 +335,7 @@ When no `KEYMAP` is specified, it prints the bindings for all the keymaps curren
 
 ```bash
 ble-bind [-m KEYMAP]... -D
-ble-bind [-m KEYMAP]... --dump   # ≧ ble-0.3
+ble-bind [-m KEYMAP]... --dump   # ble-0.3 and later
 ```
 
 When `-D` is used instead of `-P`, it prints the current bindings in the internal format.
@@ -347,11 +346,11 @@ When no keymaps is specified, all the data currently loaded is output.
 
 ```bash
 ble-bind -L
-ble-bind --list-widgets     # ≧ ble-0.3
+ble-bind --list-widgets     # ble-0.3 and later
 
-# 互換性: ble-0.2 以前では以下の形式で確認します
+# Use the following form for ble-0.2 and before
 ble-bind -L
-ble-bind --list-functions   # ≦ ble-0.2
+ble-bind --list-functions   # ble-0.2 and before
 ```
 
 This prints the list of the names of the currently available widgets.

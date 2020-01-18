@@ -390,7 +390,6 @@ ble-color-setface filename_directory underline,fg=26
 ### 2.2.34 Face `filename_directory_sticky` (v0.3)
 
 The face for the directory with sticky bits in filename highlighting.
-構文着色において sticky ビットを持つディレクトリ名を表示するのに使われる描画設定です。
 
 ```bash
 # default

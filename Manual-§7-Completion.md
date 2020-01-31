@@ -346,15 +346,15 @@ The escape sequences can be used.
 
 In Bash 4.0 and later, auto completion is enabled to suggest a possible completion automatically.
 
-| Key combination                                  | Widget                         | Description                                                       |
-|:------------------------------------------------:|:-------------------------------|:------------------------------------------------------------------|
-| <kbd>C-g</kbd>                                   | `auto_complete/cancel`         | Cancel auto completion                                            |
-| <kbd>S-RET</kbd>, <kbd>S-C-m</kbd>               | `auto_complete/insert`         | Insert the current completion                                     |
-| <kbd>C-f</kbd>, <kbd>right</kbd>, <kbd>end</kbd> | `auto_complete/insert-on-end`  | Insert on the end of line or otherwise cancel and do the default  |
-| <kbd>M-f</kbd>, <kbd>M-right</kbd> (Emacs)       | `auto_complete/insert-word`    | Insert the first word in completion                               |
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                 | `auto_complete/accept-line`    | Insert the current completion and execute the command line        |
-| <kbd>\_\_defchar\_\_</kbd>                       | `auto_complete/self-insert`    | Insert a character                                                |
-| <kbd>\_\_default\_\_</kbd>                       | `auto_complete/cancel-default` | Cancel auto completion and do the default                         |
+| Key combination                                                  | Widget                         | Description                                                       |
+|:----------------------------------------------------------------:|:-------------------------------|:------------------------------------------------------------------|
+| <kbd>C-g</kbd>                                                   | `auto_complete/cancel`         | Cancel auto completion                                            |
+| <kbd>S-RET</kbd>, <kbd>S-C-m</kbd>                               | `auto_complete/insert`         | Insert the current completion                                     |
+| <kbd>C-f</kbd>, <kbd>right</kbd>, <kbd>C-e</kbd>, <kbd>end</kbd> | `auto_complete/insert-on-end`  | Insert on the end of line or otherwise cancel and do the default  |
+| <kbd>M-f</kbd>, <kbd>M-right</kbd> (Emacs)                       | `auto_complete/insert-word`    | Insert the first word in completion                               |
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                                 | `auto_complete/accept-line`    | Insert the current completion and execute the command line        |
+| <kbd>\_\_defchar\_\_</kbd>                                       | `auto_complete/self-insert`    | Insert a character                                                |
+| <kbd>\_\_default\_\_</kbd>                                       | `auto_complete/cancel-default` | Cancel auto completion and do the default                         |
 
 ### 7.3.1 Bleopt `complete_auto_complete` (Empty/Non-empty) (v0.3)
 

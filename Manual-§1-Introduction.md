@@ -61,7 +61,7 @@ make INSDIR="$HOME/.local/share/blesh" install
 Requirements: curl, xz and GNU tar
 
 ```bash
-curl -LO https://github.com/akinomyoga/ble.sh/releases/download/v0.3.1/ble-0.3.1.tar.xz
+curl -LO https://github.com/akinomyoga/ble.sh/releases/download/v0.3.2/ble-0.3.1.tar.xz
 tar xJf ble-0.3.1.tar.xz
 cp -r ble-0.3.1 "$HOME/.local/share/blesh"
 ```
@@ -71,7 +71,7 @@ cp -r ble-0.3.1 "$HOME/.local/share/blesh"
 Requirements: wget, xz and GNU tar
 
 ```bash
-wget https://github.com/akinomyoga/ble.sh/releases/download/v0.3.1/ble-0.3.1.tar.xz
+wget https://github.com/akinomyoga/ble.sh/releases/download/v0.3.2/ble-0.3.1.tar.xz
 tar xJf ble-0.3.1.tar.xz
 cp -r ble-0.3.1 "$HOME/.local/share/blesh"
 ```

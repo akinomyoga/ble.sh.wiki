@@ -112,7 +112,7 @@ This is an example of settings. Add the settings lines in `~/.bashrc`.
 ((_ble_bash)) && ble-attach
 ```
 
-The settings for `ble.sh` can be written in the file `~/.blerc`.
+The settings for `ble.sh` can be written in the file `~/.blerc` or `~/.config/blesh/init.sh`.
 For example, you can put the setting commands as follows.
 The file `~/.blerc` is sourced as a Bash script,
 so common commands and control statements such as `if`, `while`, `function`, etc., can be used in `~/.bashrc`.

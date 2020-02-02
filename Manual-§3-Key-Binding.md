@@ -32,6 +32,7 @@ Even if the keyboard has an alter key, usually it is treated as a Meta key by te
 <i>keyname</i> is a non-empty string composed of non-space characters that represents a character input or a key input.
 When <i>keyname</i> is a single character, it represents the input of that character.
 For example, <kbd>C-M--</kbd> represents the input "Control + Meta + `-`".
+When <i>keyname</i> has the form <kbd>U+hhhh</kbd> where `h` is a hexadeicimal digit, it specifies a character by Unicode.
 When <i>keyname</i> is a string with more than one character, it represents a special character, a control character or a function key.
 
 The following table shows <i>keyname</i>s for special characters.
@@ -111,21 +112,23 @@ These control characters (originally received as characters) are converted to ke
 | <kbd>left</kbd>              | ← (Left) key              |
 | <kbd>right</kbd>             | → (Right) key             |
 | <kbd>f1</kbd>-<kbd>f20</kbd> | Function key               |
-| <kbd>paste_begin</kbd>       | Bracketed Paste Mode Begin |
-| <kbd>paste_end</kbd>         | Bracketed Paste Mode End   |
+| <kbd>paste\_begin</kbd>      | Bracketed Paste Mode Begin |
+| <kbd>paste\_end</kbd>        | Bracketed Paste Mode End   |
 
 <i>keyname</i>s for the special keys internally used in `ble.sh` is shown in the following table.
 
-| <i>keyname</i>                   | Description                                  |
-|:--------------------------------:|:---------------------------------------------|
-| <kbd>\_\_defchar\_\_</kbd>       | (See the section of Keymap)                  |
-| <kbd>\_\_default\_\_</kbd>       | (See the section of Keymap)                  |
-| <kbd>\_\_batch\_char\_\_</kbd>   | (See the section of Keymap)                  |
-| <kbd>\_\_before_widget\_\_</kbd> | (See the section of Keymap)                  |
-| <kbd>\_\_after_widget\_\_</kbd>  | (See the section of Keymap)                  |
-| <kbd>\_\_attach\_\_</kbd>        | (See the section of Keymap)                  |
-| <kbd>\_\_ignore\_\_</kbd>        | (Internal) Already processed. Ignored later  |
-| <kbd>\_\_error\_\_</kbd>         | (Internal) Unrecognized CSI sequences        |
+| <i>keyname</i>                    | Description                                    |
+|:---------------------------------:|:-----------------------------------------------|
+| <kbd>\_\_defchar\_\_</kbd>        | (See the section of Keymap)                    |
+| <kbd>\_\_default\_\_</kbd>        | (See the section of Keymap)                    |
+| <kbd>\_\_batch\_char\_\_</kbd>    | (See the section of Keymap)                    |
+| <kbd>\_\_before\_widget\_\_</kbd> | (See the section of Keymap)                    |
+| <kbd>\_\_after\_widget\_\_</kbd>  | (See the section of Keymap)                    |
+| <kbd>\_\_attach\_\_</kbd>         | (See the section of Keymap)                    |
+| <kbd>\_\_ignore\_\_</kbd>         | (Internal) Already processed. Ignored later    |
+| <kbd>\_\_error\_\_</kbd>          | (Internal) Unrecognized CSI sequences          |
+| <kbd>@ESC</kbd>                   | (Internal) Character to represent isolated ESC |
+| <kbd>@NUL</kbd>                   | (Internal) Character for encoding NUL          |
 
 
 Key sequence specifier (<i>kspecs</i>) is a string that represents a sequence of key inputs.

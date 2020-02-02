@@ -552,7 +552,7 @@ Select mode has three minor modes, characterwise select mode, linewise select mo
 
 ## 6.3 Setting Vim editing mode
 
-The settings for Vim editing mode need to be performed through the hook `keymap_vi_load`.
+The settings for Vim editing mode can be performed through the hook `keymap_vi_load`.
 
 ```bash
 # blerc (Example)

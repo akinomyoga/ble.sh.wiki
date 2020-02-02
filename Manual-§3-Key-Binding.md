@@ -169,20 +169,28 @@ In the following table, basic keymaps are listed.
 | `menu_complete` | Keymap for `menu-complete`                        | `hook:complete_load`     |
 | `dabbrev`       | Keymap for `dabbrev` expansion                    | `hook:complete_load`     |
 
-The load of the keymaps for which load hooks are specified are delayed,
-so the modification (by `ble-bind` in the next section) to the keymap
-has to be performed through such load hooks.
+The load of the keymaps for which load hooks are specified are delayed.
+The modifications to such a keymap (by `ble-bind` in the next section)
+are also automatically delayed.
+(In `ble-0.3` and before, the delayed modification is not supported. Any modification causes the initialization of keymaps.)
+The modifications to keymaps can be either made directly or made through load hooks.
 
 ```bash
-# Example
+# Example 1: Bind directly
 
-# 1. Prepare a shell function to configure Vim editing mode
+ble-bind -m vi_imap -f 'C-^' 'bell'
+ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
+
+
+# Example 2: Bind through load hook
+
+# Prepare a shell function to configure Vim editing mode
 function my-keymap-settings-for-vim-mode {
   ble-bind -m vi_imap -f 'C-^' 'bell'
   ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
 }
 
-# 2. Register the function to the hook "keymap_vi_load"
+# Register the function to the hook "keymap_vi_load"
 blehook/eval-after-load keymap_vi my-keymap-settings-for-vim-mode
 # ble-0.3 or before
 # ble/array#push _ble_keymap_vi_load_hook my-keymap-settings-for-vim-mode

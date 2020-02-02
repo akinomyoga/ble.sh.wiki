@@ -75,7 +75,7 @@ Emacs 編集モードは基本的に「4. コマンドライン編集」で説�
 
 ## 5.3 Emacs 編集モード特有の設定
 
-Emacs 編集モード特有の設定は hook `keymap_emacs_load` 経由で実行する必要があります。
+Emacs 編集モード特有の設定は hook `keymap_emacs_load` 経由で実行することができます。
 
 ```bash
 # blerc (例)

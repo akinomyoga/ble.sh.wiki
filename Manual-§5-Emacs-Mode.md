@@ -75,7 +75,7 @@ The specific bindings in Emacs editing mode explained here.
 
 ## 5.3 Settings specific to Emacs editing mode
 
-Settings specific to Emacs editing mode needs to be performed through the hook `keymap_emacs_load`.
+Settings specific to Emacs editing mode can be performed through the hook `keymap_emacs_load`.
 
 ```bash
 # blerc (Example)

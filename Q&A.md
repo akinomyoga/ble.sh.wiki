@@ -51,17 +51,15 @@ Links: [S](https://github.com/akinomyoga/ble.sh/issues/24#issuecomment-507234933
 # blerc
 
 # Example 1: Bind j&k with timeout of 40 msec
-blehook/eval-after-load keymap_vi "
-  ble-bind -m vi_imap -f 'j k' 'vi_imap/normal-mode'
-  ble-bind -m vi_imap -f 'k j' 'vi_imap/normal-mode'
-  ble-bind -m vi_imap -T j 40
-  ble-bind -m vi_imap -T k 40"
+ble-bind -m vi_imap -f 'j k' 'vi_imap/normal-mode'
+ble-bind -m vi_imap -f 'k j' 'vi_imap/normal-mode'
+ble-bind -m vi_imap -T j 40
+ble-bind -m vi_imap -T k 40
 
 # Example 2: Use library "vim-arpeggio.sh"
 source "$_ble_base/lib/vim-arpeggio.sh"
 bleopt vim_arpeggio_timeoutlen=40
-blehook/eval-after-load keymap_vi '
-  ble/lib/vim-arpeggio.sh/bind -f jk vi_imap/normal-mode'
+ble/lib/vim-arpeggio.sh/bind -m vi_imap -f jk vi_imap/normal-mode
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31)
 
@@ -72,14 +70,12 @@ Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31)
 
 # Example 1: Bind "C-x C-v" for Emacs mode
 VISUAL='vim -X'
-blehook/eval-after-load keymap_emacs "
-  ble-bind -m emacs -f 'C-x C-v' 'edit-and-execute-command'"
+ble-bind -m emacs -f 'C-x C-v' 'edit-and-execute-command'
 
 # Example 2: Bind "C-x C-v" for Vim mode
 VISUAL='vim -X'
-blehook/eval-after-load keymap_vi "
-  ble-bind -m vi_imap -f 'C-x C-v' 'edit-and-execute-command'
-  ble-bind -m vi_nmap -f 'C-x C-v' 'vi-command/edit-and-execute-command'"
+ble-bind -m vi_imap -f 'C-x C-v' 'edit-and-execute-command'
+ble-bind -m vi_nmap -f 'C-x C-v' 'vi-command/edit-and-execute-command'
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31#issuecomment-550660964)
 

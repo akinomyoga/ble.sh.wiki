@@ -29,9 +29,10 @@ The major version, minor version and patch level are contained from `${BLE_VERSI
 ### 8.2.1 Function `ble-import`
 
 Search file `SCRIPTFILE` from the specific paths, and sources the file if the file has not yet been sourced.
+When the option `-d` or `--delay` is specified, the loading is delayed if possible.
 
 ```bash
-ble-import SCRIPTFILE
+ble-import [-d|--delay] SCRIPTFILE
 ```
 
 ### 8.2.2 Function `ble-autoload`
@@ -39,6 +40,7 @@ ble-import SCRIPTFILE
 This sets the delayed load for the function `FUNCTION`.
 When the function `FUNCTION` is called for the first time, `ble-import SCRIPTFILE` is called.
 `SCRIPTFILE` should contain the definition of `FUNCTION`.
+When `shopt -s extdebug` is set, the arguments for each function call are also output.
 
 ```bash
 ble-autoload SCRIPTFILE FUNCTION...

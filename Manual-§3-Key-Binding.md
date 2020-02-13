@@ -663,7 +663,16 @@ the entire key sequence is discarded if there are no binding corresponding to th
 When this has the empty value,
 the first key is discarded, and the subsequent keys are used to search the next matching key sequences.
 
-### 3.7.11 Bleopt `default_keymap`
+### 3.7.11 Bleopt `decode_macro_limit` (Arithmetic) (v0.4)
+
+```bash
+# default
+bleopt decode_macro_limit=1024
+```
+
+This variable sets the limit to the count of recursive calls of keyboard macros.
+
+### 3.7.12 Bleopt `default_keymap`
 
 ```bash
 # default

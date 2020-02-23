@@ -97,6 +97,8 @@ function blerc/vim-mode-hook {
 
 }
 blehook/eval-after-load keymap_vi blerc/vim-mode-hook
+# ble-0.3 and before
+# ble/array#push _ble_keymap_vi_load_hook blerc/vim-load-hook
 ```
 
 ## Mode name for the normal mode

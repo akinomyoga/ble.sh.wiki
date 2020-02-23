@@ -123,6 +123,8 @@ function blerc/kyemap-vi-load-hook {
 
 }
 blehook/eval-after-load keymap_vi blerc/kyemap-vi-load-hook
+# ble-0.3以前
+# ble/array#push _ble_keymap_vi_load_hook blerc/vim-load-hook
 ```
 
 ## ノーマルモードに対するモード名表示

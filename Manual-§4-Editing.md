@@ -374,6 +374,40 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
+### 4.12.15 Bleopt `line_limit_type` (Enumerable) (v0.4)
+
+```bash
+# default
+bleopt line_limit_type=none
+```
+
+This option controls the behavior when the number of characters exceeds the capacity specified by `line_limit_length`.
+The value `none` means that the number of characters will not be checked.
+The value `discard` means that the characters cannot be inserted when the number of characters exceeds the capacity.
+The value `truncate` means that the command line is truncated from its end to fit into the capacity.
+The value `editor` menas that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
+
+### 4.12.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)
+
+```bash
+# default
+bleopt line_limit_length=10000
+```
+
+This option specifies the capacity of the command line in the number of characters.
+The number 0 or negative numbers means the unlimited capacity.
+
+### 4.12.17 Bleopt `history_limit_length` (Arithmetic) (v0.4)
+
+```bash
+# default
+bleopt history_limit_length=10000
+```
+
+This option specifies the maximal number of characters which can be appended into the history.
+When this option has a positive value, commands with the length longer than the value is not appended to the history.
+When this option has a non-positive value, commands are always appended to the history regardless of their length.
+
 ----
 [ [[日本語|説明書-§4-編集]] | **English** ] ≫
 Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]

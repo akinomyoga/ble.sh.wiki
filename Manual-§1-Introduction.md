@@ -212,6 +212,21 @@ This option specifies the pager which is used when `ble.sh` show some informatio
 When this value is empty, the value of the shell variable `PAGER` is used.
 When `PAGER` is empty as well, `ble.sh` tries to use the commands `less`, `pager`, `more` and `cat` in order.
 
+### 1.3.4 Bleopt `editor` (v0.4)
+
+```bash
+# default
+bleopt editor=
+```
+
+The option specifies the editor used for the widget `edit-and-execute` (<kbd>C-x C-e</kbd>)
+and editor for `bleopt line_limit_type=editor`.
+Possible values are, for example, `emacs -nw`, `vim` or `nano`.
+When this value is empty, the value of the shell variable `VISUAL` is used.
+When `VISUAL` is also empty, the value of the shell variable `EDITOR` is used.
+When `EDITOR` is also empty, commands `emacs -nw`, `vim` or `nano` are selected if available.
+If nothing is available, `vi` will be tried.
+
 
 ## 1.4 Tips
 

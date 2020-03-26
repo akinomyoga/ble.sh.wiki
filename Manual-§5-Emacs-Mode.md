@@ -17,11 +17,11 @@ The specific bindings in Emacs editing mode explained here.
 
 **Character insert and delete**
 
-| Key combination                | Widget                                         | Description                                                       |
-|:------------------------------:|:-----------------------------------------------|:------------------------------------------------------------------|
-| <kbd>C-q</kbd>, <kbd>C-v</kbd> | `emacs/quoted-insert`                          | Insert the next character before key decode                       |
-| <kbd>paste_begin</kbd>         | `emacs/bracketed-paste`                        | Start Bracketed Paste Mode                                        |
-| <kbd>C-d</kbd>                 | `delete-region-or delete-forward-char-or-exit` | Delete the selection or the forward character, or exit the shell  |
+| Key combination                | Widget                                         | Description                                                      |
+|:------------------------------:|:-----------------------------------------------|:-----------------------------------------------------------------|
+| <kbd>C-q</kbd>, <kbd>C-v</kbd> | `emacs/quoted-insert`                          | Insert the next key-input characters literally                   |
+| <kbd>paste_begin</kbd>         | `emacs/bracketed-paste`                        | Start Bracketed Paste Mode                                       |
+| <kbd>C-d</kbd>                 | `delete-region-or delete-forward-char-or-exit` | Delete the selection or the forward character, or exit the shell |
 
 **Undo & Redo**
 

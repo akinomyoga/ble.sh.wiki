@@ -12,14 +12,14 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 4.1 Insertion
 
-| Key combination                             | Widget            | Description                                 |
-|:-------------------------------------------:|:------------------|:--------------------------------------------|
-| <kbd>\_\_defchar\_\_</kbd>                  | `self-insert`     | Insert the character                        |
-| <kbd>M-C-m</kbd>, <kbd>M-RET</kbd> (Emacs)  | `newline`         | Insert a newline                            |
-| <kbd>C-q</kbd>, <kbd>C-v</kbd>              | `quoted-insert`   | Insert the next character before key decode |
-| <kbd>insert</kbd>                           | `overwrite-mode`  | Toggle insert and overwrite mode            |
-| <kbd>paste_begin</kbd>                      | `bracketed-paste` | Start Bracketed Paste Mode                  |
-| <kbd>\_\_batch\_char\_\_</kbd>              | `batch-insert`    | Insert characters in a batch                |
+| Key combination                            | Widget            | Description                                    |
+|:------------------------------------------:|:------------------|:-----------------------------------------------|
+| <kbd>\_\_defchar\_\_</kbd>                 | `self-insert`     | Insert the character                           |
+| <kbd>M-C-m</kbd>, <kbd>M-RET</kbd> (Emacs) | `newline`         | Insert a newline                               |
+| <kbd>C-q</kbd>, <kbd>C-v</kbd>             | `quoted-insert`   | Insert the next key-input characters literally |
+| <kbd>insert</kbd>                          | `overwrite-mode`  | Toggle insert and overwrite mode               |
+| <kbd>paste_begin</kbd>                     | `bracketed-paste` | Start Bracketed Paste Mode                     |
+| <kbd>\_\_batch\_char\_\_</kbd>             | `batch-insert`    | Insert characters in a batch                   |
 
 ## 4.2 Selection
 

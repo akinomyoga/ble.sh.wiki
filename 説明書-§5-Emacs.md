@@ -19,7 +19,7 @@ Emacs 編集モードは基本的に「4. コマンドライン編集」で説�
 
 | 操作                           | *widget*                                       | 説明                                     |
 |:------------------------------:|:-----------------------------------------------|:-----------------------------------------|
-| <kbd>C-q</kbd>, <kbd>C-v</kbd> | `emacs/quoted-insert`                          | 次の文字をそのまま挿入                   |
+| <kbd>C-q</kbd>, <kbd>C-v</kbd> | `emacs/quoted-insert`                          | 次のキー入力の文字をそのまま挿入         |
 | <kbd>paste_begin</kbd>         | `emacs/bracketed-paste`                        | 貼り付け開始                             |
 | <kbd>C-d</kbd>                 | `delete-region-or delete-forward-char-or-exit` | 範囲削除または一文字削除またはログアウト |
 

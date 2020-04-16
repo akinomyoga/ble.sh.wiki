@@ -195,14 +195,16 @@ builtin trap -- 'ble-edit/bind/stdout/TRAPUSR1' USR1
 # builtin trap -- 'ble-edit/bind/.exit-TRAPRTMAX' RTMAX
 ```
 
-`ble.sh` internally uses several file descriptors starting from `${bleopt openat_base:-30}`.
+`ble.sh` internally uses several file descriptors starting from `${bleopt_openat_base:-30}`.
 Users should not change these file descriptors using `exec`.
 
 `ble.sh` prohibits overwriting the following commands and keywords using shell functions or aliases.
 Even if users overwrites these commands and keywords, `ble.sh` tries to unset the functions or aliases.
 
-- Builtins: `builtin` `unset` `enable` `unalias` `return` `break` `continue` `declare` `typeset` `local` `eval` `:`
+- Builtins: `builtin` `enable` `unalias` `return` `break` `continue` `declare` `typeset` `local` `eval` `:`
 - Keywords: `if` `then` `elif` `else` `case` `esac` `while` `until` `for` `select` `do` `done` `{` `}` `[[` `function`
+
+`ble.sh` overwrites the builtin `unset` by a readonly function that explicitly performs `builtin unset` so that other function cannot overwrite `unset`.
 
 ----
 [ [[日本語|説明書-§8-その他]] | **English** ] ≫

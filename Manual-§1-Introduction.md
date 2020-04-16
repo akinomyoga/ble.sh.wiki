@@ -39,7 +39,7 @@ In the following description, please replace `$HOME/.local/share/blesh` with the
 Requirements: git, GNU make and GNU awk
 
 ```bash
-git clone https://github.com/akinomyoga/ble.sh.git
+git clone --recursive https://github.com/akinomyoga/ble.sh.git
 cd ble.sh
 make
 make INSDIR="$HOME/.local/share/blesh" install
@@ -50,7 +50,7 @@ make INSDIR="$HOME/.local/share/blesh" install
 Requirements: git, GNU make and GNU awk
 
 ```bash
-git clone git@github.com:akinomyoga/ble.sh.git
+git clone --recursive git@github.com:akinomyoga/ble.sh.git
 cd ble.sh
 make
 make INSDIR="$HOME/.local/share/blesh" install

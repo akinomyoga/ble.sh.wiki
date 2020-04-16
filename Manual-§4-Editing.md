@@ -385,7 +385,7 @@ This option controls the behavior when the number of characters exceeds the capa
 The value `none` means that the number of characters will not be checked.
 The value `discard` means that the characters cannot be inserted when the number of characters exceeds the capacity.
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
-The value `editor` menas that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
+The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
 ### 4.12.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)
 

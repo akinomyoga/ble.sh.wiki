@@ -77,14 +77,14 @@ function blerc/prompt/git/get-head-information {
   branch= hash=
 
   local head_file=$git_base/.git/HEAD
-  [[ -s $head_file ]] || return
+  [[ -s $head_file ]] || return 1
   local content; ble/util/mapfile content < "$head_file"
 
   if [[ $content == *'ref: refs/heads/'* ]]; then
     branch=${content#*refs/heads/}
 
     local branch_file=$git_base/.git/refs/heads/$branch
-    [[ -s $branch_file ]] || return
+    [[ -s $branch_file ]] || return 1
     local content; ble/util/mapfile content < "$branch_file"
   fi
 
@@ -103,7 +103,7 @@ function blerc/prompt/git/get-tag-name {
     ble/util/mapfile hash1 < "$file"
     if [[ $hash1 == "$hash" ]]; then
       tag=$tag1
-      return
+      return 0
     fi
   done
 }
@@ -116,7 +116,7 @@ function blerc/prompt/git/describe-head {
     local sgr=$'\e[1;34m' sgr0=$'\e[m'
     ret=$sgr$branch$sgr0
     [[ $hash ]] && ret="$ret (${hash::7})"
-    return
+    return 0
   fi
 
   local DETACHED=$'\e[91mDETACHED\e[m'
@@ -128,12 +128,12 @@ function blerc/prompt/git/describe-head {
     ret=$sgr$tag$sgr0
     [[ $hash ]] && ret="$ret ${hash::7}"
     ret="$DETACHED ($ret)"
-    return
+    return 0
   fi
 
   if [[ $hash ]]; then
     ret="$DETACHED (${hash::7})"
-    return
+    return 0
   fi
 
   ret=$'\e[91mUNKNOWN\e[m'

@@ -181,7 +181,7 @@ Note that users needs to use `trap` but not `builtin trap`.
 builtin trap -- 'blehook/invoke EXIT' EXIT
 builtin trap -- 'blehook/invoke INT' SIGINT
 builtin trap -- 'ble-edit/attach/TRAPWINCH' SIGWINCH
-builtin trap -- 'ble-edit/exec:gexec/.TRAPDEBUG "$*" || { (($?==2)) && return || break; } &>/dev/null' DEBUG
+builtin trap -- 'ble-edit/exec:gexec/.TRAPDEBUG "$*" || { (($?==2)) && return 0 || break; } &>/dev/null' DEBUG
 
 # ble-0.3
 builtin trap -- 'ble-edit/exec:gexec/.eval-TRAPINT' INT

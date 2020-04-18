@@ -91,6 +91,7 @@ Or, if you have already the clone of the git repository, you can update ble.sh b
 ```bash
 cd ble.sh   # Enter the directory of the repository of ble.sh
 git pull
+git submodule update --recursive --remote
 make
 make INSDIR="$HOME/.local/share/blesh" install
 ```

@@ -153,6 +153,9 @@ blehook hook_name+=shell-command
 # Delete handler
 blehook hook_name-=shell-command
 
+# Register handler if not registered
+blehook hook_name-+=shell-command
+
 # Overwrite handler (remove existing handlers)
 blehook hook_name=shell-command
 

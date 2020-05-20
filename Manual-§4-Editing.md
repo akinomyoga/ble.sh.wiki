@@ -205,9 +205,33 @@ In the lastarg mode, the following bindings are available.
 | <kbd>C--</kbd>, <kbd>C-0</kbd>, <kbd>C-1</kbd>, <kbd>C-2</kbd>, <kbd>C-3</kbd>, <kbd>C-4</kbd>, <kbd>C-5</kbd>, <kbd>C-6</kbd>, <kbd>C-7</kbd>, <kbd>C-8</kbd>, <kbd>C-9</kbd> | `append-arg-or lastarg/exit-default` | Set the argument |
 | <kbd>-</kbd>, <kbd>0</kbd>, <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd>, <kbd>5</kbd>, <kbd>6</kbd>, <kbd>7</kbd>, <kbd>8</kbd>, <kbd>9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | Set the argument |
 
-## 4.12 Settings for editing and executing commands
+## 4.12 Prompt string
 
-### 4.12.1 Bleopt `indent_offset` (Arithmetic) (v0.2)
+In `ble.sh`, *prompt string* can be specified for `PS1`, `PS2`, `PS0`, `bleopt rps1`, `read -p`.
+
+In addition to the escape sequences defined by Bash, user-defined sequences can be added and specified in the prompt string.
+A sequence `\X` can be defined by creating a shell function named `ble/prompt/backslash:X`.
+In the shell function, the string to be inserted in the prompt can be added by
+calling `ble/prompt/print STRING` or `ble/prompt/process-prompt-string PROMPT_STRING`.
+The former form inserts the literal argument in the prompt
+while the latter processes the argument as another prompt string,
+i.e., the escape sequences and shell expansions in the argument will be processed.
+
+The escape sequence `\q{NAME ARGS...}` (v0.4) can be used to call
+the long-name escape sequence with arguments.
+This escape sequence is processed by calling the shell function `ble/prompt/backslash:NAME ARGS...`.
+
+```bash
+# Example: User-defined sequence "hello"
+function ble/prompt/backslash:hello {
+  ble/prompt/process-prompt-string "Hello, ${1:-world}!"  
+}
+PS1='[\q{hello $USER}]\$ '
+```
+
+## 4.13 Settings for editing and executing commands
+
+### 4.13.1 Bleopt `indent_offset` (Arithmetic) (v0.2)
 
 ```bash
 # default
@@ -216,7 +240,7 @@ bleopt indent_offset=4
 
 This option specifies the unit width of indentation.
 
-### 4.12.2 Bleopt `indent_tabs` (Arithmetic) (v0.2)
+### 4.13.2 Bleopt `indent_tabs` (Arithmetic) (v0.2)
 
 ```bash
 # default
@@ -227,7 +251,7 @@ This option controls whether tabs are used for indentation or not.
 If `0` is specified, indentation will be made with only spaces,
 or otherwise tabs are also used for indentation.
 
-### 4.12.3 Bleopt `edit_forced_textmap` (Arithmetic) (v0.2)
+### 4.13.3 Bleopt `edit_forced_textmap` (Arithmetic) (v0.2)
 
 ```bash
 # default
@@ -241,7 +265,7 @@ the layout information is used only when it is up to date.
 Otherwise, when the layout information is out of date,
 it is updated to be used for the operations.
 
-### 4.12.4 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)
+### 4.13.4 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)
 
 ```bash
 # default
@@ -254,7 +278,7 @@ the contents of the selection is deleted before characters are inserted.
 If this option is empty,
 the selection is cleared before characters are inserted.
 
-### 4.12.5 Bleopt `undo_point` (v0.2)
+### 4.13.5 Bleopt `undo_point` (v0.2)
 
 ```bash
 # default
@@ -266,7 +290,7 @@ If the value is `end`, the cursor is moved to the end of the dirty section.
 If the value is `beg`, the cursor is moved to the beginning of the dirty section.
 Otherwise, the cursor position is restored to the original position when the state is recorded.
 
-### 4.12.6 Bleopt `history_preserve_point` (Empty/Non-empty)
+### 4.13.6 Bleopt `history_preserve_point` (Empty/Non-empty)
 
 ```bash
 # default
@@ -279,7 +303,7 @@ When the string after the move is shorter than the original position, the cursor
 If the value is empty, the cursor position is moved to the end of text when it moved to the older history entry,
 or the beginning of text when it moved to the recent history entry.
 
-### 4.12.7 Bleopt `term_cursor_external` (Arithmetic) (v0.2)
+### 4.13.7 Bleopt `term_cursor_external` (Arithmetic) (v0.2)
 
 ```bash
 # default
@@ -296,7 +320,7 @@ please add the following setting to `~/.blerc`.
 _ble_term_Ss=$'\e[@1 q'
 ```
 
-### 4.12.8 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)
+### 4.13.8 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)
 
 ```bash
 # default
@@ -308,7 +332,7 @@ the shell will not exit with `delete-forward-char-or-exit` (defaultly to which <
 when there are remaining jobs.
 If a non-empty value is specified, the shell exits even if there are remaining jobs.
 
-### 4.12.9 Bleopt `rps1` (Prompt strings) (v0.3)
+### 4.13.9 Bleopt `rps1` (Prompt strings) (v0.3)
 
 ```bash
 # default
@@ -322,7 +346,7 @@ The option sets the right prompt.
 bleopt rps1='\t'
 ```
 
-### 4.12.10 Bleopt `rps1_transient` (Empty/Non-empty) (v0.3)
+### 4.13.10 Bleopt `rps1_transient` (Empty/Non-empty) (v0.3)
 
 ```bash
 # default
@@ -332,7 +356,7 @@ bleopt rps1_transient=
 When a non-empty value is specified,
 the right prompt specified by bleopt option `rps` is erased before going to a new line.
 
-### 4.12.11 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
+### 4.13.11 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
 
 ```bash
 # default
@@ -341,7 +365,7 @@ bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 
 This option specifies the string when the command did not end at the beginning of line in the terminal.
 
-### 4.12.12 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
+### 4.13.12 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
 
 ```bash
 # default
@@ -351,7 +375,7 @@ bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 This option specifies the string printed when the command exited with non-zero exit status.
 When the value is empty, the exit status line will not be shown.
 
-### 4.12.13 Bleopt `history_share` (Empty/Non-empty) (v0.4)
+### 4.13.13 Bleopt `history_share` (Empty/Non-empty) (v0.4)
 
 ```bash
 # default
@@ -361,7 +385,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.12.14 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
+### 4.13.14 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
 
 ```bash
 # default
@@ -374,7 +398,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.12.15 Bleopt `line_limit_type` (Enumerable) (v0.4)
+### 4.13.15 Bleopt `line_limit_type` (Enumerable) (v0.4)
 
 ```bash
 # default
@@ -387,7 +411,7 @@ The value `discard` means that the characters cannot be inserted when the number
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
-### 4.12.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)
+### 4.13.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)
 
 ```bash
 # default
@@ -397,7 +421,7 @@ bleopt line_limit_length=10000
 This option specifies the capacity of the command line in the number of characters.
 The number 0 or negative numbers means the unlimited capacity.
 
-### 4.12.17 Bleopt `history_limit_length` (Arithmetic) (v0.4)
+### 4.13.17 Bleopt `history_limit_length` (Arithmetic) (v0.4)
 
 ```bash
 # default

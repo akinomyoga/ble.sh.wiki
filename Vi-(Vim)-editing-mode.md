@@ -101,8 +101,17 @@ blehook/eval-after-load keymap_vi blerc/vim-mode-hook
 # ble/array#push _ble_keymap_vi_load_hook blerc/vim-load-hook
 ```
 
-## Mode name for the normal mode
-In vi/vim mode mode names, such as **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode), are shown. The mode name for the normal mode can be change by `keymap_vi_nmap_name` option:
+## Mode lines
+
+In vi/vim mode, the mode line is shown in the form **`-- INSERT --`** (for insert mode) or **`~`** (for normal mode).
+The mode line can be disable by the following setting:
+
+```bash
+# ble-0.4
+bleopt keymap_vi_mode_show=
+```
+
+The mode name for the normal mode can be change by `keymap_vi_nmap_name` option:
 
 ```bash
 # in blehook keymap_vi_load

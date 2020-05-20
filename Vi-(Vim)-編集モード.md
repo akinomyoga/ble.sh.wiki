@@ -127,10 +127,17 @@ blehook/eval-after-load keymap_vi blerc/kyemap-vi-load-hook
 # ble/array#push _ble_keymap_vi_load_hook blerc/vim-load-hook
 ```
 
-## ノーマルモードに対するモード名表示
+## モード行表示
 
-Vi/Vim 編集モードでは、**`-- INSERT --`**（挿入モードの時）**`~`**（ノーマルモードの時）といったモード名が表示されます。
-`keymap_vi_nmap_name`オプションによって、ノーマルモードに対するモード名を変更できます。
+Vi/Vim 編集モードでは、**`-- INSERT --`**（挿入モードの時）**`~`**（ノーマルモードの時）といったモード行が表示されます。
+モード行を非表示にしたい場合には以下の設定を記述します。
+
+```bash
+# ble-0.4
+bleopt keymap_vi_mode_show=
+```
+
+ノーマルモードに対するモード名を変更するには `keymap_vi_nmap_name`オプションを使用します。
 
 ```bash
 bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'

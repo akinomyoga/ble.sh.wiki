@@ -139,17 +139,17 @@ function blerc/prompt/git/describe-head {
   ret=$'\e[91mUNKNOWN\e[m'
 }
 
-function ble-edit/prompt/backslash:X {
+function ble/prompt/backslash:X {
   local "${_blerc_prompt_git_vars[@]}"
   if blerc/prompt/git/initialize; then
     local sgr=$'\e[1m' sgr0=$'\e[m'
     local name=$sgr${git_base##*?/}$sgr0
     local ret; blerc/prompt/git/describe-head; local branch=$ret
-    ble-edit/prompt/print "$name $branch"
+    ble/prompt/print "$name $branch"
     [[ $PWD == "$git_base"/?* ]] &&
-      ble-edit/prompt/print " /${PWD#$git_base/}"
+      ble/prompt/print " /${PWD#$git_base/}"
   else
-    ble-edit/prompt/process-prompt-string '\w'
+    ble/prompt/process-prompt-string '\w'
   fi
 
   return 0

@@ -633,7 +633,53 @@ bleopt keymap_vi_macro_depth=64
 
 This option sets the upper limit of the maximal depth of recurrence of replaying keyboard macros.
 
-### 6.3.5 Bleopt `keymap_vi_nmap_name` (v0.2)
+### 6.3.5 Bleopt `keymap_vi_mode_update_prompt` (Empty/Non-empty) (v0.4)
+
+This option specifies that the prompt should be recalculated on the mode change.
+When this option has a non-empty value, the prompt will be recalculated.
+
+```bash
+# hook:keymap_vi_load
+
+# default
+bleopt keymap_vi_mode_update_prompt=
+```
+
+### 6.3.6 Bleopt `keymap_vi_mode_show` (Empty/Non-empty) (v0.4)
+
+This option controls if the mode line is shown.
+When this option has a non-empty value, the mode line is shown.
+
+```bash
+# hook:keymap_vi_load
+
+# default
+bleopt keymap_vi_mode_show=1
+```
+
+### 6.3.7 Bleopt `keymap_vi_mode_name_*` (v0.4)
+
+These options sets the name of modes in the mode line.
+
+```bash
+# hook:keymap_vi_load
+
+# default
+bleopt keymap_vi_mode_name_insert='INSERT'
+bleopt keymap_vi_mode_name_replace='REPLACE'
+bleopt keymap_vi_mode_name_vreplace='VREPLACE'
+bleopt keymap_vi_mode_name_visual='VISUAL'
+bleopt keymap_vi_mode_name_select='SELECT'
+bleopt keymap_vi_mode_name_linewise='LINE'
+bleopt keymap_vi_mode_name_blockwise='BLOCK'
+
+# example (Japanese mode names)
+bleopt keymap_vi_mode_name_{insert=挿入,replace=置換,vreplace=仮想置換}
+bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
+bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
+```
+
+### 6.3.8 Bleopt `keymap_vi_nmap_name` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -659,7 +705,7 @@ If you do not want to show anything in normal mode, please use the following set
 bleopt keymap_vi_nmap_name=
 ```
 
-### 6.3.6 Bleopt `keymap_vi_operatorfunc` (v0.2)
+### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -672,7 +718,7 @@ This option specifies the operator name when the user input `g@`  in normal mode
 The function `ble/keymap:vi/operator:$value`, where `$value` is the value of this setting,
 is used as the implementation of the operator.
 
-### 6.3.7 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)
+### 6.3.10 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -685,7 +731,7 @@ When this option has a non-empty value,
 <kbd>/</kbd>, <kbd>?</kbd>, <kbd>n</kbd>, <kbd>N</kbd> search the word on the current position.
 When this option has the empty value, these keys follows the behavior of `vim`.
 
-### 6.3.8 Bleopt `keymap_vi_imap_undo` (v0.3)
+### 6.3.11 Bleopt `keymap_vi_imap_undo` (v0.3)
 
 This option controls the frequency of recording `undo`.
 When the value `more` is specified, `undo` will be recorded for various operations in `vi_imap`.

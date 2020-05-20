@@ -632,7 +632,52 @@ bleopt keymap_vi_macro_depth=64
 
 キーボードマクロ再生の再帰の深さの上限を指定します。
 
-### 6.3.5 設定変数 `keymap_vi_nmap_name` (v0.2)
+### 6.3.5 設定変数 `keymap_vi_mode_update_prompt` (空/非空) (v0.4)
+
+モード変更時にプロンプトの再計算を実行するかどうかを指定します。
+非空文字列の時にプロンプトの再計算を実行します。
+
+```bash
+# hook:keymap_vi_load
+
+# 既定値
+bleopt keymap_vi_mode_update_prompt=
+```
+
+### 6.3.6 設定変数 `keymap_vi_mode_show` (空/非空) (v0.4)
+
+モード行を表示するかどうかを制御します。非空文字列の時に表示します。
+
+```bash
+# hook:keymap_vi_load
+
+# 既定値
+bleopt keymap_vi_mode_show=1
+```
+
+### 6.3.7 設定変数 `keymap_vi_mode_name_*` (v0.4)
+
+モード表示に使うモード名を指定します。
+
+```bash
+# hook:keymap_vi_load
+
+# 既定値
+bleopt keymap_vi_mode_name_insert='INSERT'
+bleopt keymap_vi_mode_name_replace='REPLACE'
+bleopt keymap_vi_mode_name_vreplace='VREPLACE'
+bleopt keymap_vi_mode_name_visual='VISUAL'
+bleopt keymap_vi_mode_name_select='SELECT'
+bleopt keymap_vi_mode_name_linewise='LINE'
+bleopt keymap_vi_mode_name_blockwise='BLOCK'
+
+# 例 (日本語名)
+bleopt keymap_vi_mode_name_{insert=挿入,replace=置換,vreplace=仮想置換}
+bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
+bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
+```
+
+### 6.3.8 設定変数 `keymap_vi_nmap_name` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -658,7 +703,7 @@ bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m
 bleopt keymap_vi_nmap_name=
 ```
 
-### 6.3.6 設定変数 `keymap_vi_operatorfunc` (v0.2)
+### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -671,7 +716,7 @@ bleopt keymap_vi_operatorfunc=
 関数 `ble/keymap:vi/operator:$value` (`$value` はこの変数に指定された値)
 がオペレータの実装として使用されます。
 
-### 6.3.7 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)
+### 6.3.10 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)
 
 ```bash
 # hook:keymap_vi_load
@@ -684,7 +729,7 @@ bleopt keymap_vi_search_match_current=
 現在のカーソルの下にある単語に一致します。
 空文字列が設定されている時は `vim` の振る舞いに倣います。
 
-### 6.3.8 設定変数 `keymap_vi_imap_undo` (v0.3)
+### 6.3.11 設定変数 `keymap_vi_imap_undo` (v0.3)
 
 `undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
 

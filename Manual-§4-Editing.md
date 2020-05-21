@@ -205,9 +205,9 @@ In the lastarg mode, the following bindings are available.
 | <kbd>C--</kbd>, <kbd>C-0</kbd>, <kbd>C-1</kbd>, <kbd>C-2</kbd>, <kbd>C-3</kbd>, <kbd>C-4</kbd>, <kbd>C-5</kbd>, <kbd>C-6</kbd>, <kbd>C-7</kbd>, <kbd>C-8</kbd>, <kbd>C-9</kbd> | `append-arg-or lastarg/exit-default` | Set the argument |
 | <kbd>-</kbd>, <kbd>0</kbd>, <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd>, <kbd>5</kbd>, <kbd>6</kbd>, <kbd>7</kbd>, <kbd>8</kbd>, <kbd>9</kbd> (Emacs) | `append-arg-or lastarg/exit-default` | Set the argument |
 
-## 4.12 Prompt string
+## 4.12 Prompt
 
-In `ble.sh`, *prompt string* can be specified for `PS1`, `PS2`, `PS0`, `bleopt rps1`, `read -p`.
+In `ble.sh`, *prompt string* can be specified for `PS1`, `PS2`, `PS0`, `bleopt prompt_rps1`, `read -p`.
 
 In addition to the escape sequences defined by Bash, user-defined sequences can be added and specified in the prompt string.
 A sequence `\X` can be defined by creating a shell function named `ble/prompt/backslash:X`.
@@ -228,6 +228,69 @@ function ble/prompt/backslash:hello {
 }
 PS1='[\q{hello $USER}]\$ '
 ```
+
+### 4.12.1 Bleopt `prompt_rps1` (Prompt string) (v0.3)
+
+```bash
+# default
+bleopt prompt_rps1= # ble-0.4
+bleopt rps1=        # ble-0.3 (obsolete)
+```
+
+The option sets the right prompt.
+
+```bash
+# Example: show current time
+bleopt prompt_rps1='\t'
+```
+
+### 4.12.2 Bleopt `prompt_ps1_final` (Prompt string) (v0.4)
+
+```bash
+# default
+bleopt prompt_ps1_final=
+```
+
+When a non-empty value is specified,
+the prompt is replaced by this value before leaving the current command line.
+
+### 4.12.3 Bleopt `prompt_ps1_transient` (Colon-separated list) (v0.4)
+
+```bash
+# default
+bleopt prompt_ps1_transient=
+```
+
+This is a colon-separated list of `always`, `same-dir` and `trim`.
+When `prompt_ps1_final` is empty and this option has a non-empty value,
+the prompt specified by `PS1` is erased on leaving the current command line.
+If the value contains a field `trim`, only the last line of multiline `PS1` is preserved and the other lines are erased.
+Otherwise, the command line will be redrawn as if `PS1=` is specified.
+When a field `same-dir` is contained in the value
+and the current working directory is different from the final directory of the previous command line,
+this option `prompt_ps1_transient` is ignored.
+
+### 4.12.4 Bleopt `prompt_rps1_final` (Prompt string) (v0.4)
+
+```bash
+# default
+bleopt prompt_rps1_final=
+```
+
+When a non-empty value is specified,
+the right prompt is replaced by this value before leaving the current command line.
+
+### 4.12.5 Bleopt `prompt_rps1_transient` (Empty/Non-empty) (v0.3)
+
+```bash
+# default
+bleopt prompt_rps1_transient= # ble-0.4
+bleopt rps1_transient=        # ble-0.3 (obsolete)
+```
+
+When `prompt_rps1_final` is empty and this option has a non-empty value,
+the right prompt specified by bleopt option `prompt_rps1` is erased before going to a new line.
+
 
 ## 4.13 Settings for editing and executing commands
 
@@ -332,31 +395,7 @@ the shell will not exit with `delete-forward-char-or-exit` (defaultly to which <
 when there are remaining jobs.
 If a non-empty value is specified, the shell exits even if there are remaining jobs.
 
-### 4.13.9 Bleopt `rps1` (Prompt strings) (v0.3)
-
-```bash
-# default
-bleopt rps1=
-```
-
-The option sets the right prompt.
-
-```bash
-# Example: show current time
-bleopt rps1='\t'
-```
-
-### 4.13.10 Bleopt `rps1_transient` (Empty/Non-empty) (v0.3)
-
-```bash
-# default
-bleopt rps1_transient=
-```
-
-When a non-empty value is specified,
-the right prompt specified by bleopt option `rps` is erased before going to a new line.
-
-### 4.13.11 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
+### 4.13.9 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
 
 ```bash
 # default
@@ -365,7 +404,7 @@ bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 
 This option specifies the string when the command did not end at the beginning of line in the terminal.
 
-### 4.13.12 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
+### 4.13.10 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
 
 ```bash
 # default
@@ -375,7 +414,7 @@ bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 This option specifies the string printed when the command exited with non-zero exit status.
 When the value is empty, the exit status line will not be shown.
 
-### 4.13.13 Bleopt `history_share` (Empty/Non-empty) (v0.4)
+### 4.13.11 Bleopt `history_share` (Empty/Non-empty) (v0.4)
 
 ```bash
 # default
@@ -385,7 +424,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.13.14 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
+### 4.13.12 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
 
 ```bash
 # default
@@ -398,7 +437,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.13.15 Bleopt `line_limit_type` (Enumerable) (v0.4)
+### 4.13.13 Bleopt `line_limit_type` (Enumerable) (v0.4)
 
 ```bash
 # default
@@ -411,7 +450,7 @@ The value `discard` means that the characters cannot be inserted when the number
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
-### 4.13.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)
+### 4.13.14 Bleopt `line_limit_length` (Arithmetic) (v0.4)
 
 ```bash
 # default
@@ -421,7 +460,7 @@ bleopt line_limit_length=10000
 This option specifies the capacity of the command line in the number of characters.
 The number 0 or negative numbers means the unlimited capacity.
 
-### 4.13.17 Bleopt `history_limit_length` (Arithmetic) (v0.4)
+### 4.13.15 Bleopt `history_limit_length` (Arithmetic) (v0.4)
 
 ```bash
 # default

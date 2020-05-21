@@ -123,7 +123,7 @@ function blerc/prompt/git/describe-head {
 
   local tag
   blerc/prompt/git/get-tag-name "$hash"
-  if [[ $ret ]]; then
+  if [[ $tag ]]; then
     local sgr=$'\e[1;32m' sgr0=$'\e[m'
     ret=$sgr$tag$sgr0
     [[ $hash ]] && ret="$ret ${hash::7}"
@@ -154,8 +154,8 @@ function ble/prompt/backslash:X {
 
   return 0
 }
-bleopt rps1='\X'
-#bleopt rps1_transient=1
+bleopt prompt_rps1='\X'
+#bleopt prompt_rps1_transient=1
 ```
 ![rps1](/akinomyoga/ble.sh/wiki/images/recipe-rps1.gif)
 

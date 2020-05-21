@@ -111,18 +111,18 @@ The mode line can be disable by the following setting:
 bleopt keymap_vi_mode_show=
 ```
 
-The mode name for the normal mode can be change by `keymap_vi_nmap_name` option:
+The mode name for the normal mode can be change by `keymap_vi_mode_string_nmap` option:
 
 ```bash
 # in blehook keymap_vi_load
-bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'
+bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
 ```
 
 If you don't want to show a mode name in the normal mode, please add the following instead:
 
 ```bash
 # in blehook keymap_vi_load
-bleopt keymap_vi_nmap_name=
+bleopt keymap_vi_mode_string_nmap=
 ```
 
 ## Cursor shape for each mode

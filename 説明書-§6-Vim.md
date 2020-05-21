@@ -557,7 +557,7 @@ Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行するこ�
 # blerc (例)
 
 function my/vim-load-hook {
-  bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
+  bleopt keymap_vi_mode_string_nmap:=$'\e[1m-- NORMAL --\e[m'
   source "$_ble_base/lib/vim-surround.sh"
 }
 
@@ -677,13 +677,14 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 設定変数 `keymap_vi_nmap_name` (v0.2)
+### 6.3.8 設定変数 `keymap_vi_mode_string_nmap` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
 # 既定値
-bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
+bleopt keymap_vi_mode_string_nmap=$'\e[1m~\e[m' # ble-0.4
+bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (互換性)
 ```
 
 ノーマルモードで編集文字列下部に表示する文字列を指定します。
@@ -692,7 +693,7 @@ bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m
+bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m
 ```
 
 または、ノーマルモードではモード名を表示しないという場合には以下の様にします。
@@ -700,7 +701,7 @@ bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=
+bleopt keymap_vi_mode_string_nmap=
 ```
 
 ### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)

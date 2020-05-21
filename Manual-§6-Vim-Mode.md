@@ -558,7 +558,7 @@ The settings for Vim editing mode can be performed through the hook `keymap_vi_l
 # blerc (Example)
 
 function my/vim-load-hook {
-  bleopt keymap_vi_nmap_name:=$'\e[1m-- NORMAL --\e[m'
+  bleopt keymap_vi_mode_string_nmap:=$'\e[1m-- NORMAL --\e[m'
   source "$_ble_base/lib/vim-surround.sh"
 }
 
@@ -679,13 +679,14 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 Bleopt `keymap_vi_nmap_name` (v0.2)
+### 6.3.8 Bleopt `keymap_vi_mode_string_nmap` (v0.2)
 
 ```bash
 # hook:keymap_vi_load
 
 # default
-bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'
+bleopt keymap_vi_mode_string_nmap=$'\e[1m~\e[m' # ble-0.4
+bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (obsolete)
 ```
 
 This option specifies the string shown below the edited line in normal mode.
@@ -694,7 +695,7 @@ For example, if you want to show an explicit name of the mode like in other mode
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'
+bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
 ```
 
 If you do not want to show anything in normal mode, please use the following setting:
@@ -702,7 +703,7 @@ If you do not want to show anything in normal mode, please use the following set
 ```bash
 # hook:keymap_vi_load
 
-bleopt keymap_vi_nmap_name=
+bleopt keymap_vi_mode_string_nmap=
 ```
 
 ### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)

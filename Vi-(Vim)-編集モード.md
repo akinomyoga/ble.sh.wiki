@@ -137,16 +137,16 @@ Vi/Vim 編集モードでは、**`-- INSERT --`**（挿入モードの時）**`~
 bleopt keymap_vi_mode_show=
 ```
 
-ノーマルモードに対するモード名を変更するには `keymap_vi_nmap_name`オプションを使用します。
+ノーマルモードに対するモード名を変更するには `keymap_vi_mode_string_nmap`オプションを使用します。
 
 ```bash
-bleopt keymap_vi_nmap_name=$'\e[1m-- NORMAL --\e[m'
+bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
 ```
 
 ノーマルモードにおいてモード名を表示したくない場合は、代わりに次のように設定して下さい。
 
 ```bash
-bleopt keymap_vi_nmap_name=
+bleopt keymap_vi_mode_string_nmap=
 ```
 
 

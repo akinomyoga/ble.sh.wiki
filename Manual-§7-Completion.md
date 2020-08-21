@@ -396,7 +396,19 @@ bleopt complete_auto_wordbreaks=$' \t\n'
 This setting is used to identify the words used in <kbd>M-right</kbd> (`menu_complete/insert-word`).
 This specifies a set of the characters that breaks the completion into words.
 
-### 7.3.5 Face `auto_complete` (v0.3)
+### 7.3.5 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)
+
+```bash
+# default
+bleopt complete_auto_menu=
+```
+
+This setting controls the delay of **auto-menu**.
+When a non-empty string is set, auto-menu is enabled.
+The string is evaluated as an arithmetic expression to give the delay in milliseconds.
+`ble.sh` will automatically show the menu of completions after the idle time (for which user input does not arrive) reaches the delay.
+
+### 7.3.6 Face `auto_complete` (v0.3)
 
 ```bash
 # default

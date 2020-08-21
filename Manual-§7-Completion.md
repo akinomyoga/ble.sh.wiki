@@ -328,7 +328,16 @@ bleopt complete_menu_align=20
 This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
 This specifies the maximal unit width of the alignment.
 
-### 7.2.4 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)
+### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)
+
+```bash
+# default
+bleopt complete_menu_maxlines=-1
+```
+
+When this value is evaluated to be a positive integer, the maximal line number of the menu is limited to that value.
+
+### 7.2.5 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)
 
 ```bash
 # default

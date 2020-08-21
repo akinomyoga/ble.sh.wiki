@@ -124,5 +124,106 @@ To turn off this behavior, you can set empty string to the ble option `exec_erre
 
 Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh#comment2288342_1512656)
 
+## Q11. `M-right` does not work in my terminal.
+
+This is related to your setting of the Meta key in the terminal.
+There are historically two different roles for Meta key in terminals:
+- **Meta character**: One is to send a meta character (such as alphabets with accents, etc. depending on your settings of language, e.g., Á with "Meta + A"),
+- **Meta modifier**: The other is to send an escape sequence which represents a modifier "Meta" (<kbd>M-</kbd> in Emacs notation).
+
+Depending on your terminal and the preferred behavior, the appropriate
+setting could vary.  Below is the setting for iTerm2:
+
+- **Option 1 (Always Meta modifier)**: If you want to always send
+  <kbd>M-something</kbd> with all the keys combined with Meta key, you
+  can select "`Esc+`" for "Left/Right ⌥ Key" as in the image in
+  [this answer](https://apple.stackexchange.com/a/307076).
+
+- **Option 2 (Meta modifier only for function keys)**: This is the
+  setting for the case you want to normally send meta characters for
+  "Meta + character (such as alphabets/numbers/delimiters)", and only
+  send escape sequences for "Meta + function (such as
+  left/up/home/pagedown/delete, etc.)".  It seems "Natural Text
+  Editing" in iTerm2 does that, so you can try to enable "Natural Text
+  Editing".  In this case you need to turn the "Left/Right ⌥ Key"
+  settings back to "Normal". If this setting does not work, please use
+  the following Option 3.
+
+- **Option 3 (Meta modifier for specified keys)**: If you want to send
+  meta characters by default and want to one-by-one specify special
+  key combinations that should send meta modifier, you can set a
+  escape sequence for each key combination.  Specifically for
+  <kbd>M-right</kbd>, you can follow
+  [this answer](https://apple.stackexchange.com/a/243384).
+  The answer describes the setting to let `Meta + left/right` send
+  <kbd>M-b</kbd>/<kbd>M-f</kbd> to terminal applications.  In this
+  case please set the "Left/Right ⌥ Key" setting to "Normal" or
+  "Meta".
+
+- **Option 4 (Meta character for "Left ⌥" and Meta modifier for "Right ⌥")**:
+  You can also assign different roles to "Left/Right ⌥".
+  For example, if you want to send meta characters for "Left ⌥" and meta modifiers for "Right ⌥",
+  please set "Left ⌥ Key" to be "Meta" and "Right ⌥ Key" to "Esc+".
+
+Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+
+## Q12. How to use special key combinations such as `S-RET`, etc?
+
+If you use the terminal with the feature called `modifyOtherKeys`, you can use these key combinations by default.
+If your terminal doesn't support `modifyOtherKeys` but can be configured to send specified escape sequences,
+please set the following escape sequences for the key combinations that you would like to use.
+
+| Key combination    | Escape sequence            | Key combination | Escape sequence            |
+|:------------------:|:--------------------------:|:---------------:|:--------------------------:|
+| <kbd>S-RET</kbd>   | <kbd>ESC [ 1 3 ; 2 u</kbd> | <kbd>C-0</kbd>  | <kbd>ESC [ 4 8 ; 5 u</kbd> |
+| <kbd>C-RET</kbd>   | <kbd>ESC [ 1 3 ; 5 u</kbd> | <kbd>C-1</kbd>  | <kbd>ESC [ 4 9 ; 5 u</kbd> |
+| <kbd>C-S-RET</kbd> | <kbd>ESC [ 1 3 ; 6 u</kbd> | <kbd>C-2</kbd>  | <kbd>ESC [ 5 0 ; 5 u</kbd> |
+| <kbd>S-TAB</kbd>   | <kbd>ESC [ 9 ; 2 u</kbd>   | <kbd>C-3</kbd>  | <kbd>ESC [ 5 1 ; 5 u</kbd> |
+| <kbd>C-TAB</kbd>   | <kbd>ESC [ 9 ; 5 u</kbd>   | <kbd>C-4</kbd>  | <kbd>ESC [ 5 2 ; 5 u</kbd> |
+| <kbd>C-S-TAB</kbd> | <kbd>ESC [ 9 ; 6 u</kbd>   | <kbd>C-5</kbd>  | <kbd>ESC [ 5 3 ; 5 u</kbd> |
+| <kbd>S-SP</kbd>    | <kbd>ESC [ 3 2 ; 2 u</kbd> | <kbd>C-6</kbd>  | <kbd>ESC [ 5 4 ; 5 u</kbd> |
+| <kbd>C-S-SP</kbd>  | <kbd>ESC [ 3 2 ; 6 u</kbd> | <kbd>C-7</kbd>  | <kbd>ESC [ 5 5 ; 5 u</kbd> |
+| <kbd>S-BS</kbd>    | <kbd>ESC [ 8 ; 2 u</kbd>   | <kbd>C-8</kbd>  | <kbd>ESC [ 5 6 ; 5 u</kbd> |
+| <kbd>C-S-BS</kbd>  | <kbd>ESC [ 8 ; 6 u</kbd>   | <kbd>C-9</kbd>  | <kbd>ESC [ 5 7 ; 5 u</kbd> |
+
+For the detailed description, please see
+[this section](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A73-Key-Binding#36-settings-for-modifyotherkeys) in the manual.
+
+Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+
+## Q13. Can I change the word delimiter for `M-right` to accept a word in auto-comlete?
+
+Ble option [`complete_auto_wordbreaks`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A77-Completion#734-bleopt-complete_auto_wordbreaks-emptynon-empty-v04) can be used to configure the word delimiter in auto-complete mode.
+
+```bash
+# Example 1: spaces (default)
+bleopt complete_auto_wordbreaks=$' \t\n'
+
+# Example 2: spaces + /
+bleopt complete_auto_wordbreaks=$' \t\n/'
+```
+
+Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339)
+
+## Q14. How to cancel menu-complete?
+
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
+
+## Q15. How to hide the mode line in Vim editing mode
+
+Links: [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+
+## Q16. How to show current vim mode in the prompt
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+
+## Q17. How to achieve p10k transient prompt in ble.sh
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+
+## Q18. How to print the command time in the prompt
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+
 ---
 [ [[日本語|質問と回答]] | **English** ]

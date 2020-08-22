@@ -291,6 +291,39 @@ bleopt rps1_transient=        # ble-0.3 (obsolete)
 When `prompt_rps1_final` is empty and this option has a non-empty value,
 the right prompt specified by bleopt option `prompt_rps1` is erased before going to a new line.
 
+### 4.12.6 Bleopt `prompt_xterm_title` (Prompt string) (v0.4)
+
+```bash
+# default
+bleopt prompt_xterm_title=
+```
+
+When a non-empty value is specified,
+the title of the termiinal is replaced by the specified string
+using <kbd>OSC 0 ; ... BEL</kbd> just before showing `PS1`.
+
+### 4.12.7 Bleopt `prompt_screen_title` (Prompt string) (v0.4)
+
+```bash
+# default
+bleopt prompt_screen_title=
+```
+
+This option is only effective inside terminal multiplexers such as GNU screen and tmux.
+When a non-empty value is specified,
+the window title of the terminal multiplexer is replaced by the specified string
+using <kbd>ESC k ... ST</kbd> just before showing `PS1`.
+
+### 4.12.8 Bleopt `prompt_status_line` (Prompt string) (v0.4)
+
+```bash
+# default
+bleopt prompt_status_line=
+```
+
+This option is only effective when terminfo entries `tsl` and `fsl` (or termcap entries `ts` and `ds`) are available.
+When a non-empty value is specified,
+the content of the status line is replaced using terminfo just before showing `PS1`.
 
 ## 4.13 Settings for editing and executing commands
 

@@ -684,6 +684,36 @@ Unrecognized *key* is just ignored.
 | `bd`  | `filename_block`            |
 | `*.`*ext* | `filename_other` (files which have the extension *ext*) |
 
+### 2.3.6 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)
+
+```bash
+# default
+bleopt highlight_syntax=1
+```
+
+When a non-empty value is set, highlighting based on shell syntax is activated.
+
+### 2.3.7 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)
+
+```bash
+# default
+bleopt highlight_filename=1
+```
+
+When a non-empty value is set, highlighting based on the filename and command name is enabled as a part of the syntax highlighting.
+The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
+
+
+### 2.3.8 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)
+
+```bash
+# default
+bleopt highlight_variable=1
+```
+
+When a non-empty value is set, highlighting based on the variable type is enabled as a part of the syntax highlighting.
+The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
+
 ## 2.4 Settings related to notifications
 
 ### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)

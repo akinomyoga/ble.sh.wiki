@@ -127,7 +127,7 @@ bleopt edit_abell=1
 bleopt edit_vbell= vbell_default_message=' Wuff, -- Wuff!! ' vbell_duration=2000
 ```
 
-### 1.2.1 Function `bleopt [name[=value|:=value]...]` ―Set bleopt variables―
+### 1.2.1 Function `bleopt [name[=value|:=value]...]` ―Set bleopt variables―<sup><a id="fn-bleopt" href="#user-content-fn-bleopt">†</a></sup>
 
 This function shows or changes the current setting variables (*bleopt variables*).
 When this function is called without arguments, it prints a list of the bleopt variables.
@@ -141,7 +141,7 @@ If the bleopt variable `name` does not exist, the command fails.
 Some basic bleopt variables are described in the next section 1.3.
 The other bleopt variables are described in related sections.
 
-### 1.2.2 Function `blehook [hook_name+=shell-command]` (v0.4) ―Set hooks―
+### 1.2.2 Function `blehook [hook_name+=shell-command]` (v0.4) ―Set hooks―<sup><a id="fn-blehook" href="#user-content-fn-blehook">†</a></sup>
 
 This function registers a handler to the specified hook.
 When no argument is provided, the list of the current hooks and handlers are printed.

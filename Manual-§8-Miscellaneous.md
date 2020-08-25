@@ -12,11 +12,11 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 8.1 `ble.sh` shell variables
 
-### 8.1.1 Shell variable `BLE_VERSION`
+### 8.1.1 Shell variable `BLE_VERSION`<sup><a id="shvar-BLE_VERSION" href="#user-content-shvar-BLE_VERSION">†</a></sup>
 
 This variable contains the version string of the currently loaded `ble.sh`.
 
-### 8.1.2 Shell variable `BLE_VERSINFO`
+### 8.1.2 Shell variable `BLE_VERSINFO`<sup><a id="shvar-BLE_VERSINFO" href="#user-content-shvar-BLE_VERSINFO">†</a></sup>
 
 This array contains the version information of the currently loaded `ble.sh`
 The major version, minor version and patch level are contained from `${BLE_VERSINFO[0]}` to `${BLE_VERSINFO[2]}`.
@@ -26,7 +26,7 @@ The major version, minor version and patch level are contained from `${BLE_VERSI
 
 ## 8.2 `ble.sh` functions
 
-### 8.2.1 Function `ble-import`
+### 8.2.1 Function `ble-import`<sup><a id="fn-ble-import" href="#user-content-fn-ble-import">†</a></sup>
 
 Search file `SCRIPTFILE` from the specific paths, and sources the file if the file has not yet been sourced.
 When the option `-d` or `--delay` is specified, the loading is delayed if possible.
@@ -35,7 +35,7 @@ When the option `-d` or `--delay` is specified, the loading is delayed if possib
 ble-import [-d|--delay] SCRIPTFILE
 ```
 
-### 8.2.2 Function `ble-autoload`
+### 8.2.2 Function `ble-autoload`<sup><a id="fn-ble-autoload" href="#user-content-fn-ble-autoload">†</a></sup>
 
 This sets the delayed load for the function `FUNCTION`.
 When the function `FUNCTION` is called for the first time, `ble-import SCRIPTFILE` is called.
@@ -46,7 +46,7 @@ When `shopt -s extdebug` is set, the arguments for each function call are also o
 ble-autoload SCRIPTFILE FUNCTION...
 ```
 
-### 8.2.3 Function `ble-stackdump`
+### 8.2.3 Function `ble-stackdump`<sup><a id="fn-ble-stackdump" href="#user-content-fn-ble-stackdump">†</a></sup>
 
 This is the function for debugging purpose.
 It prints the information of call stack of shell functions.
@@ -55,7 +55,7 @@ It prints the information of call stack of shell functions.
 ble-stackdump MESSAGE
 ```
 
-### 8.2.4 Function `ble-assert`
+### 8.2.4 Function `ble-assert`<sup><a id="fn-ble-assert" href="#user-content-fn-ble-assert">†</a></sup>
 
 This is the function for debugging purpose.
 First, `COMMAND` is evaluated by the `eval` builtin.

@@ -567,7 +567,7 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 Bleopt `keymap_vi_?map_cursor` (Empty/Integer) (v0.2)
+### 6.3.1 Bleopt `keymap_vi_?map_cursor` (Empty/Integer) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -592,7 +592,7 @@ bleopt keymap_vi_xmap_cursor=2
 These options control the cursor shapes for the corresponding modes.
 The value has the same meaning with the bleopt variable `term_cursor_external`.
 
-### 6.3.2 Bleopt `term_vi_?map` (v0.2)
+### 6.3.2 Bleopt `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -657,7 +657,7 @@ When this option has a non-empty value, the mode line is shown.
 bleopt keymap_vi_mode_show=1
 ```
 
-### 6.3.7 Bleopt `keymap_vi_mode_name_*` (v0.4)
+### 6.3.7 Bleopt `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
 These options sets the name of modes in the mode line.
 
@@ -767,7 +767,7 @@ When this option has a non-empty value,
 first it enters operator-pending mode by <kbd>y</kbd>, <kbd>d</kbd> and <kbd>c</kbd>,
 and <kbd>s</kbd> and <kbd>S</kbd> in operator-pending mode perform vim-surround operations.
 
-### 6.4.2 Bleopt `vim_surround_$INTEGER`, `vim_surround_?` (v0.2)
+### 6.4.2 Bleopt `vim_surround_$INTEGER`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_INTEGER" href="#user-content-bleopt-vim_surround_INTEGER">†</a></sup><sup><a id="bleopt-vim_surround_CHAR" href="#user-content-bleopt-vim_surround_CHAR">†</a></sup>
 
 This option sets up the enclosing strings corresponding to the specified character.
 The form `vim_surround_$INTEGER` sets up the enclosing strings for the character specified by Unicode `$INTEGER`.
@@ -805,7 +805,7 @@ bleopt vim_arpeggio_timeoutlen=40
 
 This option specifies the timeout which are used for `ble/lib/vim-arpeggio.sh/bind` in the unit of millisecond.
 
-### 6.5.2 Function `ble/lib/vim-arpeggio.sh/bind`
+### 6.5.2 Function `ble/lib/vim-arpeggio.sh/bind`<sup><a id="fn-ble_lib_vim_arpeggio_sh_bind" href="#user-content-fn-ble_lib_vim_arpeggio_sh_bind">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

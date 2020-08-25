@@ -66,11 +66,39 @@ function sub:generate-english-manual {
 
 #------------------------------------------------------------------------------
 
+function sub:update-heading-link/item {
+  local key=$1 Name=$2
+  refact '(^#+ .* ('"$Name"') `([-_[:alnum:]]+)`[^<>]*)(<sup><a id="[^"]*" href="#user-content[^"]*">†</a></sup>)?$' \
+         '\1<sup><a id="'"$key"'-\3" href="#user-content-'"$key"'-\3">†</a></sup>'
+}
+
 function sub:update-heading-link {
-  refact '(^#+ .*(Bleopt|設定変数) `([[:alnum:]_]+)`[^<>]*)(<sup><a id="[^"]*" href="#user-content[^"]*">†</a></sup>)?$' \
-         '\1<sup><a id="bleopt-\3" href="#user-content-bleopt-\3">†</a></sup>'
-  refact '(^#+ .*(Face|描画設定) `([[:alnum:]_]+)`[^<>]*)(<sup><a id="[^"]*" href="#user-content[^"]*">†</a></sup>)?$' \
-         '\1<sup><a id="face-\3" href="#user-content-face-\3">†</a></sup>'
+  sub:update-heading-link/item bleopt 'Bleopt|設定変数'
+  sub:update-heading-link/item face   'Face|描画設定'
+  sub:update-heading-link/item shopt  'Shopt|Bash 設定'
+  sub:update-heading-link/item rlvar  'Readline variable|Readline 変数'
+  sub:update-heading-link/item shvar  'Shell variable|シェル変数'
+  sub:update-heading-link/item fn     'Function|関数'
+
+  #sub:update-heading-link/item widget 'Widget|編集関数'
+
+  grc --color '^#+ [0-9.]+ ([^ ]*( [^ ]*)?) `.*`' | grep -v '<sup><a id=".*">.*</a></sup>$'
+
+  grc --color=never -Wg,-o '<sup><a id="[^"]*" href="[^"]*">†' |
+    sed '
+      s/^\([^:]\{,\}\):[0-9]\{1,\}:<sup><a id="\([^"]*\)".*/\1:\2/
+      s|^\./||
+      s/\([^:]*\):\(.*\)/- [`\2`](\1#user-content-\2)/
+    ' | sort | gawk '
+      {
+        sub(/`bleopt-/, "`bleopt ");
+        if (/説明書/) {
+          print > "index-ja.md";
+        } else {
+          print > "index-en.md";
+        }
+      }
+    '
 }
 
 if ble/is-function "sub:$1"; then

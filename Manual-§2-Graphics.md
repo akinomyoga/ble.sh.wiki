@@ -65,7 +65,7 @@ For example, <i>gspec</i> `bg=black,fg=white,bold,underline` reprensents a graph
 A face (<i>face</i>) is a named graphic setting for which a <i>gspec</i> can be assigned.
 Various faces are used in ble.sh to draw various texts with syntax highlighting, etc.
 
-### 2.2.1 Function `ble-color-setface`
+### 2.2.1 Function `ble-color-setface`<sup><a id="fn-ble-color-setface" href="#user-content-fn-ble-color-setface">†</a></sup>
 
 #### 2.2.1.1 Set face
 

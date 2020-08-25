@@ -147,7 +147,7 @@ When the generated completion does not contain the already existing text,
 The non-empty value of this setting allows the rewrite of the existing text.
 When this setting has the empty value, it allows the rewrite only when the possible completion is unique.
 
-### 7.1.7 Shopt `no_empty_cmd_completion`
+### 7.1.7 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
 
 ```bash
 # bashrc
@@ -159,7 +159,7 @@ shopt -u no_empty_cmd_completion
 When this Bash setting is enabled,
 the command name generation using the empty text is disabled.
 
-### 7.1.8 Shopt `no_empty_cmd_completion`
+### 7.1.8 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
 
 ```bash
 # bashrc
@@ -172,7 +172,7 @@ When this Bash setting is enabled,
 all kinds of generated completions, not restricted in pathnames, are filtered by the shell variable `FIGNORE`.
 The completions that have one of the suffixes specified in the colon-separated value of `FIGNORE` will be removed.
 
-### 7.1.9 Readline variable `completion-ignore-case`
+### 7.1.9 Readline variable `completion-ignore-case`<sup><a id="rlvar-completion-ignore-case" href="#user-content-rlvar-completion-ignore-case">†</a></sup>
 
 ```bash
 # bashrc
@@ -184,7 +184,7 @@ bind 'set completion-ignore-case off'
 When this Bash setting is enabled,
 the cases of alphabets are ignored on completion generation.
 
-### 7.1.10 Readline variable `skip-completed-text`
+### 7.1.10 Readline variable `skip-completed-text`<sup><a id="rlvar-skip-completed-text" href="#user-content-rlvar-skip-completed-text">†</a></sup>
 
 ```bash
 # bashrc
@@ -196,7 +196,7 @@ bind 'set skip-completed-text off'
 When this Readline setting is turned on,
 the matching text on the right of the cursor is removed when insertion of the completion.
 
-### 7.1.11 Readline variable `visible-stats`
+### 7.1.11 Readline variable `visible-stats`<sup><a id="rlvar-visible-stats" href="#user-content-rlvar-visible-stats">†</a></sup>
 
 ```bash
 # bashrc
@@ -209,7 +209,7 @@ When this Readline setting is turned on,
 suffixes are added to the filename completions in the menu.
 The characters `@`, `/` and `*` are added to symbolic links, directories and executables, respectively.
 
-### 7.1.12 Readline variable `mark-directories`
+### 7.1.12 Readline variable `mark-directories`<sup><a id="rlvar-mark-directories" href="#user-content-rlvar-mark-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -221,7 +221,7 @@ bind 'set mark-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after the insertion of directory names.
 
-### 7.1.13 Readline variable `mark-symlinked-directories`
+### 7.1.13 Readline variable `mark-symlinked-directories`<sup><a id="rlvar-mark-symlinked-directories" href="#user-content-rlvar-mark-symlinked-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -233,7 +233,7 @@ bind 'set mark-symlinked-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after symbolic links pointing to directories.
 
-### 7.1.14 Readline variable `match-hidden-files`
+### 7.1.14 Readline variable `match-hidden-files`<sup><a id="rlvar-match-hidden-files" href="#user-content-rlvar-match-hidden-files">†</a></sup>
 
 ```bash
 # bashrc
@@ -245,7 +245,7 @@ bind 'set match-hidden-files on'
 When this Readline setting is turned on,
 the filenames starting with `.` is also generated as possible completions.
 
-### 7.1.15 Readline variable `menu-complete-display-prefix`
+### 7.1.15 Readline variable `menu-complete-display-prefix`<sup><a id="rlvar-menu-complete-display-prefix" href="#user-content-rlvar-menu-complete-display-prefix">†</a></sup>
 
 ```bash
 # bashrc
@@ -473,7 +473,7 @@ The sabbrev expansion can be performed by
 <kbd>SP</kbd> (widget `magic-space`) or
 <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs), <kbd>C-]</kbd> in Vim editing mode (widget `sabbrev-expand`).
 
-### 7.5.1 Function `ble-sabbrev`
+### 7.5.1 Function `ble-sabbrev`<sup><a id="fn-ble-sabbrev" href="#user-content-fn-ble-sabbrev">†</a></sup>
 
 ```bash
 # hook:complete_load

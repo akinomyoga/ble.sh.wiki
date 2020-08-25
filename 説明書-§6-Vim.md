@@ -566,7 +566,7 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)
+### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -591,7 +591,7 @@ bleopt keymap_vi_xmap_cursor=2
 これらの設定変数は各モードにおけるカーソルの形状を制御します。
 設定変数 `term_cursor_external` と同様の指定方法です。
 
-### 6.3.2  設定変数 `term_vi_?map` (v0.2)
+### 6.3.2  設定変数 `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -655,7 +655,7 @@ bleopt keymap_vi_mode_update_prompt=
 bleopt keymap_vi_mode_show=1
 ```
 
-### 6.3.7 設定変数 `keymap_vi_mode_name_*` (v0.4)
+### 6.3.7 設定変数 `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
 モード表示に使うモード名を指定します。
 
@@ -764,7 +764,7 @@ bleopt vim_surround_omap_bind=1
 取り敢えず <kbd>y</kbd>, <kbd>d</kbd>, <kbd>c</kbd> に於いてオペレータ待機モードに入り、
 オペレータ待機モードの <kbd>s</kbd>, <kbd>S</kbd> で各オペレータに委譲を行います。
 
-### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_整数" href="#user-content-bleopt-vim_surround_整数">†</a></sup>
+### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_INTEGER" href="#user-content-bleopt-vim_surround_INTEGER">†</a></sup><sup><a id="bleopt-vim_surround_CHAR" href="#user-content-bleopt-vim_surround_CHAR">†</a></sup>
 
 指定した文字に対応する囲み文字列を設定します。
 `vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。
@@ -802,7 +802,7 @@ bleopt vim_arpeggio_timeoutlen=40
 
 以降の `ble/lib/vim-arpeggio.sh/bind` の際に使用する timeout (単位: ミリ秒) を指定します。
 
-### 6.5.2 関数 `ble/lib/vim-arpeggio.sh/bind`
+### 6.5.2 関数 `ble/lib/vim-arpeggio.sh/bind`<sup><a id="fn-ble_lib_vim_arpeggio_sh_bind" href="#user-content-fn-ble_lib_vim_arpeggio_sh_bind">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

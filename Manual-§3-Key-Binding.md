@@ -213,7 +213,7 @@ Note that when unbounded character is processed by <kbd>\_\_defchar\_\_</kbd>,
 generated before/after the widgets invoked through
 <kbd>\_\_before_widget\_\_</kbd> and <kbd>\_\_after_widget\_\_</kbd>.
 
-## 3.4 Function `ble-bind`
+## 3.4 Function `ble-bind`<sup><a id="fn-ble-bind" href="#user-content-fn-ble-bind">†</a></sup>
 
 ### 3.4.1 Bind key sequences to widgets
 

@@ -767,7 +767,7 @@ When this option has a non-empty value,
 first it enters operator-pending mode by <kbd>y</kbd>, <kbd>d</kbd> and <kbd>c</kbd>,
 and <kbd>s</kbd> and <kbd>S</kbd> in operator-pending mode perform vim-surround operations.
 
-### 6.4.2 Bleopt `vim_surround_$INTEGER`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_INTEGER" href="#user-content-bleopt-vim_surround_INTEGER">†</a></sup><sup><a id="bleopt-vim_surround_CHAR" href="#user-content-bleopt-vim_surround_CHAR">†</a></sup>
+### 6.4.2 Bleopt `vim_surround_$INTEGER`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_integer" href="#user-content-bleopt-vim_surround_integer">†</a></sup><sup><a id="bleopt-vim_surround_char" href="#user-content-bleopt-vim_surround_char">†</a></sup>
 
 This option sets up the enclosing strings corresponding to the specified character.
 The form `vim_surround_$INTEGER` sets up the enclosing strings for the character specified by Unicode `$INTEGER`.

@@ -764,7 +764,7 @@ bleopt vim_surround_omap_bind=1
 取り敢えず <kbd>y</kbd>, <kbd>d</kbd>, <kbd>c</kbd> に於いてオペレータ待機モードに入り、
 オペレータ待機モードの <kbd>s</kbd>, <kbd>S</kbd> で各オペレータに委譲を行います。
 
-### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_INTEGER" href="#user-content-bleopt-vim_surround_INTEGER">†</a></sup><sup><a id="bleopt-vim_surround_CHAR" href="#user-content-bleopt-vim_surround_CHAR">†</a></sup>
+### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_integer" href="#user-content-bleopt-vim_surround_integer">†</a></sup><sup><a id="bleopt-vim_surround_char" href="#user-content-bleopt-vim_surround_char">†</a></sup>
 
 指定した文字に対応する囲み文字列を設定します。
 `vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。

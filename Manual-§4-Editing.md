@@ -229,7 +229,7 @@ function ble/prompt/backslash:hello {
 PS1='[\q{hello $USER}]\$ '
 ```
 
-### 4.12.1 Bleopt `prompt_rps1` (Prompt string) (v0.3)
+### 4.12.1 Bleopt `prompt_rps1` (Prompt string) (v0.3)<sup><a id="bleopt-prompt_rps1" href="#user-content-bleopt-prompt_rps1">†</a></sup>
 
 ```bash
 # default
@@ -244,7 +244,7 @@ The option sets the right prompt.
 bleopt prompt_rps1='\t'
 ```
 
-### 4.12.2 Bleopt `prompt_ps1_final` (Prompt string) (v0.4)
+### 4.12.2 Bleopt `prompt_ps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_ps1_final" href="#user-content-bleopt-prompt_ps1_final">†</a></sup>
 
 ```bash
 # default
@@ -254,7 +254,7 @@ bleopt prompt_ps1_final=
 When a non-empty value is specified,
 the prompt is replaced by this value before leaving the current command line.
 
-### 4.12.3 Bleopt `prompt_ps1_transient` (Colon-separated list) (v0.4)
+### 4.12.3 Bleopt `prompt_ps1_transient` (Colon-separated list) (v0.4)<sup><a id="bleopt-prompt_ps1_transient" href="#user-content-bleopt-prompt_ps1_transient">†</a></sup>
 
 ```bash
 # default
@@ -270,7 +270,7 @@ When a field `same-dir` is contained in the value
 and the current working directory is different from the final directory of the previous command line,
 this option `prompt_ps1_transient` is ignored.
 
-### 4.12.4 Bleopt `prompt_rps1_final` (Prompt string) (v0.4)
+### 4.12.4 Bleopt `prompt_rps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_rps1_final" href="#user-content-bleopt-prompt_rps1_final">†</a></sup>
 
 ```bash
 # default
@@ -280,7 +280,7 @@ bleopt prompt_rps1_final=
 When a non-empty value is specified,
 the right prompt is replaced by this value before leaving the current command line.
 
-### 4.12.5 Bleopt `prompt_rps1_transient` (Empty/Non-empty) (v0.3)
+### 4.12.5 Bleopt `prompt_rps1_transient` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-prompt_rps1_transient" href="#user-content-bleopt-prompt_rps1_transient">†</a></sup>
 
 ```bash
 # default
@@ -291,7 +291,7 @@ bleopt rps1_transient=        # ble-0.3 (obsolete)
 When `prompt_rps1_final` is empty and this option has a non-empty value,
 the right prompt specified by bleopt option `prompt_rps1` is erased before going to a new line.
 
-### 4.12.6 Bleopt `prompt_xterm_title` (Prompt string) (v0.4)
+### 4.12.6 Bleopt `prompt_xterm_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_xterm_title" href="#user-content-bleopt-prompt_xterm_title">†</a></sup>
 
 ```bash
 # default
@@ -302,7 +302,7 @@ When a non-empty value is specified,
 the title of the termiinal is replaced by the specified string
 using <kbd>OSC 0 ; ... BEL</kbd> just before showing `PS1`.
 
-### 4.12.7 Bleopt `prompt_screen_title` (Prompt string) (v0.4)
+### 4.12.7 Bleopt `prompt_screen_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_screen_title" href="#user-content-bleopt-prompt_screen_title">†</a></sup>
 
 ```bash
 # default
@@ -314,7 +314,7 @@ When a non-empty value is specified,
 the window title of the terminal multiplexer is replaced by the specified string
 using <kbd>ESC k ... ST</kbd> just before showing `PS1`.
 
-### 4.12.8 Bleopt `prompt_status_line` (Prompt string) (v0.4)
+### 4.12.8 Bleopt `prompt_status_line` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_status_line" href="#user-content-bleopt-prompt_status_line">†</a></sup>
 
 ```bash
 # default
@@ -327,7 +327,7 @@ the content of the status line is replaced using terminfo just before showing `P
 
 ## 4.13 Settings for editing and executing commands
 
-### 4.13.1 Bleopt `indent_offset` (Arithmetic) (v0.2)
+### 4.13.1 Bleopt `indent_offset` (Arithmetic) (v0.2)<sup><a id="bleopt-indent_offset" href="#user-content-bleopt-indent_offset">†</a></sup>
 
 ```bash
 # default
@@ -336,7 +336,7 @@ bleopt indent_offset=4
 
 This option specifies the unit width of indentation.
 
-### 4.13.2 Bleopt `indent_tabs` (Arithmetic) (v0.2)
+### 4.13.2 Bleopt `indent_tabs` (Arithmetic) (v0.2)<sup><a id="bleopt-indent_tabs" href="#user-content-bleopt-indent_tabs">†</a></sup>
 
 ```bash
 # default
@@ -347,7 +347,7 @@ This option controls whether tabs are used for indentation or not.
 If `0` is specified, indentation will be made with only spaces,
 or otherwise tabs are also used for indentation.
 
-### 4.13.3 Bleopt `edit_forced_textmap` (Arithmetic) (v0.2)
+### 4.13.3 Bleopt `edit_forced_textmap` (Arithmetic) (v0.2)<sup><a id="bleopt-edit_forced_textmap" href="#user-content-bleopt-edit_forced_textmap">†</a></sup>
 
 ```bash
 # default
@@ -361,7 +361,7 @@ the layout information is used only when it is up to date.
 Otherwise, when the layout information is out of date,
 it is updated to be used for the operations.
 
-### 4.13.4 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)
+### 4.13.4 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-delete_selection_mode" href="#user-content-bleopt-delete_selection_mode">†</a></sup>
 
 ```bash
 # default
@@ -374,7 +374,7 @@ the contents of the selection is deleted before characters are inserted.
 If this option is empty,
 the selection is cleared before characters are inserted.
 
-### 4.13.5 Bleopt `undo_point` (v0.2)
+### 4.13.5 Bleopt `undo_point` (v0.2)<sup><a id="bleopt-undo_point" href="#user-content-bleopt-undo_point">†</a></sup>
 
 ```bash
 # default
@@ -386,7 +386,7 @@ If the value is `end`, the cursor is moved to the end of the dirty section.
 If the value is `beg`, the cursor is moved to the beginning of the dirty section.
 Otherwise, the cursor position is restored to the original position when the state is recorded.
 
-### 4.13.6 Bleopt `history_preserve_point` (Empty/Non-empty)
+### 4.13.6 Bleopt `history_preserve_point` (Empty/Non-empty)<sup><a id="bleopt-history_preserve_point" href="#user-content-bleopt-history_preserve_point">†</a></sup>
 
 ```bash
 # default
@@ -399,7 +399,7 @@ When the string after the move is shorter than the original position, the cursor
 If the value is empty, the cursor position is moved to the end of text when it moved to the older history entry,
 or the beginning of text when it moved to the recent history entry.
 
-### 4.13.7 Bleopt `term_cursor_external` (Arithmetic) (v0.2)
+### 4.13.7 Bleopt `term_cursor_external` (Arithmetic) (v0.2)<sup><a id="bleopt-term_cursor_external" href="#user-content-bleopt-term_cursor_external">†</a></sup>
 
 ```bash
 # default
@@ -416,7 +416,7 @@ please add the following setting to `~/.blerc`.
 _ble_term_Ss=$'\e[@1 q'
 ```
 
-### 4.13.8 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)
+### 4.13.8 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-allow_exit_with_jobs" href="#user-content-bleopt-allow_exit_with_jobs">†</a></sup>
 
 ```bash
 # default
@@ -428,7 +428,7 @@ the shell will not exit with `delete-forward-char-or-exit` (defaultly to which <
 when there are remaining jobs.
 If a non-empty value is specified, the shell exits even if there are remaining jobs.
 
-### 4.13.9 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)
+### 4.13.9 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)<sup><a id="bleopt-prompt_eol_mark" href="#user-content-bleopt-prompt_eol_mark">†</a></sup>
 
 ```bash
 # default
@@ -437,7 +437,7 @@ bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 
 This option specifies the string when the command did not end at the beginning of line in the terminal.
 
-### 4.13.10 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)
+### 4.13.10 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_errexit_mark" href="#user-content-bleopt-exec_errexit_mark">†</a></sup>
 
 ```bash
 # default
@@ -447,7 +447,7 @@ bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 This option specifies the string printed when the command exited with non-zero exit status.
 When the value is empty, the exit status line will not be shown.
 
-### 4.13.11 Bleopt `history_share` (Empty/Non-empty) (v0.4)
+### 4.13.11 Bleopt `history_share` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-history_share" href="#user-content-bleopt-history_share">†</a></sup>
 
 ```bash
 # default
@@ -457,7 +457,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.13.12 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)
+### 4.13.12 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
 
 ```bash
 # default
@@ -470,7 +470,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.13.13 Bleopt `line_limit_type` (Enumerable) (v0.4)
+### 4.13.13 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
 
 ```bash
 # default
@@ -483,7 +483,7 @@ The value `discard` means that the characters cannot be inserted when the number
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
-### 4.13.14 Bleopt `line_limit_length` (Arithmetic) (v0.4)
+### 4.13.14 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>
 
 ```bash
 # default
@@ -493,7 +493,7 @@ bleopt line_limit_length=10000
 This option specifies the capacity of the command line in the number of characters.
 The number 0 or negative numbers means the unlimited capacity.
 
-### 4.13.15 Bleopt `history_limit_length` (Arithmetic) (v0.4)
+### 4.13.15 Bleopt `history_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-history_limit_length" href="#user-content-bleopt-history_limit_length">†</a></sup>
 
 ```bash
 # default

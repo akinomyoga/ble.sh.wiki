@@ -608,7 +608,7 @@ bleopt term_vi_xmap=
 
 These options specify the escape sequences which should be sent to the terminal when `ble.sh` enters the corresponding mode
 
-### 6.3.3 Bleopt `keymap_vi_keymodel` (v0.2)
+### 6.3.3 Bleopt `keymap_vi_keymodel` (v0.2)<sup><a id="bleopt-keymap_vi_keymodel" href="#user-content-bleopt-keymap_vi_keymodel">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -622,7 +622,7 @@ The value is a list of words separated by commas.
 When the word `stopsel` is contained in this option,
 `ble.sh` exits the select mode with a motion in select mode.
 
-### 6.3.4 Bleopt `keymap_vi_macro_depth` (v0.2)
+### 6.3.4 Bleopt `keymap_vi_macro_depth` (v0.2)<sup><a id="bleopt-keymap_vi_macro_depth" href="#user-content-bleopt-keymap_vi_macro_depth">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -633,7 +633,7 @@ bleopt keymap_vi_macro_depth=64
 
 This option sets the upper limit of the maximal depth of recurrence of replaying keyboard macros.
 
-### 6.3.5 Bleopt `keymap_vi_mode_update_prompt` (Empty/Non-empty) (v0.4)
+### 6.3.5 Bleopt `keymap_vi_mode_update_prompt` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-keymap_vi_mode_update_prompt" href="#user-content-bleopt-keymap_vi_mode_update_prompt">†</a></sup>
 
 This option specifies that the prompt should be recalculated on the mode change.
 When this option has a non-empty value, the prompt will be recalculated.
@@ -645,7 +645,7 @@ When this option has a non-empty value, the prompt will be recalculated.
 bleopt keymap_vi_mode_update_prompt=
 ```
 
-### 6.3.6 Bleopt `keymap_vi_mode_show` (Empty/Non-empty) (v0.4)
+### 6.3.6 Bleopt `keymap_vi_mode_show` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
 
 This option controls if the mode line is shown.
 When this option has a non-empty value, the mode line is shown.
@@ -679,7 +679,7 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 Bleopt `keymap_vi_mode_string_nmap` (v0.2)
+### 6.3.8 Bleopt `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -706,7 +706,7 @@ If you do not want to show anything in normal mode, please use the following set
 bleopt keymap_vi_mode_string_nmap=
 ```
 
-### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)
+### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -719,7 +719,7 @@ This option specifies the operator name when the user input `g@`  in normal mode
 The function `ble/keymap:vi/operator:$value`, where `$value` is the value of this setting,
 is used as the implementation of the operator.
 
-### 6.3.10 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)
+### 6.3.10 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -732,7 +732,7 @@ When this option has a non-empty value,
 <kbd>/</kbd>, <kbd>?</kbd>, <kbd>n</kbd>, <kbd>N</kbd> search the word on the current position.
 When this option has the empty value, these keys follows the behavior of `vim`.
 
-### 6.3.11 Bleopt `keymap_vi_imap_undo` (v0.3)
+### 6.3.11 Bleopt `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
 
 This option controls the frequency of recording `undo`.
 When the value `more` is specified, `undo` will be recorded for various operations in `vi_imap`.
@@ -753,7 +753,7 @@ bleopt keymap_vi_imap_undo=more
 source "$_ble_base/lib/vim-surround.sh"
 ```
 
-### 6.4.1 Bleopt `vim_surround_omap_bind` (Empty/Non-empty)
+### 6.4.1 Bleopt `vim_surround_omap_bind` (Empty/Non-empty)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
@@ -794,7 +794,7 @@ bleopt vim_surround_q:=\'
 source "$_ble_base/lib/vim-arpeggio.sh"
 ```
 
-### 6.5.1 Bleopt `vim_arpeggio_timeoutlen` (Integer)
+### 6.5.1 Bleopt `vim_arpeggio_timeoutlen` (Integer)<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

@@ -177,7 +177,7 @@ blehook
 
 ## 1.3 Basic settings
 
-### 1.3.1 Bleopt `char_width_mode` ―East_Asian_Width―
+### 1.3.1 Bleopt `char_width_mode` ―East_Asian_Width―<sup><a id="bleopt-char_width_mode" href="#user-content-bleopt-char_width_mode">†</a></sup>
 
 ```bash
 # default
@@ -197,7 +197,7 @@ For example, the value can be changed to `west` as:
 bleopt char_width_mode='west'
 ```
 
-### 1.3.2 Bleopt `input_encoding` ―Character encoding―
+### 1.3.2 Bleopt `input_encoding` ―Character encoding―<sup><a id="bleopt-input_encoding" href="#user-content-bleopt-input_encoding">†</a></sup>
 
 The option `input_encoding` controls the encoding scheme used in the decode of input. Currently `UTF-8` and `C` are available. With the value `C`, byte values are directly interpreted as character codes. The default value is `UTF-8`. For example, the value can be changed to `C` as:
 
@@ -205,7 +205,7 @@ The option `input_encoding` controls the encoding scheme used in the decode of i
 bleopt input_encoding='C'
 ```
 
-### 1.3.3 Bleopt `pager` (v0.2)
+### 1.3.3 Bleopt `pager` (v0.2)<sup><a id="bleopt-pager" href="#user-content-bleopt-pager">†</a></sup>
 
 ```bash
 # default
@@ -216,7 +216,7 @@ This option specifies the pager which is used when `ble.sh` show some informatio
 When this value is empty, the value of the shell variable `PAGER` is used.
 When `PAGER` is empty as well, `ble.sh` tries to use the commands `less`, `pager`, `more` and `cat` in order.
 
-### 1.3.4 Bleopt `editor` (v0.4)
+### 1.3.4 Bleopt `editor` (v0.4)<sup><a id="bleopt-editor" href="#user-content-bleopt-editor">†</a></sup>
 
 ```bash
 # default

@@ -99,7 +99,7 @@ ble-color-setface
 
 When `ble-color-setface` is called without arguments, a list of the currently available faces is printed.
 
-### 2.2.2 Face `region`
+### 2.2.2 Face `region`<sup><a id="face-region" href="#user-content-face-region">†</a></sup>
 
 The face for the selection.
 
@@ -108,7 +108,7 @@ The face for the selection.
 ble-color-setface region bg=60,fg=white
 ```
 
-### 2.2.3 Face `region_target` (v0.2)
+### 2.2.3 Face `region_target` (v0.2)<sup><a id="face-region_target" href="#user-content-face-region_target">†</a></sup>
 
 The face for the affected region of the current command.
 
@@ -117,7 +117,7 @@ The face for the affected region of the current command.
 ble-color-setface region_target bg=153,fg=black
 ```
 
-### 2.2.4 Face `region_match` (v0.3)
+### 2.2.4 Face `region_match` (v0.3)<sup><a id="face-region_match" href="#user-content-face-region_match">†</a></sup>
 
 The face for the matched range of searches.
 
@@ -126,7 +126,7 @@ The face for the matched range of searches.
 ble-color-setface region_match bg=55,fg=white
 ```
 
-### 2.2.5 Face `region_insert` (v0.4)
+### 2.2.5 Face `region_insert` (v0.4)<sup><a id="face-region_insert" href="#user-content-face-region_insert">†</a></sup>
 
 The face for the temporarily inserted texts for dabbrev and menu-completion.
 
@@ -135,7 +135,7 @@ The face for the temporarily inserted texts for dabbrev and menu-completion.
 ble-color-setface region_insert fg=12,bg=252
 ```
 
-### 2.2.6 Face `disabled`
+### 2.2.6 Face `disabled`<sup><a id="face-disabled" href="#user-content-face-disabled">†</a></sup>
 
 The face for the inactive or suspended texts such as cancelled commands.
 
@@ -144,7 +144,7 @@ The face for the inactive or suspended texts such as cancelled commands.
 ble-color-setface disabled fg=242
 ```
 
-### 2.2.7 Face `overwrite_mode`
+### 2.2.7 Face `overwrite_mode`<sup><a id="face-overwrite_mode" href="#user-content-face-overwrite_mode">†</a></sup>
 
 The face for the character which will be overwritten by the next input.
 
@@ -153,7 +153,7 @@ The face for the character which will be overwritten by the next input.
 ble-color-setface overwrite_mode fg=black,bg=51
 ```
 
-### 2.2.8 Face `syntax_default`
+### 2.2.8 Face `syntax_default`<sup><a id="face-syntax_default" href="#user-content-face-syntax_default">†</a></sup>
 
 The default face for the syntax highlighting.
 
@@ -162,7 +162,7 @@ The default face for the syntax highlighting.
 ble-color-setface syntax_default none
 ```
 
-### 2.2.9 Face `syntax_command`
+### 2.2.9 Face `syntax_command`<sup><a id="face-syntax_command" href="#user-content-face-syntax_command">†</a></sup>
 
 The default face for the commands.
 
@@ -171,7 +171,7 @@ The default face for the commands.
 ble-color-setface syntax_command fg=brown
 ```
 
-### 2.2.10 Face `syntax_quoted`
+### 2.2.10 Face `syntax_quoted`<sup><a id="face-syntax_quoted" href="#user-content-face-syntax_quoted">†</a></sup>
 
 The face for the content of the quotation.
 
@@ -180,7 +180,7 @@ The face for the content of the quotation.
 ble-color-setface syntax_quoted fg=green
 ```
 
-### 2.2.11 Face `syntax_quotation`
+### 2.2.11 Face `syntax_quotation`<sup><a id="face-syntax_quotation" href="#user-content-face-syntax_quotation">†</a></sup>
 
 The face for the quotation marks.
 
@@ -189,7 +189,7 @@ The face for the quotation marks.
 ble-color-setface syntax_quotation fg=green,bold
 ```
 
-### 2.2.12 Face `syntax_expr`
+### 2.2.12 Face `syntax_expr`<sup><a id="face-syntax_expr" href="#user-content-face-syntax_expr">†</a></sup>
 
 The face for the arithmetic expressions.
 
@@ -198,7 +198,7 @@ The face for the arithmetic expressions.
 ble-color-setface syntax_expr fg=26
 ```
 
-### 2.2.13 Face `syntax_error`
+### 2.2.13 Face `syntax_error`<sup><a id="face-syntax_error" href="#user-content-face-syntax_error">†</a></sup>
 
 The face for the syntax errors.
 
@@ -207,7 +207,7 @@ The face for the syntax errors.
 ble-color-setface syntax_error bg=203,fg=231
 ```
 
-### 2.2.14 Face `syntax_varname`
+### 2.2.14 Face `syntax_varname`<sup><a id="face-syntax_varname" href="#user-content-face-syntax_varname">†</a></sup>
 
 The face for the variable names.
 
@@ -216,7 +216,7 @@ The face for the variable names.
 ble-color-setface syntax_varname fg=202
 ```
 
-### 2.2.15 Face `syntax_delimiter`
+### 2.2.15 Face `syntax_delimiter`<sup><a id="face-syntax_delimiter" href="#user-content-face-syntax_delimiter">†</a></sup>
 
 The face for the delimiters such as `;`, `&`, pipes and redirections.
 
@@ -225,7 +225,7 @@ The face for the delimiters such as `;`, `&`, pipes and redirections.
 ble-color-setface syntax_delimiter bold
 ```
 
-### 2.2.16 Face `syntax_param_expansion`
+### 2.2.16 Face `syntax_param_expansion`<sup><a id="face-syntax_param_expansion" href="#user-content-face-syntax_param_expansion">†</a></sup>
 
 The face for the parameter expansions.
 
@@ -234,7 +234,7 @@ The face for the parameter expansions.
 ble-color-setface syntax_param_expansion fg=purple
 ```
 
-### 2.2.17 Face `syntax_history_expansion`
+### 2.2.17 Face `syntax_history_expansion`<sup><a id="face-syntax_history_expansion" href="#user-content-face-syntax_history_expansion">†</a></sup>
 
 The face for the history expansions.
 
@@ -243,7 +243,7 @@ The face for the history expansions.
 ble-color-setface syntax_history_expansion bg=94,fg=231
 ```
 
-### 2.2.18 Face `syntax_function_name`
+### 2.2.18 Face `syntax_function_name`<sup><a id="face-syntax_function_name" href="#user-content-face-syntax_function_name">†</a></sup>
 
 The face for the function names in the function definition.
 
@@ -252,7 +252,7 @@ The face for the function names in the function definition.
 ble-color-setface syntax_function_name fg=92,bold
 ```
 
-### 2.2.19 Face `syntax_comment`
+### 2.2.19 Face `syntax_comment`<sup><a id="face-syntax_comment" href="#user-content-face-syntax_comment">†</a></sup>
 
 The face for the comments.
 
@@ -261,7 +261,7 @@ The face for the comments.
 ble-color-setface syntax_comment fg=242
 ```
 
-### 2.2.20 Face `syntax_glob` (v0.2)
+### 2.2.20 Face `syntax_glob` (v0.2)<sup><a id="face-syntax_glob" href="#user-content-face-syntax_glob">†</a></sup>
 
 The face for the operators in glob patterns.
 
@@ -270,7 +270,7 @@ The face for the operators in glob patterns.
 ble-color-setface syntax_glob fg=198,bold
 ```
 
-### 2.2.21 Face `syntax_brace` (v0.2)
+### 2.2.21 Face `syntax_brace` (v0.2)<sup><a id="face-syntax_brace" href="#user-content-face-syntax_brace">†</a></sup>
 
 The face for the brace expansions.
 
@@ -279,7 +279,7 @@ The face for the brace expansions.
 ble-color-setface syntax_brace fg=37,bold
 ```
 
-### 2.2.22 Face `syntax_tilde` (v0.2)
+### 2.2.22 Face `syntax_tilde` (v0.2)<sup><a id="face-syntax_tilde" href="#user-content-face-syntax_tilde">†</a></sup>
 
 The face for the tilde expansions.
 
@@ -288,7 +288,7 @@ The face for the tilde expansions.
 ble-color-setface syntax_tilde fg=navy,bold
 ```
 
-### 2.2.23 Face `syntax_document` (v0.2)
+### 2.2.23 Face `syntax_document` (v0.2)<sup><a id="face-syntax_document" href="#user-content-face-syntax_document">†</a></sup>
 
 The face for the contents of the here documents.
 
@@ -297,7 +297,7 @@ The face for the contents of the here documents.
 ble-color-setface syntax_document fg=94
 ```
 
-### 2.2.24 Face `syntax_document_begin` (v0.2)
+### 2.2.24 Face `syntax_document_begin` (v0.2)<sup><a id="face-syntax_document_begin" href="#user-content-face-syntax_document_begin">†</a></sup>
 
 The face for the ending words of the here documents.
 
@@ -306,7 +306,7 @@ The face for the ending words of the here documents.
 ble-color-setface syntax_document_begin fg=94,bold
 ```
 
-### 2.2.25 Face `command_builtin_dot`
+### 2.2.25 Face `command_builtin_dot`<sup><a id="face-command_builtin_dot" href="#user-content-face-command_builtin_dot">†</a></sup>
 
 The face for the builtin command `.` (dot) in command highlighting.
 
@@ -315,7 +315,7 @@ The face for the builtin command `.` (dot) in command highlighting.
 ble-color-setface command_builtin_dot fg=red,bold
 ```
 
-### 2.2.26 Face `command_builtin`
+### 2.2.26 Face `command_builtin`<sup><a id="face-command_builtin" href="#user-content-face-command_builtin">†</a></sup>
 
 The face for the other builtin commands in command highlighting.
 
@@ -324,7 +324,7 @@ The face for the other builtin commands in command highlighting.
 ble-color-setface command_builtin fg=red
 ```
 
-### 2.2.27 Face `command_alias`
+### 2.2.27 Face `command_alias`<sup><a id="face-command_alias" href="#user-content-face-command_alias">†</a></sup>
 
 The face for the aliases in command highlighting.
 
@@ -333,7 +333,7 @@ The face for the aliases in command highlighting.
 ble-color-setface command_alias fg=teal
 ```
 
-### 2.2.28 Face `command_function`
+### 2.2.28 Face `command_function`<sup><a id="face-command_function" href="#user-content-face-command_function">†</a></sup>
 
 The face for the function names in command highlighting.
 
@@ -342,7 +342,7 @@ The face for the function names in command highlighting.
 ble-color-setface command_function fg=92
 ```
 
-### 2.2.29 Face `command_file`
+### 2.2.29 Face `command_file`<sup><a id="face-command_file" href="#user-content-face-command_file">†</a></sup>
 
 The face for the file commands in command highlighting.
 
@@ -351,7 +351,7 @@ The face for the file commands in command highlighting.
 ble-color-setface command_file fg=green
 ```
 
-### 2.2.30 Face `command_keyword`
+### 2.2.30 Face `command_keyword`<sup><a id="face-command_keyword" href="#user-content-face-command_keyword">†</a></sup>
 
 The face for the keywords in command highlighting.
 
@@ -360,7 +360,7 @@ The face for the keywords in command highlighting.
 ble-color-setface command_keyword fg=blue
 ```
 
-### 2.2.31 Face `command_jobs`
+### 2.2.31 Face `command_jobs`<sup><a id="face-command_jobs" href="#user-content-face-command_jobs">†</a></sup>
 
 The face for the job specs in command highlighting.
 
@@ -369,7 +369,7 @@ The face for the job specs in command highlighting.
 ble-color-setface command_jobs fg=red
 ```
 
-### 2.2.32 Face `command_directory`
+### 2.2.32 Face `command_directory`<sup><a id="face-command_directory" href="#user-content-face-command_directory">†</a></sup>
 
 The face for the directory names in command highlighting.
 
@@ -378,7 +378,7 @@ The face for the directory names in command highlighting.
 ble-color-setface command_directory fg=26,underline
 ```
 
-### 2.2.33 Face `filename_directory`
+### 2.2.33 Face `filename_directory`<sup><a id="face-filename_directory" href="#user-content-face-filename_directory">†</a></sup>
 
 The face for the directory names in filename highlighting.
 
@@ -387,7 +387,7 @@ The face for the directory names in filename highlighting.
 ble-color-setface filename_directory underline,fg=26
 ```
 
-### 2.2.34 Face `filename_directory_sticky` (v0.3)
+### 2.2.34 Face `filename_directory_sticky` (v0.3)<sup><a id="face-filename_directory_sticky" href="#user-content-face-filename_directory_sticky">†</a></sup>
 
 The face for the directory with sticky bits in filename highlighting.
 
@@ -396,7 +396,7 @@ The face for the directory with sticky bits in filename highlighting.
 ble-color-setface filename_directory_sticky underline,fg=white,bg=26
 ```
 
-### 2.2.35 Face `filename_link`
+### 2.2.35 Face `filename_link`<sup><a id="face-filename_link" href="#user-content-face-filename_link">†</a></sup>
 
 The face for the symbolic links in filename highlighting.
 
@@ -405,7 +405,7 @@ The face for the symbolic links in filename highlighting.
 ble-color-setface filename_link underline,fg=teal
 ```
 
-### 2.2.36 Face `filename_orphan` (v0.3)
+### 2.2.36 Face `filename_orphan` (v0.3)<sup><a id="face-filename_orphan" href="#user-content-face-filename_orphan">†</a></sup>
 
 The face for the dangling symbolic links in filename highlighting.
 
@@ -414,7 +414,7 @@ The face for the dangling symbolic links in filename highlighting.
 ble-color-setface filename_orphan           underline,fg=teal,bg=224
 ```
 
-### 2.2.37 Face `filename_setuid` (v0.3)
+### 2.2.37 Face `filename_setuid` (v0.3)<sup><a id="face-filename_setuid" href="#user-content-face-filename_setuid">†</a></sup>
 
 The face for the files with the `setuid` bit in filename highlighting.
 
@@ -423,7 +423,7 @@ The face for the files with the `setuid` bit in filename highlighting.
 ble-color-setface filename_setuid           underline,fg=black,bg=220
 ```
 
-### 2.2.38 Face `filename_setgid` (v0.3)
+### 2.2.38 Face `filename_setgid` (v0.3)<sup><a id="face-filename_setgid" href="#user-content-face-filename_setgid">†</a></sup>
 
 The face for the files with the `segid` bit in filename highlighting.
 
@@ -432,7 +432,7 @@ The face for the files with the `segid` bit in filename highlighting.
 ble-color-setface filename_setgid           underline,fg=black,bg=191
 ```
 
-### 2.2.39 Face `filename_executable`
+### 2.2.39 Face `filename_executable`<sup><a id="face-filename_executable" href="#user-content-face-filename_executable">†</a></sup>
 
 The face for the executable files in filename highlighting
 
@@ -441,7 +441,7 @@ The face for the executable files in filename highlighting
 ble-color-setface filename_executable underline,fg=green
 ```
 
-### 2.2.40 Face `filename_other`
+### 2.2.40 Face `filename_other`<sup><a id="face-filename_other" href="#user-content-face-filename_other">†</a></sup>
 
 The default face for the files in filename highlighting.
 
@@ -450,7 +450,7 @@ The default face for the files in filename highlighting.
 ble-color-setface filename_other underline
 ```
 
-### 2.2.41 Face `filename_socket` (v0.2)
+### 2.2.41 Face `filename_socket` (v0.2)<sup><a id="face-filename_socket" href="#user-content-face-filename_socket">†</a></sup>
 
 The face for the sockets in filename highlighting.
 
@@ -459,7 +459,7 @@ The face for the sockets in filename highlighting.
 ble-color-setface filename_socket underline,fg=cyan,bg=black
 ```
 
-### 2.2.42 Face `filename_pipe` (v0.2)
+### 2.2.42 Face `filename_pipe` (v0.2)<sup><a id="face-filename_pipe" href="#user-content-face-filename_pipe">†</a></sup>
 
 The face for the named pipes in filename highlighting.
 
@@ -468,7 +468,7 @@ The face for the named pipes in filename highlighting.
 ble-color-setface filename_pipe underline,fg=lime,bg=black
 ```
 
-### 2.2.43 Face `filename_character` (v0.2)
+### 2.2.43 Face `filename_character` (v0.2)<sup><a id="face-filename_character" href="#user-content-face-filename_character">†</a></sup>
 
 The face for the character devices in filename highlighting.
 
@@ -477,7 +477,7 @@ The face for the character devices in filename highlighting.
 ble-color-setface filename_character underline,fg=white,bg=black
 ```
 
-### 2.2.44 Face `filename_block` (v0.2)
+### 2.2.44 Face `filename_block` (v0.2)<sup><a id="face-filename_block" href="#user-content-face-filename_block">†</a></sup>
 
 The face for the block devices in filename highlighting.
 
@@ -486,7 +486,7 @@ The face for the block devices in filename highlighting.
 ble-color-setface filename_block underline,fg=yellow,bg=black
 ```
 
-### 2.2.45 Face `filename_warning` (v0.2)
+### 2.2.45 Face `filename_warning` (v0.2)<sup><a id="face-filename_warning" href="#user-content-face-filename_warning">†</a></sup>
 
 The face for the filenames with warnings in filename highlighting.
 
@@ -495,7 +495,7 @@ The face for the filenames with warnings in filename highlighting.
 ble-color-setface filename_warning underline,fg=red
 ```
 
-### 2.2.46 Face `filename_url` (v0.4)
+### 2.2.46 Face `filename_url` (v0.4)<sup><a id="face-filename_url" href="#user-content-face-filename_url">†</a></sup>
 
 The face for the URLs in filename highlighting.
 
@@ -504,7 +504,7 @@ The face for the URLs in filename highlighting.
 ble-color-setface filename_url underline,fg=blue
 ```
 
-### 2.2.47 Face `filename_ls_colors` (v0.3)
+### 2.2.47 Face `filename_ls_colors` (v0.3)<sup><a id="face-filename_ls_colors" href="#user-content-face-filename_ls_colors">†</a></sup>
 
 The additional graphic attributes for the bleopt variable `filename_ls_colors` in filename highlighting.
 
@@ -513,7 +513,7 @@ The additional graphic attributes for the bleopt variable `filename_ls_colors` i
 ble-color-setface filename_ls_colors underline
 ```
 
-### 2.2.48 Face `varname_unset` (v0.4)
+### 2.2.48 Face `varname_unset` (v0.4)<sup><a id="face-varname_unset" href="#user-content-face-varname_unset">†</a></sup>
 
 The face for the unset variable names in variable name highlighting.
 
@@ -522,7 +522,7 @@ The face for the unset variable names in variable name highlighting.
 ble-color-setface varname_unset fg=124
 ```
 
-### 2.2.49 Face `varname_export` (v0.4)
+### 2.2.49 Face `varname_export` (v0.4)<sup><a id="face-varname_export" href="#user-content-face-varname_export">†</a></sup>
 
 The face for the environment variables (with attribute `-x`) in variable name highlighting.
 
@@ -531,7 +531,7 @@ The face for the environment variables (with attribute `-x`) in variable name hi
 ble-color-setface varname_export fg=200,bold
 ```
 
-### 2.2.50 Face `varname_array` (v0.4)
+### 2.2.50 Face `varname_array` (v0.4)<sup><a id="face-varname_array" href="#user-content-face-varname_array">†</a></sup>
 
 The face for the array names (with attribute `-a`) in variable name highlighting.
 
@@ -539,7 +539,7 @@ The face for the array names (with attribute `-a`) in variable name highlighting
 ble-color-setface varname_array fg=orange,bold
 ```
 
-### 2.2.51 Face `varname_hash` (v0.4)
+### 2.2.51 Face `varname_hash` (v0.4)<sup><a id="face-varname_hash" href="#user-content-face-varname_hash">†</a></sup>
 
 The face for the hash table names (with attribute `-A`) in variable name highlighting.
 
@@ -548,7 +548,7 @@ The face for the hash table names (with attribute `-A`) in variable name highlig
 ble-color-setface varname_hash fg=70,bold
 ```
 
-### 2.2.52 Face `varname_number` (v0.4)
+### 2.2.52 Face `varname_number` (v0.4)<sup><a id="face-varname_number" href="#user-content-face-varname_number">†</a></sup>
 
 The face for the integer variables (with attribute `-i`) in variable name highlighting.
 
@@ -557,7 +557,7 @@ The face for the integer variables (with attribute `-i`) in variable name highli
 ble-color-setface varname_number fg=64
 ```
 
-### 2.2.53 Face `varname_readonly` (v0.4)
+### 2.2.53 Face `varname_readonly` (v0.4)<sup><a id="face-varname_readonly" href="#user-content-face-varname_readonly">†</a></sup>
 
 The face for the readonly variables (with attribute `-r`) in variable name highlighting.
 
@@ -566,7 +566,7 @@ The face for the readonly variables (with attribute `-r`) in variable name highl
 ble-color-setface varname_readonly fg=200
 ```
 
-### 2.2.54 Face `varname_transform` (v0.4)
+### 2.2.54 Face `varname_transform` (v0.4)<sup><a id="face-varname_transform" href="#user-content-face-varname_transform">†</a></sup>
 
 The face for the variables with uppercase attribute (`-u`), lowercase attribute (`-l`) or capitalization attribute (`-c`) in variable name highlighting.
 
@@ -575,7 +575,7 @@ The face for the variables with uppercase attribute (`-u`), lowercase attribute 
 ble-color-setface varname_transform fg=29,bold
 ```
 
-### 2.2.55 Face `varname_empty` (v0.4)
+### 2.2.55 Face `varname_empty` (v0.4)<sup><a id="face-varname_empty" href="#user-content-face-varname_empty">†</a></sup>
 
 The face for the empty variables in variable name highlighting.
 
@@ -584,7 +584,7 @@ The face for the empty variables in variable name highlighting.
 ble-color-setface varname_empty fg=31
 ```
 
-### 2.2.56 Face `varname_expr` (v0.4)
+### 2.2.56 Face `varname_expr` (v0.4)<sup><a id="face-varname_expr" href="#user-content-face-varname_expr">†</a></sup>
 
 The face for the variables names in arithmetic expressions whose contents are arithmetic expressions.
 
@@ -595,7 +595,7 @@ ble-color-setface varname_expr fg=92,bold
 
 ## 2.3 Settings related to layout and rendering
 
-### 2.3.1 Bleopt `tab_width` (Empty/Integer) (v0.2)
+### 2.3.1 Bleopt `tab_width` (Empty/Integer) (v0.2)<sup><a id="bleopt-tab_width" href="#user-content-bleopt-tab_width">†</a></sup>
 
 ```bash
 # default
@@ -605,7 +605,7 @@ bleopt tab_width=
 This option sets the displayed width of tabs on the screen.
 When the empty value is specified, the default value from terminfo `tput it` is used.
 
-### 2.3.2 Bleopt `emoji_width` (Empty/Integer) (v0.2)
+### 2.3.2 Bleopt `emoji_width` (Empty/Integer) (v0.2)<sup><a id="bleopt-emoji_width" href="#user-content-bleopt-emoji_width">†</a></sup>
 
 ```bash
 # default
@@ -617,7 +617,7 @@ If the value is empty, the default width based on Unicode East_Asian_Width prope
 The value should be set in accordance of the behavior of your terminal
 because this value is used to calculate the coordinates and layouts in ble.sh.
 
-### 2.3.3 Bleopt `term_index_colors` (Arithmetic) (v0.3)
+### 2.3.3 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
 
 ```bash
 # default
@@ -633,7 +633,7 @@ When this option is empty or `0`,
 the terminal is considered not to support the color specification by the color index.
 The default value is set by a guess based on `TERM`.
 
-### 2.3.4 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)
+### 2.3.4 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
 
 ```bash
 # default
@@ -646,7 +646,7 @@ The empty value implies that the terminal does not support 24 bit color specific
 In this case, `ble.sh` reduces colors to represent it with the closest colors in 256, 88, 16 or 8 colors based on the terminal color support.
 The default value is `semicolon`. The 24 bit colors are not reduced (if any 24 bit colors are specified for faces).
 
-### 2.3.5 Bleopt `filename_ls_colors` (v0.3)
+### 2.3.5 Bleopt `filename_ls_colors` (v0.3)<sup><a id="bleopt-filename_ls_colors" href="#user-content-bleopt-filename_ls_colors">†</a></sup>
 
 ```bash
 # default
@@ -684,7 +684,7 @@ Unrecognized *key* is just ignored.
 | `bd`  | `filename_block`            |
 | `*.`*ext* | `filename_other` (files which have the extension *ext*) |
 
-### 2.3.6 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)
+### 2.3.6 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
 
 ```bash
 # default
@@ -693,7 +693,7 @@ bleopt highlight_syntax=1
 
 When a non-empty value is set, highlighting based on shell syntax is activated.
 
-### 2.3.7 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)
+### 2.3.7 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_filename" href="#user-content-bleopt-highlight_filename">†</a></sup>
 
 ```bash
 # default
@@ -704,7 +704,7 @@ When a non-empty value is set, highlighting based on the filename and command na
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
 
-### 2.3.8 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)
+### 2.3.8 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
 
 ```bash
 # default
@@ -716,7 +716,7 @@ The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
 ## 2.4 Settings related to notifications
 
-### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)
+### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)<sup><a id="bleopt-edit_abell" href="#user-content-bleopt-edit_abell">†</a></sup>
 
 The options `edit_abell` and `edit_vbell` control the behavior of the widget `bell`.
 When `edit_abell` has a non-empty value, the audible bell is enabled,
@@ -732,7 +732,7 @@ bleopt edit_abell=1
 bleopt edit_abell=
 ```
 
-### 2.4.2 Bleopt `edit_vbell` (Empty/Non-empty)
+### 2.4.2 Bleopt `edit_vbell` (Empty/Non-empty)<sup><a id="bleopt-edit_vbell" href="#user-content-bleopt-edit_vbell">†</a></sup>
 
 When this option has a non-empty value, the visual bell is enabled.
 Defaultly the visual bell is disabled.
@@ -745,7 +745,7 @@ bleopt edit_vbell=
 bleopt edit_vbell=1
 ```
 
-### 2.4.3 Bleopt `vbell_default_message`
+### 2.4.3 Bleopt `vbell_default_message`<sup><a id="bleopt-vbell_default_message" href="#user-content-bleopt-vbell_default_message">†</a></sup>
 
 This option specifies the default message of the visual bell.
 
@@ -757,7 +757,7 @@ bleopt vbell_default_message=' Wuff, -- Wuff!! '
 bleopt vbell_default_message=' BEL '
 ```
 
-### 2.4.4 Bleopt `vbell_duration` (Arithmetic)
+### 2.4.4 Bleopt `vbell_duration` (Arithmetic)<sup><a id="bleopt-vbell_duration" href="#user-content-bleopt-vbell_duration">†</a></sup>
 
 This option specifies the time duration of showing the visual bell. The unit is millisecond.
 
@@ -769,7 +769,7 @@ bleopt vbell_duration=2000
 bleopt vbell_duration=3000
 ```
 
-### 2.4.5 Bleopt `vbell_align` (v0.3)
+### 2.4.5 Bleopt `vbell_align` (v0.3)<sup><a id="bleopt-vbell_align" href="#user-content-bleopt-vbell_align">†</a></sup>
 
 This option controls the position of the visual bell. The value is one of `left`, `center` and `right`.
 
@@ -781,7 +781,7 @@ bleopt vbell_duration=right
 bleopt vbell_duration=left
 ```
 
-### 2.4.6 Face `vbell`
+### 2.4.6 Face `vbell`<sup><a id="face-vbell" href="#user-content-face-vbell">†</a></sup>
 
 This face specifies the graphics setting for the visual bell.
 
@@ -790,7 +790,7 @@ This face specifies the graphics setting for the visual bell.
 ble-color-setface vbell reverse
 ```
 
-### 2.4.7 Face `vbell_flash`
+### 2.4.7 Face `vbell_flash`<sup><a id="face-vbell_flash" href="#user-content-face-vbell_flash">†</a></sup>
 
 This face specifies the initial graphics setting for the visual bell.
 
@@ -799,7 +799,7 @@ This face specifies the initial graphics setting for the visual bell.
 ble-color-setface vbell_flash reverse,fg=green
 ```
 
-### 2.4.8 Face `vbell_erase`
+### 2.4.8 Face `vbell_erase`<sup><a id="face-vbell_erase" href="#user-content-face-vbell_erase">†</a></sup>
 
 This face specifies the graphics setting to erase the visual bell.
 

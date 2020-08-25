@@ -66,6 +66,13 @@ function sub:generate-english-manual {
 
 #------------------------------------------------------------------------------
 
+function sub:update-heading-link {
+  refact '(^#+ .*(Bleopt|設定変数) `([[:alnum:]_]+)`[^<>]*)(<sup><a id="[^"]*" href="#user-content[^"]*">†</a></sup>)?$' \
+         '\1<sup><a id="bleopt-\3" href="#user-content-bleopt-\3">†</a></sup>'
+  refact '(^#+ .*(Face|描画設定) `([[:alnum:]_]+)`[^<>]*)(<sup><a id="[^"]*" href="#user-content[^"]*">†</a></sup>)?$' \
+         '\1<sup><a id="face-\3" href="#user-content-face-\3">†</a></sup>'
+}
+
 if ble/is-function "sub:$1"; then
   sub:"$@"
 else

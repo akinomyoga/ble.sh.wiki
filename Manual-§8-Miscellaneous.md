@@ -67,7 +67,7 @@ ble-assert COMMAND [MESSAGE]
 
 ## 8.3 Bleopt variables for internal use
 
-### 8.3.1 Bleopt `internal_exec_type`
+### 8.3.1 Bleopt `internal_exec_type`<sup><a id="bleopt-internal_exec_type" href="#user-content-bleopt-internal_exec_type">†</a></sup>
 
 ```bash
 # default
@@ -80,7 +80,7 @@ The value `gexec` specifies that the user command is evaluated in global context
 The value `exec` (ble-0.3 and before) specified that the user command is evaluated in a function,
 but the support is removed in ble-0.4 because this is only remained for a debugging purpose and not tested well.
 
-### 8.3.2 Bleopt `internal_ignoreeof_trap` (Text)
+### 8.3.2 Bleopt `internal_ignoreeof_trap` (Text)<sup><a id="bleopt-internal_ignoreeof_trap" href="#user-content-bleopt-internal_ignoreeof_trap">†</a></sup>
 
 ```bash
 # default
@@ -91,7 +91,7 @@ bleopt ignoreeof_message='Use "exit" to leave the shell.'       # ble-0.2 and be
 This option sets the message that Bash outputs when <kbd>C-d</kbd> is input by user.
 This value is used to detect that the user inputs <kbd>C-d</kbd> in Bash 3.
 
-### 8.3.3 Bleopt `internal_suppress_bash_output` (Empty/Non-empty)
+### 8.3.3 Bleopt `internal_suppress_bash_output` (Empty/Non-empty)<sup><a id="bleopt-internal_suppress_bash_output" href="#user-content-bleopt-internal_suppress_bash_output">†</a></sup>
 
 ```bash
 # default
@@ -104,7 +104,7 @@ When the value is empty, `ble.sh` tries to realize the line editing allowing Bas
 This setting has a flickering problem and only left for debugging purpose, so it is not tested.
 Normally a non-empty value should be specified so as to suppress the standard output and error from Bash.
 
-### 8.3.4 Bleopt `internal_stackdump_enabled` (Arithmetic) (v0.2)
+### 8.3.4 Bleopt `internal_stackdump_enabled` (Arithmetic) (v0.2)<sup><a id="bleopt-internal_stackdump_enabled" href="#user-content-bleopt-internal_stackdump_enabled">†</a></sup>
 
 ```bash
 # default
@@ -115,7 +115,7 @@ bleopt stackdump_enabled=0            # ble-0.2
 This option controls the output of stack dump when assertion is failed in `ble.sh`.
 When the value is evaluated to be non-zero, the stack dump is printed for assertion failures.
 
-### 8.3.5 Bleopt `history_lazyload` (Empty/Non-empty)
+### 8.3.5 Bleopt `history_lazyload` (Empty/Non-empty)<sup><a id="bleopt-history_lazyload" href="#user-content-bleopt-history_lazyload">†</a></sup>
 
 ```bash
 # default
@@ -125,7 +125,7 @@ bleopt history_lazyload=1
 When this option has a non-empty value, delayed loading of history is enabled. This is enabled by default.
 When the value is empty, the user input is processed after completing the history loading on `ble-attach`.
 
-### 8.3.6 Bleopt `idle_interval` (Arithmetic) (v0.3)
+### 8.3.6 Bleopt `idle_interval` (Arithmetic) (v0.3)<sup><a id="bleopt-idle_interval" href="#user-content-bleopt-idle_interval">†</a></sup>
 
 ```bash
 # default
@@ -137,7 +137,7 @@ The value is evaluated as an arithmetic expression.
 On the evaluation, a shell variable `ble_util_idle_elapsed` is provided for the time since the last user input in millisecond.
 This option is used for the polling for the background execution when there is no user inputs.
 
-### 8.3.7 Bleopt `openat_base` (Integer)
+### 8.3.7 Bleopt `openat_base` (Integer)<sup><a id="bleopt-openat_base" href="#user-content-bleopt-openat_base">†</a></sup>
 
 ```bash
 # default

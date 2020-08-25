@@ -440,7 +440,7 @@ The following setting can be added in `~/.tmux.conf`. The unit is millisecond.
 set -sg escape-time 1
 ```
 
-### 3.5.5 Bleopt `decode_isolated_esc` (v0.2)
+### 3.5.5 Bleopt `decode_isolated_esc` (v0.2)<sup><a id="bleopt-decode_isolated_esc" href="#user-content-bleopt-decode_isolated_esc">†</a></sup>
 
 ```bash
 # default
@@ -478,7 +478,7 @@ are sent to turn the state to `0`, `1` and `2`, respectively.
 The following options can be used to configure the `modifyOtherKeys` state
 when `ble.sh` is waiting user inputs and when it is in another states.
 
-### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (v0.3)
+### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_internal" href="#user-content-bleopt-term_modifyOtherKeys_internal">†</a></sup>
 
 ```bash
 # default
@@ -494,7 +494,7 @@ the terminal is possibly `libvte` which have bugs in parsing control sequences,
 so no control sequences are sent for `modifyOtherKeys`.
 When other values are set, no control sequences are sent.
 
-### 3.6.2 Bleopt `term_modifyOtherKeys_external` (v0.3)
+### 3.6.2 Bleopt `term_modifyOtherKeys_external` (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_external" href="#user-content-bleopt-term_modifyOtherKeys_external">†</a></sup>
 
 ```bash
 # default
@@ -549,7 +549,7 @@ Here is examples of escape sequences.
 
 ## 3.7 Input settings
 
-### 3.7.1 Bleopt `decode_abort_char` (Integer) (v0.3)
+### 3.7.1 Bleopt `decode_abort_char` (Integer) (v0.3)<sup><a id="bleopt-decode_abort_char" href="#user-content-bleopt-decode_abort_char">†</a></sup>
 
 ```bash
 # default
@@ -559,7 +559,7 @@ bleopt decode_abort_char=28
 This setting specifies a byte code which can be used to cancel the processing of the massive inputs.
 The default value is `28` which corresponds to <kbd>C-\\</kbd>
 
-### 3.7.2 Bleopt `decode_error_char_abell` (Empty/Non-empty)
+### 3.7.2 Bleopt `decode_error_char_abell` (Empty/Non-empty)<sup><a id="bleopt-decode_error_char_abell" href="#user-content-bleopt-decode_error_char_abell">†</a></sup>
 
 ```bash
 # default
@@ -571,7 +571,7 @@ When this setting has a non-empty value,
 the audible bell is used to notify the reception of incorrectly encoded characters.
 Specifically it sends a control character <kbd>BEL</kbd>.
 
-### 3.7.3 Bleopt `decode_error_char_vbell` (Empty/Non-empty)
+### 3.7.3 Bleopt `decode_error_char_vbell` (Empty/Non-empty)<sup><a id="bleopt-decode_error_char_vbell" href="#user-content-bleopt-decode_error_char_vbell">†</a></sup>
 
 ```bash
 # default
@@ -582,7 +582,7 @@ bleopt error_char_vbell=1           # ble-0.1
 When this setting has a non-empty value,
 a visual bell is used to notify the reception of incorrectly encoded characters.
 
-### 3.7.4 Bleopt `decode_error_char_discard` (Empty/Non-empty)
+### 3.7.4 Bleopt `decode_error_char_discard` (Empty/Non-empty)<sup><a id="bleopt-decode_error_char_discard" href="#user-content-bleopt-decode_error_char_discard">†</a></sup>
 
 ```bash
 # default
@@ -595,7 +595,7 @@ incorrectly encoded characters are removed from the character sequences.
 When this setting has the empty value,
 the incorrectly encoded characters are passed to the subsequent processes by ignoring the error.
 
-### 3.7.5 Bleopt `decode_error_cseq_abell` (Empty/Non-empty) (v0.3)
+### 3.7.5 Bleopt `decode_error_cseq_abell` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-decode_error_cseq_abell" href="#user-content-bleopt-decode_error_cseq_abell">†</a></sup>
 
 ```bash
 # default
@@ -605,7 +605,7 @@ bleopt decode_error_cseq_abell=
 When this has a non-empty value,
 unrecognized CSI sequences trigger the audible bell.
 
-### 3.7.6 Bleopt `decode_error_cseq_vbell` (Empty/Non-empty) (v0.3)
+### 3.7.6 Bleopt `decode_error_cseq_vbell` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-decode_error_cseq_vbell" href="#user-content-bleopt-decode_error_cseq_vbell">†</a></sup>
 
 ```bash
 # default
@@ -615,7 +615,7 @@ bleopt decode_error_cseq_vbell=1
 When this has a non-empty value,
 unrecognized CSI sequences trigger the visual bell.
 
-### 3.7.7 Bleopt `decode_error_cseq_discard` (Empty/Non-empty) (v0.3)
+### 3.7.7 Bleopt `decode_error_cseq_discard` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-decode_error_cseq_discard" href="#user-content-bleopt-decode_error_cseq_discard">†</a></sup>
 
 ```bash
 # default
@@ -627,7 +627,7 @@ the entire unrecognized CSI sequences is ignored.
 When this has the empty value,
 the bytes consisting the CSI sequences are processed separately.
 
-### 3.7.8 Bleopt `decode_error_kseq_abell` (Empty/Non-empty)
+### 3.7.8 Bleopt `decode_error_kseq_abell` (Empty/Non-empty)<sup><a id="bleopt-decode_error_kseq_abell" href="#user-content-bleopt-decode_error_kseq_abell">†</a></sup>
 
 ```bash
 # default
@@ -639,7 +639,7 @@ When this has a non-empty value,
 the audible bell is used to notify that there are no binding corresponding to the received key sequences.
 
 
-### 3.7.9 Bleopt `decode_error_kseq_vbell` (Empty/Non-empty)
+### 3.7.9 Bleopt `decode_error_kseq_vbell` (Empty/Non-empty)<sup><a id="bleopt-decode_error_kseq_vbell" href="#user-content-bleopt-decode_error_kseq_vbell">†</a></sup>
 
 ```bash
 # default
@@ -650,7 +650,7 @@ bleopt error_kseq_vbell=1           # ble-0.1
 When this has a non-empty value,
 the visual bell is used to notify that there are no binding corresponding to the received key sequences.
 
-### 3.7.10 Bleopt `decode_error_kseq_discard` (Empty/Non-empty)
+### 3.7.10 Bleopt `decode_error_kseq_discard` (Empty/Non-empty)<sup><a id="bleopt-decode_error_kseq_discard" href="#user-content-bleopt-decode_error_kseq_discard">†</a></sup>
 
 ```bash
 # default
@@ -663,7 +663,7 @@ the entire key sequence is discarded if there are no binding corresponding to th
 When this has the empty value,
 the first key is discarded, and the subsequent keys are used to search the next matching key sequences.
 
-### 3.7.11 Bleopt `decode_macro_limit` (Arithmetic) (v0.4)
+### 3.7.11 Bleopt `decode_macro_limit` (Arithmetic) (v0.4)<sup><a id="bleopt-decode_macro_limit" href="#user-content-bleopt-decode_macro_limit">†</a></sup>
 
 ```bash
 # default
@@ -672,7 +672,7 @@ bleopt decode_macro_limit=1024
 
 This variable sets the limit to the count of recursive calls of keyboard macros.
 
-### 3.7.12 Bleopt `default_keymap`
+### 3.7.12 Bleopt `default_keymap`<sup><a id="bleopt-default_keymap" href="#user-content-bleopt-default_keymap">†</a></sup>
 
 ```bash
 # default

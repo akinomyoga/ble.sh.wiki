@@ -105,7 +105,7 @@ widget: menu-complete $opts
 This is the alias to the widget `complete enter_menu:$opts`.
 Please refer to the description on the widget `complete`.
 
-### 7.1.3 Bleopt `complete_ambiguous` (Empty/Non-empty) (v0.3)
+### 7.1.3 Bleopt `complete_ambiguous` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_ambiguous" href="#user-content-bleopt-complete_ambiguous">†</a></sup>
 
 ```bash
 # default
@@ -115,7 +115,7 @@ bleopt complete_ambiguous=1
 If this has a non-empty value, completions ambiguously matching to the current text are generated.
 If this has the empty value, ambiguous completion is disabled.
 
-### 7.1.4 Bleopt `complete_contract_function_names` (Empty/Non-empty) (v0.3)
+### 7.1.4 Bleopt `complete_contract_function_names` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_contract_function_names" href="#user-content-bleopt-complete_contract_function_names">†</a></sup>
 
 ```bash
 # default
@@ -125,7 +125,7 @@ bleopt complete_contract_function_names=1
 If this has a non-empty value, function names are split by `/` just like the file paths, and first fragment is used for completions.
 If this has the empty value, the whole function names are used for completions.
 
-### 7.1.5 Bleopt `complete_polling_cycle` (Arithmetic) (v0.2)
+### 7.1.5 Bleopt `complete_polling_cycle` (Arithmetic) (v0.2)<sup><a id="bleopt-complete_polling_cycle" href="#user-content-bleopt-complete_polling_cycle">†</a></sup>
 
 ```bash
 # default
@@ -136,7 +136,7 @@ bleopt complete_stdin_frequency=50   # ble-0.2 (obsoleted in ble-0.3)
 In `ble.sh`, the completion is canceled when there is a user input during the completion generation to respond the user's input.
 This setting controls the interval of user input checks in the unit of the number of processed completions.
 
-### 7.1.6 Bleopt `complete_allow_reduction` (Empty/Non-empty) (v0.4)
+### 7.1.6 Bleopt `complete_allow_reduction` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_allow_reduction" href="#user-content-bleopt-complete_allow_reduction">†</a></sup>
 
 ```bash
 # default
@@ -284,7 +284,7 @@ In the menu completion mode, the following bindings are available.
 | <kbd>end</kbd>                     | `menu/end-of-page-page`      | Go to the end of the page                   |
 
 
-### 7.2.1 Bleopt `complete_menu_complete` (Empty/Non-empty)
+### 7.2.1 Bleopt `complete_menu_complete` (Empty/Non-empty)<sup><a id="bleopt-complete_menu_complete" href="#user-content-bleopt-complete_menu_complete">†</a></sup>
 
 ```bash
 # default
@@ -297,7 +297,7 @@ triggers the menu completion mode when the menu is shown.
 If this has the empty value,
 a normal completion is tried again instead of entering the menu completion.
 
-### 7.2.2 Bleopt `complete_menu_style` (v0.3)
+### 7.2.2 Bleopt `complete_menu_style` (v0.3)<sup><a id="bleopt-complete_menu_style" href="#user-content-bleopt-complete_menu_style">†</a></sup>
 
 ```bash
 # default
@@ -318,7 +318,7 @@ Control characters in descriptions are replaced with some visible representation
 When the value `desc-raw` is specified, each line show one completion
 with a description that contains control characters and escape sequences.
 
-### 7.2.3 Bleopt `complete_menu_align` (Arithmetic) (v0.3)
+### 7.2.3 Bleopt `complete_menu_align` (Arithmetic) (v0.3)<sup><a id="bleopt-complete_menu_align" href="#user-content-bleopt-complete_menu_align">†</a></sup>
 
 ```bash
 # default
@@ -328,7 +328,7 @@ bleopt complete_menu_align=20
 This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
 This specifies the maximal unit width of the alignment.
 
-### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)
+### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
 
 ```bash
 # default
@@ -337,7 +337,7 @@ bleopt complete_menu_maxlines=-1
 
 When this value is evaluated to be a positive integer, the maximal line number of the menu is limited to that value.
 
-### 7.2.5 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)
+### 7.2.5 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
 
 ```bash
 # default
@@ -365,7 +365,7 @@ In Bash 4.0 and later, auto completion is enabled to suggest a possible completi
 | <kbd>\_\_defchar\_\_</kbd>                                       | `auto_complete/self-insert`    | Insert a character                                                |
 | <kbd>\_\_default\_\_</kbd>                                       | `auto_complete/cancel-default` | Cancel auto completion and do the default                         |
 
-### 7.3.1 Bleopt `complete_auto_complete` (Empty/Non-empty) (v0.3)
+### 7.3.1 Bleopt `complete_auto_complete` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_auto_complete" href="#user-content-bleopt-complete_auto_complete">†</a></sup>
 
 ```bash
 # default
@@ -375,7 +375,7 @@ bleopt complete_auto_complete=1
 When this has a non-empty value, auto completion is enabled.
 When this has the empty value, auto completion is disabled.
 
-### 7.3.2 Bleopt `complete_auto_delay` (Arithmetic) (v0.3)
+### 7.3.2 Bleopt `complete_auto_delay` (Arithmetic) (v0.3)<sup><a id="bleopt-complete_auto_delay" href="#user-content-bleopt-complete_auto_delay">†</a></sup>
 
 ```bash
 # default
@@ -384,7 +384,7 @@ bleopt complete_auto_delay=1
 
 The delay to start auto completion after the user made the last input. The unit is millisecond.
 
-### 7.3.3 Bleopt `complete_auto_history` (Empty/Non-empty) (v0.3)
+### 7.3.3 Bleopt `complete_auto_history` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_auto_history" href="#user-content-bleopt-complete_auto_history">†</a></sup>
 
 ```bash
 # default
@@ -395,7 +395,7 @@ When this has a non-empty value,
 auto completions are generated from the history.
 The history entries containing the current text as a prefix are generated as a completion.
 
-### 7.3.4 Bleopt `complete_auto_wordbreaks` (Empty/Non-empty) (v0.4)
+### 7.3.4 Bleopt `complete_auto_wordbreaks` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_auto_wordbreaks" href="#user-content-bleopt-complete_auto_wordbreaks">†</a></sup>
 
 ```bash
 # default
@@ -405,7 +405,7 @@ bleopt complete_auto_wordbreaks=$' \t\n'
 This setting is used to identify the words used in <kbd>M-right</kbd> (`menu_complete/insert-word`).
 This specifies a set of the characters that breaks the completion into words.
 
-### 7.3.5 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)
+### 7.3.5 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-complete_auto_menu" href="#user-content-bleopt-complete_auto_menu">†</a></sup>
 
 ```bash
 # default
@@ -417,7 +417,7 @@ When a non-empty string is set, auto-menu is enabled.
 The string is evaluated as an arithmetic expression to give the delay in milliseconds.
 `ble.sh` will automatically show the menu of completions after the idle time (for which user input does not arrive) reaches the delay.
 
-### 7.3.6 Face `auto_complete` (v0.3)
+### 7.3.6 Face `auto_complete` (v0.3)<sup><a id="face-auto_complete" href="#user-content-face-auto_complete">†</a></sup>
 
 ```bash
 # default
@@ -433,7 +433,7 @@ The new text is input when the menu is shown,
 the completions shown in the menu is
 automatically filtered according to the newly input texts.
 
-### 7.4.1 Bleopt `complete_menu_filter` (Empty/Non-empty) (v0.3)
+### 7.4.1 Bleopt `complete_menu_filter` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_menu_filter" href="#user-content-bleopt-complete_menu_filter">†</a></sup>
 
 ```bash
 # default
@@ -443,7 +443,7 @@ bleopt complete_menu_filter=1
 When this setting has a non-empty value, menu filtering is enabled.
 When this setting has the empty value, menu filtering is disabled.
 
-### 7.4.2 Face `menu_filter_fixed` (v0.3)
+### 7.4.2 Face `menu_filter_fixed` (v0.3)<sup><a id="face-menu_filter_fixed" href="#user-content-face-menu_filter_fixed">†</a></sup>
 
 ```bash
 # default
@@ -452,7 +452,7 @@ ble-color-setface menu_filter_fixed bold
 
 This face is used to show a fixed part of menu filtering.
 
-### 7.4.3 Face `menu_filter_input` (v0.3)
+### 7.4.3 Face `menu_filter_input` (v0.3)<sup><a id="face-menu_filter_input" href="#user-content-face-menu_filter_input">†</a></sup>
 
 ```bash
 # default

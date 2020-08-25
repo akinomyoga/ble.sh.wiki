@@ -607,7 +607,7 @@ bleopt term_vi_xmap=
 
 これらの設定変数は各モードに入った時に端末に送信するシーケンスを設定します。
 
-### 6.3.3 設定変数 `keymap_vi_keymodel` (v0.2)
+### 6.3.3 設定変数 `keymap_vi_keymodel` (v0.2)<sup><a id="bleopt-keymap_vi_keymodel" href="#user-content-bleopt-keymap_vi_keymodel">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -621,7 +621,7 @@ bleopt keymap_vi_keymodel=
 単語 `stopsel` が含まれている時、
 選択モードの移動コマンドで選択モードを抜けます。
 
-### 6.3.4 設定変数 `keymap_vi_macro_depth` (v0.2)
+### 6.3.4 設定変数 `keymap_vi_macro_depth` (v0.2)<sup><a id="bleopt-keymap_vi_macro_depth" href="#user-content-bleopt-keymap_vi_macro_depth">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -632,7 +632,7 @@ bleopt keymap_vi_macro_depth=64
 
 キーボードマクロ再生の再帰の深さの上限を指定します。
 
-### 6.3.5 設定変数 `keymap_vi_mode_update_prompt` (空/非空) (v0.4)
+### 6.3.5 設定変数 `keymap_vi_mode_update_prompt` (空/非空) (v0.4)<sup><a id="bleopt-keymap_vi_mode_update_prompt" href="#user-content-bleopt-keymap_vi_mode_update_prompt">†</a></sup>
 
 モード変更時にプロンプトの再計算を実行するかどうかを指定します。
 非空文字列の時にプロンプトの再計算を実行します。
@@ -644,7 +644,7 @@ bleopt keymap_vi_macro_depth=64
 bleopt keymap_vi_mode_update_prompt=
 ```
 
-### 6.3.6 設定変数 `keymap_vi_mode_show` (空/非空) (v0.4)
+### 6.3.6 設定変数 `keymap_vi_mode_show` (空/非空) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
 
 モード行を表示するかどうかを制御します。非空文字列の時に表示します。
 
@@ -677,7 +677,7 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 設定変数 `keymap_vi_mode_string_nmap` (v0.2)
+### 6.3.8 設定変数 `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -704,7 +704,7 @@ bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m
 bleopt keymap_vi_mode_string_nmap=
 ```
 
-### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)
+### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -717,7 +717,7 @@ bleopt keymap_vi_operatorfunc=
 関数 `ble/keymap:vi/operator:$value` (`$value` はこの変数に指定された値)
 がオペレータの実装として使用されます。
 
-### 6.3.10 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)
+### 6.3.10 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load
@@ -730,7 +730,7 @@ bleopt keymap_vi_search_match_current=
 現在のカーソルの下にある単語に一致します。
 空文字列が設定されている時は `vim` の振る舞いに倣います。
 
-### 6.3.11 設定変数 `keymap_vi_imap_undo` (v0.3)
+### 6.3.11 設定変数 `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
 
 `undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
 
@@ -750,7 +750,7 @@ bleopt keymap_vi_imap_undo=more
 source "$_ble_base/lib/vim-surround.sh"
 ```
 
-### 6.4.1 設定変数 `vim_surround_omap_bind` (空/非空)
+### 6.4.1 設定変数 `vim_surround_omap_bind` (空/非空)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
@@ -764,7 +764,7 @@ bleopt vim_surround_omap_bind=1
 取り敢えず <kbd>y</kbd>, <kbd>d</kbd>, <kbd>c</kbd> に於いてオペレータ待機モードに入り、
 オペレータ待機モードの <kbd>s</kbd>, <kbd>S</kbd> で各オペレータに委譲を行います。
 
-### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)
+### 6.4.2 設定変数 `vim_surround_整数`, `vim_surround_?` (v0.2)<sup><a id="bleopt-vim_surround_整数" href="#user-content-bleopt-vim_surround_整数">†</a></sup>
 
 指定した文字に対応する囲み文字列を設定します。
 `vim_surround_整数` の形式の設定では整数で指定される文字コードの文字に対する設定になります。
@@ -791,7 +791,7 @@ bleopt vim_surround_q:=\'
 source "$_ble_base/lib/vim-arpeggio.sh"
 ```
 
-### 6.5.1 設定変数 `vim_arpeggio_timeoutlen` 整数
+### 6.5.1 設定変数 `vim_arpeggio_timeoutlen` 整数<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

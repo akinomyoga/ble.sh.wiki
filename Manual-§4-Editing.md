@@ -163,7 +163,6 @@ In the incremental search mode, the following key bindings are available:
 ## 4.10 Non-incremental search (`nsearch`)
 
 The non-incremental search can be started by the following commands.
-非逐次検索の開始操作は以下の通りです。
 
 | Key combination                         | Widget                              | Description                                                                                                       |
 |:---------------------------------------:|:------------------------------------|:------------------------------------------------------------------------------------------------------------------|

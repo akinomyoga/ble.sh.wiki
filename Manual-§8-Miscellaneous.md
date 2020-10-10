@@ -152,6 +152,16 @@ and the next value is used for the second file descriptor, and so on.
 When you want to use the default value 30 and succeeding number 31, 32, etc. for other purposes,
 please set to this settings another value which does not collide with file descriptors of other purposes.
 
+### 8.3.8 Bleopt `syntax_debug` (空/非空)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
+
+```bash
+# default
+bleopt_syntax_debug=
+```
+
+When a non-empty value is specified to this option, displays the internal syntax analysis information and the syntax tree.
+This is only effective in devel versions.
+
 ## 8.4 Limitations of `ble.sh`
 
 `ble.sh` overwrites the user settings by `.inputrc` or by builtin command `bind`.

@@ -248,15 +248,15 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 **シェル操作**
 
-| 操作                                            | *widget*                                          | 説明                                  |
-|:-----------------------------------------------:|:--------------------------------------------------|:--------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                                     | コマンド実行                          |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `vi_imap/accept-single-line-or vi_imap/newline`   | 状況によりコマンド実行または改行挿入  |
-| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                                            | ベル・キャンセル                      |
-| <kbd>C-l</kbd>                                  | `clear-screen`                                    | 画面再描画                            |
-| <kbd>f1</kbd>                                   | `command-help`                                    | 現在位置のコマンドのヘルプを表示      |
-| <kbd>C-x C-v</kbd>                              | `display-shell-version`                           | シェルバージョンを表示                |
-| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`                        | コマンドを編集して実行                |
+| 操作                                            | *widget*                        | 説明                                 |
+|:-----------------------------------------------:|:--------------------------------|:-------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                   | コマンド実行                         |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `accept-single-line-or-newline` | 状況によりコマンド実行または改行挿入 |
+| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                          | ベル・キャンセル                     |
+| <kbd>C-l</kbd>                                  | `clear-screen`                  | 画面再描画                           |
+| <kbd>f1</kbd>                                   | `command-help`                  | 現在位置のコマンドのヘルプを表示     |
+| <kbd>C-x C-v</kbd>                              | `display-shell-version`         | シェルバージョンを表示               |
+| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`      | コマンドを編集して実行               |
 
 **内部用途**
 
@@ -381,14 +381,14 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 **シェルの操作**
 
-| 操作                              | *widget*                                                              | 説明                                    |
-|:---------------------------------:|:----------------------------------------------------------------------|:----------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `vi-command/accept-line`                                              | コマンド実行                            |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `vi-command/accept-single-line-or vi-command/forward-first-non-space` | 状態に応じてコマンド実行または改行挿入  |
-| <kbd>C-l</kbd>                    | `clear-screen`                                                        | 再描画                                  |
-| <kbd>C-d</kbd>                    | `vi-command/exit-on-empty-line`                                       | 空文字列の時、シェルを終了。他の時、<kbd>C-e</kbd> と同じ |
-| <kbd>K</kbd>, <kbd>f1</kbd>       | `vi_nmap/command-help`                                                | 現在位置のコマンドのヘルプを表示        |
-| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>    | `vi-command:q`                                                        | シェルを終了する                        |
+| 操作                             | *widget*                                                   | 説明                                                      |
+|:--------------------------------:|:-----------------------------------------------------------|:----------------------------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd> | `accept-line`                                              | コマンド実行                                              |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>   | `accept-single-line-or vi-command/forward-first-non-space` | 状態に応じてコマンド実行または改行挿入                    |
+| <kbd>C-l</kbd>                   | `clear-screen`                                             | 再描画                                                    |
+| <kbd>C-d</kbd>                   | `vi-command/exit-on-empty-line`                            | 空文字列の時、シェルを終了。他の時、<kbd>C-e</kbd> と同じ |
+| <kbd>K</kbd>, <kbd>f1</kbd>      | `vi_nmap/command-help`                                     | 現在位置のコマンドのヘルプを表示                          |
+| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>   | `vi-command:q`                                             | シェルを終了する                                          |
 
 **内部用途**
 

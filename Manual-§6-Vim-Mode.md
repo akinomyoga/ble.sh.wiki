@@ -249,15 +249,15 @@ The key bindings of insert mode is the same as the one described in [[§4 Edit|M
 
 **Shell operations**
 
-| Key combination                                 | Widget                                            | Description                                |
-|:-----------------------------------------------:|:--------------------------------------------------|:-------------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                                     | Run command                                |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `vi_imap/accept-single-line-or vi_imap/newline`   | Run command or insert a new line           |
-| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                                            | Ring bell and cancel the current operation |
-| <kbd>C-l</kbd>                                  | `clear-screen`                                    | Clear screen and redraw the line           |
-| <kbd>f1</kbd>                                   | `command-help`                                    | Show help of the current command           |
-| <kbd>C-x C-v</kbd>                              | `display-shell-version`                           | Show the shell version                     |
-| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`                        | Edit command in the editor and run         |
+| Key combination                                 | Widget                          | Description                                |
+|:-----------------------------------------------:|:--------------------------------|:-------------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `accept-line`                   | Run command                                |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                  | `accept-single-line-or-newline` | Run command or insert a new line           |
+| <kbd>C-g</kbd>, <kbd>C-\\</kbd>, <kbd>C-^</kbd> | `bell`                          | Ring bell and cancel the current operation |
+| <kbd>C-l</kbd>                                  | `clear-screen`                  | Clear screen and redraw the line           |
+| <kbd>f1</kbd>                                   | `command-help`                  | Show help of the current command           |
+| <kbd>C-x C-v</kbd>                              | `display-shell-version`         | Show the shell version                     |
+| <kbd>C-x C-e</kbd>                              | `edit-and-execute-command`      | Edit command in the editor and run         |
 
 **Internal use**
 
@@ -382,14 +382,14 @@ In insert-normal mode, the mode switches to insert mode after one command is app
 
 **Shell operations**
 
-| Key combination                   | Widget                                                                | Description                                                   |
-|:---------------------------------:|:----------------------------------------------------------------------|:--------------------------------------------------------------|
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>  | `vi-command/accept-line`                                              | Run the command                                               |
-| <kbd>C-m</kbd>, <kbd>RET</kbd>    | `vi-command/accept-single-line-or vi-command/forward-first-non-space` | Run the command or insert a new line                          |
-| <kbd>C-l</kbd>                    | `clear-screen`                                                        | Clear screen and redraw the line                              |
-| <kbd>C-d</kbd>                    | `vi-command/exit-on-empty-line`                                       | Exit the shell for empty line, or the same as <kbd>C-e</kbd>  |
-| <kbd>K</kbd>, <kbd>f1</kbd>       | `vi_nmap/command-help`                                                | Show help of the current command                              |
-| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>    | `vi-command:q`                                                        | Exit the shell                                                |
+| Key combination                  | Widget                                                     | Description                                                  |
+|:--------------------------------:|:-----------------------------------------------------------|:-------------------------------------------------------------|
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd> | `accept-line`                                              | Run the command                                              |
+| <kbd>C-m</kbd>, <kbd>RET</kbd>   | `accept-single-line-or vi-command/forward-first-non-space` | Run the command or insert a new line                         |
+| <kbd>C-l</kbd>                   | `clear-screen`                                             | Clear screen and redraw the line                             |
+| <kbd>C-d</kbd>                   | `vi-command/exit-on-empty-line`                            | Exit the shell for empty line, or the same as <kbd>C-e</kbd> |
+| <kbd>K</kbd>, <kbd>f1</kbd>      | `vi_nmap/command-help`                                     | Show help of the current command                             |
+| <kbd>Z Z</kbd>, <kbd>Z Q</kbd>   | `vi-command:q`                                             | Exit the shell                                               |
 
 **Internal use**
 

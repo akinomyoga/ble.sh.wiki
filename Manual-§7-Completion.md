@@ -429,9 +429,9 @@ This face is used to show the suggested strings by auto completion.
 ## 7.4 Filtering menu (`menu-filter`) (Bash 4.0+) (v0.3)
 
 In Bash 4.0 and later, menu filter is enabled.
-The new text is input when the menu is shown,
-the completions shown in the menu is
-automatically filtered according to the newly input texts.
+When the menu is shown,
+the completions shown in the menu are
+dynamically filtered according to the newly input texts.
 
 ### 7.4.1 Bleopt `complete_menu_filter` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_menu_filter" href="#user-content-bleopt-complete_menu_filter">†</a></sup>
 

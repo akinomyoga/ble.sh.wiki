@@ -12,9 +12,9 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 2.1 Graphics specifier (<i>gspec</i>)
 
-Graphics specifier (<i>gspec</i>) is a string which describes the style of graphics rendition such as highlighting, underline and other text decorations.
-<i>gspec</i> is a list of single specifiers sperated by commas.
-Single specifiers have one of the following forms.
+The graphics specifier (<i>gspec</i>) is a string which describes the style of graphics rendition such as highlighting, underline and other text decorations.
+<i>gspec</i> is a list of single specifiers separated by commas.
+A single specifier has one of the following forms.
 
 | Specifier   | Attribute                                                                       |
 |:-----------:|:--------------------------------------------------------------------------------|

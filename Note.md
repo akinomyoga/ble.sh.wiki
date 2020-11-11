@@ -1,9 +1,9 @@
-## Is `ble.sh` comopletely written in pure Bash?
+## Is `ble.sh` completely written in pure Bash?
 
 Actually, no. The entire codebase of `ble.sh` is not perfectly written
 in pure Bash.  Although *the core part of the line editor is written in
 completely pure Bash*, initialization codes, history manipulations,
-completion, etc. use external commands for the environement setup and
+completion, etc. use external commands for the environment setup and
 efficiency.  Here are the categories of the use of external commands
 with their reasoning.
 
@@ -11,7 +11,7 @@ with their reasoning.
   `mkdir`, `chmod`, `rm`, `readlink`, which cannot be replaced by any
   pure Bash functionality.  Also, finalization codes use `rm`.
 
-- (perf) Some computationally costful operations such as history
+- (perf) Some computationally costly operations such as history
   manipulations (with many history entries) and completion (with many
   possible completions) use external commands such as `awk`, `sed`, and
   `sort`.  In principle, it is possible to implement these processes
@@ -19,9 +19,9 @@ with their reasoning.
   experience is more important that the fact that `ble.sh` is really
   entirely written in pure Bash script.
 
-- (compat) There are several Bash functinoalities that are not present in older
+- (compat) There are several Bash functionalities that are not present in older
   Bash versions.  For such functionalities, `ble.sh` uses external
-  commands as fallbacks in old versions of Bash.
+  commands as fallback in old versions of Bash.
 
 - (diag) Some codes for diagnostics (debugging `ble.sh` itself) use external
   commands.
@@ -56,5 +56,5 @@ Here are the list of the uses of external commands in `ble.sh` (last updated 202
 - (diag) benchmark.sh (ble-measure): `awk` to floating-point calculation
 - (perf) decode.sh (ble/decode/nonblocking-read): `od` when there are massive user inputs
 - (perf) history.sh: `awk`, `mv`, `sed`, `wc` for command history manipulations
-- (perf) core-complete.sh: `grep`, `sed`, `awk`, `sort` for manipulationg the list of possible completions
+- (perf) core-complete.sh: `grep`, `sed`, `awk`, `sort` for manipulating the list of possible completions
 - (unused) util.sh (ble/util/getmtime): `date`, `stat` [Note: this function is currently not used by `ble.sh` itself]

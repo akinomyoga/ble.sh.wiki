@@ -68,7 +68,7 @@ so that `ble.sh` knows the size and cursor movement of the prompt (See `ble-edit
 When constructing the control sequences, `ble.sh` also refers to terminfo/termcap by `tput` command if available (See `lib/init-term.sh`).
 
 Also, when `ble.sh` is activated, all the outputs from Bash/Readline is suppressed.
-To achive this, `ble.sh` performs redirection of file descriptors of Bash process using `exec >... <...`.
+To achieve this, `ble.sh` performs redirection of file descriptors of Bash process using `exec >... <...`.
 
 **API Requirements**: `ble.sh` requires a primitive I/O operation **output string** (`printf`).
 In addition, the means to get the current terminal size (`LINES` and `COLUMNS`) is needed.
@@ -112,7 +112,7 @@ There are many heavy operations in interactive interface of shells as described 
 These operations are performed in backgrounds with some mechanism of concurrency in `ble.sh`.
 
 - **Delayed Load**: One example is the initialization of `ble.sh`.
-  The entire codebase of `ble.sh` involes more than 40k lines,
+  The entire codebase of `ble.sh` involves more than 40k lines,
   and it will take some time to source the entire scripts and perform even a minimal initialization.
   To reduce the start-up time of the Bash interactive session for better user experience,
   the main code of `ble.sh` only contains the basic line-editor

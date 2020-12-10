@@ -12,7 +12,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 ## 2.1 Graphics specifier (<i>gspec</i>)
 
-The graphics specifier (<i>gspec</i>) is a string which describes the style of graphics rendition such as highlighting, underline and other text decorations.
+The graphics specifier (<i>gspec</i>) is a string which describes the style of graphic rendition such as highlighting, underline and other text decorations.
 <i>gspec</i> is a list of single specifiers separated by commas.
 A single specifier has one of the following forms.
 
@@ -59,6 +59,27 @@ The color <i>name</i> can also be specified by the following form based on color
 | `hsb:H/S%/B%`   | HSB, HSV        | H is an integer (with modulo 360), and S and B are integers in the range 0-100                      |
 
 For example, <i>gspec</i> `bg=black,fg=white,bold,underline` reprensents a graphic rendition of "underlined white bold characters on the black background".
+
+### Terminal capabilities
+
+To correctly render the styles such as `italic`, `blink`, `strike`, etc.,
+your terminal (and terminal multiplexer if any) needs to support the feature.
+If you want to use the feature, you can find another terminal that supports it
+or consult with the developer of the terminal.
+
+If you are using `tmux`, you need to set the tmux option `default-terminal`
+(i.e., the default value for the environment variable `TERM`) to `tmux-256color` or `xterm-256color`.
+you can put the following line in `.tmux.conf` to enable all the feature:
+
+```sh
+# .tmux.conf
+
+# Option 1: set default TERM as tmux-256color
+set-option -g default-terminal tmux-256color
+
+# Option 2: set default TERM as xterm-256color
+set-option -g default-terminal xterm-256color
+```
 
 ## 2.2 Face (<i>face</i>)
 

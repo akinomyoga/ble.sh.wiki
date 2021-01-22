@@ -110,7 +110,10 @@ This is an example of settings. Add the settings lines in `~/.bashrc`.
 # Normal settings can be placed in between.
 
 # Write the following line at the bottom of .bashrc
-((_ble_bash)) && ble-attach
+[[ ${BLE_VERSION-} ]] && ble-attach
+
+# Note: In ble-0.2 or before, use the following instead:
+#((_ble_bash)) && ble-attach
 ```
 
 The settings for `ble.sh` can be written in the file `~/.blerc` or `~/.config/blesh/init.sh`.

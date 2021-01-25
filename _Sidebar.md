@@ -1,20 +1,20 @@
 ### [[ble.sh Wiki Home|Home]]
 
-- [[Vimモードの導入|Vi (Vim) 編集モード]] / [[Setup Vim mode|Vi-(Vim)-editing-mode]]
-- [[質問と回答]] / [Q&A](Q&A)
-- [[逆引きレシピ]] / [[Recipes]]
+- [[Setup Vim mode|Vi-(Vim)-editing-mode]] / [[Vimモードの導入|Vi (Vim) 編集モード]]
+- [Q&A](Q&A) / [[質問と回答]]
+- [[Recipes]] / [[逆引きレシピ]]
 
-### 説明書 / Manual
+### Manual / 説明書
 
-1. [[基本|説明書-§1-基本]] / [[Intro|Manual-§1-Introduction]]
-2. [[描画設定|説明書-§2-描画]] / [[Graphics|Manual-§2-Graphics]]
-3. [[キー束縛|説明書-§3-キーバインディング]] / [[Key Binding|Manual-§3-Key-Binding]]
-4. [[行編集|説明書-§4-編集]] / [[Editing|Manual-§4-Editing]]
-5. [[Emacs モード|説明書-§5-Emacs]] / [[Emacs mode|Manual-§5-Emacs-Mode]]
-6. [[Vim モード|説明書-§6-Vim]] / [[Vim mode|Manual-§6-Vim-Mode]]
-7. [[補完|説明書-§7-補完]] / [[Completion|Manual-§7-Completion]]
-8. [[その他|説明書-§8-その他]] / [[Misc|Manual-§8-Miscellaneous]]
+1. [[Intro|Manual-§1-Introduction]] / [[基本|説明書-§1-基本]]
+2. [[Graphics|Manual-§2-Graphics]] / [[描画設定|説明書-§2-描画]]
+3. [[Key Binding|Manual-§3-Key-Binding]] / [[キー束縛|説明書-§3-キーバインディング]]
+4. [[Editing|Manual-§4-Editing]] / [[行編集|説明書-§4-編集]]
+5. [[Emacs mode|Manual-§5-Emacs-Mode]] / [[Emacs モード|説明書-§5-Emacs]]
+6. [[Vim mode|Manual-§6-Vim-Mode]] / [[Vim モード|説明書-§6-Vim]]
+7. [[Completion|Manual-§7-Completion]] / [[補完|説明書-§7-補完]]
+8. [[Misc|Manual-§8-Miscellaneous]] / [[その他|説明書-§8-その他]]
 
-### 開発資料 / Devel
+### Devel / 開発資料
 
-- [[編集関数の作成|編集関数の作成]] / [[Design widgets|Devel-§-Design-Widgets]]
+- [[Design widgets|Devel-§-Design-Widgets]] / [[編集関数の作成|編集関数の作成]]

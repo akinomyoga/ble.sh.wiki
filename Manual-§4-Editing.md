@@ -26,13 +26,13 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 There is another recorded position called *mark* in addition to the current position.
 When `ble.sh` is in the selection state, the text between the current position and *mark* is considered the selected region.
 
-| Key combination                                                               | Widget                      | Description                                     |
-|:-----------------------------------------------------------------------------:|:----------------------------|:------------------------------------------------|
-| <kbd>C-@</kbd>, <kbd>C-SP</kbd>, <kbd>NUL</kbd> <br/> <kbd>M-SP</kbd> (Emacs) | `set-mark`                  | Set a mark and start selection                  |
-| <kbd>C-x C-x</kbd>                                                            | `exchange-point-and-mark`   | Exchange the current position and the mark      |
-| <kbd>C-w</kbd>                                                                | `kill-region-or kill-uword` | Cut the current selection or uword (see below)  |
-| <kbd>M-w</kbd> (Emacs)                                                        | `copy-region-or copy-uword` | Copy the current selection or uword (see below) |
-| <kbd>C-y</kbd>                                                                | `yank`                      | Paste                                           |
+| Key combination                                                               | Widget                               | Description                                     |
+|:-----------------------------------------------------------------------------:|:-------------------------------------|:------------------------------------------------|
+| <kbd>C-@</kbd>, <kbd>C-SP</kbd>, <kbd>NUL</kbd> <br/> <kbd>M-SP</kbd> (Emacs) | `set-mark`                           | Set a mark and start selection                  |
+| <kbd>C-x C-x</kbd>                                                            | `exchange-point-and-mark`            | Exchange the current position and the mark      |
+| <kbd>C-w</kbd>                                                                | `kill-region-or kill-backward-uword` | Cut the current selection or uword (see below)  |
+| <kbd>M-w</kbd> (Emacs)                                                        | `copy-region-or copy-backward-uword` | Copy the current selection or uword (see below) |
+| <kbd>C-y</kbd>                                                                | `yank`                               | Paste                                           |
 
 ## 4.3 Characterwise movement and operation
 

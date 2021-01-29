@@ -735,6 +735,32 @@ bleopt highlight_variable=1
 When a non-empty value is set, highlighting based on the variable type is enabled as a part of the syntax highlighting.
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
+### 2.3.9 Bleopt `highlight_timeout_defer` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_defer" href="#user-content-bleopt-highlight_timeout_defer">†</a></sup>
+
+```bash
+# default
+bleopt highlight_timeout_defer=500
+```
+
+This setting controls the timeout for the pathname expansions performed in the foreground syntax highlighting.
+When the word contains a glob pattern that takes a long time to evaluate the pathname expansion,
+the foreground syntax highlighting based on the filename is deferred to the background syntax highlighting based on this setting.
+The value specifies the timeout duration in milliseconds.
+When the value is empty, the timeout is disabled.
+
+### 2.3.10 Bleopt `highlight_timeout_cancel` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_cancel" href="#user-content-bleopt-highlight_timeout_cancel">†</a></sup>
+
+```bash
+# default
+bleopt highlight_timeout_cancel=5000
+```
+
+This setting controls the timeout for the pathname expansions performed in the background syntax highlighting.
+When the word contains a glob pattern that takes a long time to evaluate the pathname expansion,
+the background syntax highlighting based on the filename is canceled based on this setting.
+The value specifies the timeout duration in milliseconds.
+When the value is empty, the timeout is disabled.
+
 ## 2.4 Settings related to notifications
 
 ### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)<sup><a id="bleopt-edit_abell" href="#user-content-bleopt-edit_abell">†</a></sup>

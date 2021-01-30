@@ -735,11 +735,11 @@ bleopt highlight_variable=1
 When a non-empty value is set, highlighting based on the variable type is enabled as a part of the syntax highlighting.
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
-### 2.3.9 Bleopt `highlight_timeout_defer` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_defer" href="#user-content-bleopt-highlight_timeout_defer">†</a></sup>
+### 2.3.9 Bleopt `highlight_timeout_sync` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_sync" href="#user-content-bleopt-highlight_timeout_sync">†</a></sup>
 
 ```bash
 # default
-bleopt highlight_timeout_defer=500
+bleopt highlight_timeout_sync=500
 ```
 
 This setting controls the timeout for the pathname expansions performed in the foreground syntax highlighting.
@@ -748,11 +748,11 @@ the foreground syntax highlighting based on the filename is deferred to the back
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-### 2.3.10 Bleopt `highlight_timeout_cancel` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_cancel" href="#user-content-bleopt-highlight_timeout_cancel">†</a></sup>
+### 2.3.10 Bleopt `highlight_timeout_async` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_async" href="#user-content-bleopt-highlight_timeout_async">†</a></sup>
 
 ```bash
 # default
-bleopt highlight_timeout_cancel=5000
+bleopt highlight_timeout_async=5000
 ```
 
 This setting controls the timeout for the pathname expansions performed in the background syntax highlighting.

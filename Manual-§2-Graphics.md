@@ -634,11 +634,22 @@ bleopt emoji_width=2
 ```
 
 This option sets the displayed width of emoji on your terminal.
-If the value is empty, the default width based on Unicode East_Asian_Width property is used.
+If the value is empty, the default width based on Unicode `East_Asian_Width` property is used.
 The value should be set in accordance of the behavior of your terminal
 because this value is used to calculate the coordinates and layouts in ble.sh.
 
-### 2.3.3 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
+### 2.3.3 Bleopt `emoji_version` (Version) (v0.4)<sup><a id="bleopt-emoji_version" href="#user-content-bleopt-emoji_version">†</a></sup>
+
+```bash
+# default
+bleopt emoji_version=13.1
+```
+
+This options sets the version of Unicode Emoji to specify the set of emoji code points.
+Since the set of emoji depends on the Emoji verion, the Emoji version that your terminal supports needs to be specified.
+Currently available values are `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `11.0`, `12.0`, `12.1`, `13.0`, and `13.1`.
+
+### 2.3.4 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
 
 ```bash
 # default
@@ -654,7 +665,7 @@ When this option is empty or `0`,
 the terminal is considered not to support the color specification by the color index.
 The default value is set by a guess based on `TERM`.
 
-### 2.3.4 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
+### 2.3.5 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
 
 ```bash
 # default
@@ -667,7 +678,7 @@ The empty value implies that the terminal does not support 24 bit color specific
 In this case, `ble.sh` reduces colors to represent it with the closest colors in 256, 88, 16 or 8 colors based on the terminal color support.
 The default value is `semicolon`. The 24 bit colors are not reduced (if any 24 bit colors are specified for faces).
 
-### 2.3.5 Bleopt `filename_ls_colors` (v0.3)<sup><a id="bleopt-filename_ls_colors" href="#user-content-bleopt-filename_ls_colors">†</a></sup>
+### 2.3.6 Bleopt `filename_ls_colors` (v0.3)<sup><a id="bleopt-filename_ls_colors" href="#user-content-bleopt-filename_ls_colors">†</a></sup>
 
 ```bash
 # default
@@ -705,7 +716,7 @@ Unrecognized *key* is just ignored.
 | `bd`  | `filename_block`            |
 | `*.`*ext* | `filename_other` (files which have the extension *ext*) |
 
-### 2.3.6 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
+### 2.3.7 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
 
 ```bash
 # default
@@ -714,7 +725,7 @@ bleopt highlight_syntax=1
 
 When a non-empty value is set, highlighting based on shell syntax is activated.
 
-### 2.3.7 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_filename" href="#user-content-bleopt-highlight_filename">†</a></sup>
+### 2.3.8 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_filename" href="#user-content-bleopt-highlight_filename">†</a></sup>
 
 ```bash
 # default
@@ -725,7 +736,7 @@ When a non-empty value is set, highlighting based on the filename and command na
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
 
-### 2.3.8 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
+### 2.3.9 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
 
 ```bash
 # default
@@ -735,7 +746,7 @@ bleopt highlight_variable=1
 When a non-empty value is set, highlighting based on the variable type is enabled as a part of the syntax highlighting.
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
-### 2.3.9 Bleopt `highlight_timeout_sync` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_sync" href="#user-content-bleopt-highlight_timeout_sync">†</a></sup>
+### 2.3.10 Bleopt `highlight_timeout_sync` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_sync" href="#user-content-bleopt-highlight_timeout_sync">†</a></sup>
 
 ```bash
 # default
@@ -748,7 +759,7 @@ the foreground syntax highlighting based on the filename is deferred to the back
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-### 2.3.10 Bleopt `highlight_timeout_async` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_async" href="#user-content-bleopt-highlight_timeout_async">†</a></sup>
+### 2.3.11 Bleopt `highlight_timeout_async` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_async" href="#user-content-bleopt-highlight_timeout_async">†</a></sup>
 
 ```bash
 # default

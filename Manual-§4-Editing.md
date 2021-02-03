@@ -313,16 +313,36 @@ When a non-empty value is specified,
 the window title of the terminal multiplexer is replaced by the specified string
 using <kbd>ESC k ... ST</kbd> just before showing `PS1`.
 
-### 4.12.8 Bleopt `prompt_status_line` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_status_line" href="#user-content-bleopt-prompt_status_line">†</a></sup>
+### 4.12.8 Bleopt `prompt_term_status` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_term_status" href="#user-content-bleopt-prompt_term_status">†</a></sup>
+
+```bash
+# default
+bleopt prompt_term_status=
+```
+
+This option is only effective when terminfo entries `tsl` and `fsl` (or termcap entries `ts` and `ds`) are available.
+When a non-empty value is specified,
+the content of the status line is replaced using terminfo just before showing `PS1`.
+
+### 4.12.9 Bleopt `prompt_status_line` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_status_line" href="#user-content-bleopt-prompt_status_line">†</a></sup>
 
 ```bash
 # default
 bleopt prompt_status_line=
 ```
 
-This option is only effective when terminfo entries `tsl` and `fsl` (or termcap entries `ts` and `ds`) are available.
-When a non-empty value is specified,
-the content of the status line is replaced using terminfo just before showing `PS1`.
+This option specifies the content of the status line which would be shown at the bottom line of the terminal.
+When the evaluated value is empty, the status line is disabled.
+
+### 4.12.10 Bleopt `prompt_status_align` (Enumerable) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
+
+```bash
+# default
+bleopt prompt_status_align=left
+```
+
+This option specifies the position of the content of the status line.
+The values `left`, `right`, and `center` can be specified.
 
 ## 4.13 Settings for editing and executing commands
 
@@ -469,7 +489,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.13.12 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
+### 4.13.13 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
 
 ```bash
 # default
@@ -480,7 +500,7 @@ This option controls the position of the info pane where completion menu, mode n
 When the value `top` is specified, the info pane is shown just below the command line.
 When the value `bottom` is specified, the info pane is shown at the bottom of the terminal.
 
-### 4.13.13 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
+### 4.13.14 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
 
 ```bash
 # default
@@ -493,7 +513,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.13.14 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
+### 4.13.15 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
 
 ```bash
 # default
@@ -506,7 +526,7 @@ The value `discard` means that the characters cannot be inserted when the number
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
-### 4.13.15 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>
+### 4.13.16 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>
 
 ```bash
 # default
@@ -516,7 +536,7 @@ bleopt line_limit_length=10000
 This option specifies the capacity of the command line in the number of characters.
 The number 0 or negative numbers means the unlimited capacity.
 
-### 4.13.16 Bleopt `history_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-history_limit_length" href="#user-content-bleopt-history_limit_length">†</a></sup>
+### 4.13.17 Bleopt `history_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-history_limit_length" href="#user-content-bleopt-history_limit_length">†</a></sup>
 
 ```bash
 # default

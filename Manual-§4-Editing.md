@@ -344,6 +344,15 @@ bleopt prompt_status_align=left
 This option specifies the position of the content of the status line.
 The values `left`, `right`, and `center` can be specified.
 
+### 4.12.11 Face `prompt_status_line`<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
+
+```bash
+# default
+ble-color-setface prompt_status_line fg=231,bg=240
+```
+
+This face specifies the background face of the status line.
+
 ## 4.13 Settings for editing and executing commands
 
 ### 4.13.1 Bleopt `indent_offset` (Arithmetic) (v0.2)<sup><a id="bleopt-indent_offset" href="#user-content-bleopt-indent_offset">†</a></sup>

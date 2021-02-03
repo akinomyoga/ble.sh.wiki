@@ -360,7 +360,7 @@ the layout information is used only when it is up to date.
 Otherwise, when the layout information is out of date,
 it is updated to be used for the operations.
 
-### 4.13.4 Bleopt `edit_line_type` (Enumerate) (v0.4)<sup><a id="bleopt-edit_line_type" href="#user-content-bleopt-edit_line_type">†</a></sup>
+### 4.13.4 Bleopt `edit_line_type` (Enumerable) (v0.4)<sup><a id="bleopt-edit_line_type" href="#user-content-bleopt-edit_line_type">†</a></sup>
 
 ```bash
 # default
@@ -468,6 +468,17 @@ bleopt history_share=
 
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
+
+### 4.13.12 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
+
+```bash
+# default
+bleopt info_display=top
+```
+
+This option controls the position of the info pane where completion menu, mode names, and other information are shown.
+When the value `top` is specified, the info pane is shown just below the command line.
+When the value `bottom` is specified, the info pane is shown at the bottom of the terminal.
 
 ### 4.13.13 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
 

@@ -772,6 +772,17 @@ the background syntax highlighting based on the filename is canceled based on th
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
+### 2.3.12 Bleopt `syntax_eval_polling_interval` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-syntax_eval_polling_interval" href="#user-content-bleopt-syntax_eval_polling_interval">†</a></sup>
+
+```bash
+# default
+bleopt syntax_eval_polling_interval=50
+```
+
+This setting controls the interval of the user-input checking for the user-input cancellation of the pathname expansions for the syntax highlighting.
+The value specifies the interval in milliseconds.
+When the value is empty, the interval `100` is used.
+
 ## 2.4 Settings related to notifications
 
 ### 2.4.1 Bleopt `edit_abell` (Empty/Non-empty)<sup><a id="bleopt-edit_abell" href="#user-content-bleopt-edit_abell">†</a></sup>

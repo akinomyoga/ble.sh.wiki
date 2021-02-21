@@ -550,7 +550,7 @@ Select mode has three minor modes, characterwise select mode, linewise select mo
 |:----------------------------|:------------------------------|
 | <kbd>\_\_default\_\_</kbd>  | `vi-command/decompose-meta`   |
 
-## 6.3 Setting Vim editing mode
+## 6.3 Setting Vim editing mode<a id="sec-vim-mode-settings" href="#user-content-sec-vim-mode-settings">†</a>
 
 The settings for Vim editing mode can be performed through the hook `keymap_vi_load`.
 
@@ -558,7 +558,7 @@ The settings for Vim editing mode can be performed through the hook `keymap_vi_l
 # blerc (Example)
 
 function my/vim-load-hook {
-  bleopt keymap_vi_mode_string_nmap:=$'\e[1m-- NORMAL --\e[m'
+  bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
   source "$_ble_base/lib/vim-surround.sh"
 }
 
@@ -568,6 +568,9 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 ```
 
 ### 6.3.1 Bleopt `keymap_vi_?map_cursor` (Empty/Integer) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load
@@ -594,6 +597,9 @@ The value has the same meaning with the bleopt variable `term_cursor_external`.
 
 ### 6.3.2 Bleopt `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -610,6 +616,9 @@ These options specify the escape sequences which should be sent to the terminal 
 
 ### 6.3.3 Bleopt `keymap_vi_keymodel` (v0.2)<sup><a id="bleopt-keymap_vi_keymodel" href="#user-content-bleopt-keymap_vi_keymodel">†</a></sup>
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -623,6 +632,9 @@ When the word `stopsel` is contained in this option,
 `ble.sh` exits the select mode with a motion in select mode.
 
 ### 6.3.4 Bleopt `keymap_vi_macro_depth` (v0.2)<sup><a id="bleopt-keymap_vi_macro_depth" href="#user-content-bleopt-keymap_vi_macro_depth">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load
@@ -638,6 +650,9 @@ This option sets the upper limit of the maximal depth of recurrence of replaying
 This option specifies that the prompt should be recalculated on the mode change.
 When this option has a non-empty value, the prompt will be recalculated.
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -650,6 +665,9 @@ bleopt keymap_vi_mode_update_prompt=
 This option controls if the mode line is shown.
 When this option has a non-empty value, the mode line is shown.
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -660,6 +678,9 @@ bleopt keymap_vi_mode_show=1
 ### 6.3.7 Bleopt `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
 These options sets the name of modes in the mode line.
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load
@@ -681,6 +702,9 @@ bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 
 ### 6.3.8 Bleopt `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -692,6 +716,9 @@ bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (obsolete)
 This option specifies the string shown below the edited line in normal mode.
 For example, if you want to show an explicit name of the mode like in other modes, please use the following setting:
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -700,6 +727,9 @@ bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
 
 If you do not want to show anything in normal mode, please use the following setting:
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -707,6 +737,9 @@ bleopt keymap_vi_mode_string_nmap=
 ```
 
 ### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load
@@ -720,6 +753,9 @@ The function `ble/keymap:vi/operator:$value`, where `$value` is the value of thi
 is used as the implementation of the operator.
 
 ### 6.3.10 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load
@@ -737,7 +773,12 @@ When this option has the empty value, these keys follows the behavior of `vim`.
 This option controls the frequency of recording `undo`.
 When the value `more` is specified, `undo` will be recorded for various operations in `vi_imap`.
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
+# hook:keymap_vi_load
+
 # default
 bleopt keymap_vi_imap_undo=
 
@@ -747,6 +788,9 @@ bleopt keymap_vi_imap_undo=more
 
 ## 6.4 Setting `lib/vim-surround.sh`
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -754,6 +798,9 @@ source "$_ble_base/lib/vim-surround.sh"
 ```
 
 ### 6.4.1 Bleopt `vim_surround_omap_bind` (Empty/Non-empty)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
@@ -776,6 +823,9 @@ When the value contains CR (`$'\r'`), the left hand side of the first CR is rega
 and the right hand side is regarded as the right enclosing string.
 When the value does not contain CR, the value is used as a common string for the left and right enclosing string.
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
 
@@ -788,6 +838,9 @@ bleopt vim_surround_q:=\'
 
 ## 6.5 Setting `lib/vim-arpeggio.sh`
 
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -795,6 +848,9 @@ source "$_ble_base/lib/vim-arpeggio.sh"
 ```
 
 ### 6.5.1 Bleopt `vim_arpeggio_timeoutlen` (Integer)<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"
@@ -806,6 +862,9 @@ bleopt vim_arpeggio_timeoutlen=40
 This option specifies the timeout which are used for `ble/lib/vim-arpeggio.sh/bind` in the unit of millisecond.
 
 ### 6.5.2 Function `ble/lib/vim-arpeggio.sh/bind`<sup><a id="fn-ble_lib_vim_arpeggio_sh_bind" href="#user-content-fn-ble_lib_vim_arpeggio_sh_bind">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

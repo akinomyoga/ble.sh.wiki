@@ -549,7 +549,7 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 |:----------------------------|:------------------------------|
 | <kbd>\_\_default\_\_</kbd>  | `vi-command/decompose-meta`   |
 
-## 6.3 Vim 編集モードの設定
+## 6.3 Vim 編集モードの設定<a id="sec-vim-mode-settings" href="#user-content-sec-vim-mode-settings">†</a>
 
 Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行することができます。
 
@@ -557,7 +557,7 @@ Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行するこ�
 # blerc (例)
 
 function my/vim-load-hook {
-  bleopt keymap_vi_mode_string_nmap:=$'\e[1m-- NORMAL --\e[m'
+  bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
   source "$_ble_base/lib/vim-surround.sh"
 }
 
@@ -567,6 +567,9 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 ```
 
 ### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load
@@ -593,6 +596,9 @@ bleopt keymap_vi_xmap_cursor=2
 
 ### 6.3.2  設定変数 `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -609,6 +615,9 @@ bleopt term_vi_xmap=
 
 ### 6.3.3 設定変数 `keymap_vi_keymodel` (v0.2)<sup><a id="bleopt-keymap_vi_keymodel" href="#user-content-bleopt-keymap_vi_keymodel">†</a></sup>
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -622,6 +631,9 @@ bleopt keymap_vi_keymodel=
 選択モードの移動コマンドで選択モードを抜けます。
 
 ### 6.3.4 設定変数 `keymap_vi_macro_depth` (v0.2)<sup><a id="bleopt-keymap_vi_macro_depth" href="#user-content-bleopt-keymap_vi_macro_depth">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load
@@ -637,6 +649,9 @@ bleopt keymap_vi_macro_depth=64
 モード変更時にプロンプトの再計算を実行するかどうかを指定します。
 非空文字列の時にプロンプトの再計算を実行します。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -648,6 +663,9 @@ bleopt keymap_vi_mode_update_prompt=
 
 モード行を表示するかどうかを制御します。非空文字列の時に表示します。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -658,6 +676,9 @@ bleopt keymap_vi_mode_show=1
 ### 6.3.7 設定変数 `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
 モード表示に使うモード名を指定します。
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load
@@ -679,6 +700,9 @@ bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 
 ### 6.3.8 設定変数 `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -690,6 +714,9 @@ bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (互換性)
 ノーマルモードで編集文字列下部に表示する文字列を指定します。
 例えば、他のモードと同様に明示的にモード名を表示するには以下の様にします。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -698,6 +725,9 @@ bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m
 
 または、ノーマルモードではモード名を表示しないという場合には以下の様にします。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -705,6 +735,9 @@ bleopt keymap_vi_mode_string_nmap=
 ```
 
 ### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load
@@ -718,6 +751,9 @@ bleopt keymap_vi_operatorfunc=
 がオペレータの実装として使用されます。
 
 ### 6.3.10 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load
@@ -734,7 +770,12 @@ bleopt keymap_vi_search_match_current=
 
 `undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
+# hook:keymap_vi_load
+
 # 既定値
 bleopt keymap_vi_imap_undo=
 
@@ -744,6 +785,9 @@ bleopt keymap_vi_imap_undo=more
 
 ## 6.4 `lib/vim-surround.sh` の設定
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -751,6 +795,9 @@ source "$_ble_base/lib/vim-surround.sh"
 ```
 
 ### 6.4.1 設定変数 `vim_surround_omap_bind` (空/非空)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
@@ -773,6 +820,9 @@ bleopt vim_surround_omap_bind=1
 最初の CR より後の部分が右囲み文字列として使われます。
 設定値が CR を含まない時、その設定値がそのまま左右の共通の囲み文字列として使われます。
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load after source of "vim-surround.sh"
 
@@ -785,6 +835,9 @@ bleopt vim_surround_q:=\'
 
 ## 6.5 `lib/vim-arpeggio.sh` の設定
 
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
 ```bash
 # hook:keymap_vi_load
 
@@ -792,6 +845,9 @@ source "$_ble_base/lib/vim-arpeggio.sh"
 ```
 
 ### 6.5.1 設定変数 `vim_arpeggio_timeoutlen` 整数<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"
@@ -803,6 +859,9 @@ bleopt vim_arpeggio_timeoutlen=40
 以降の `ble/lib/vim-arpeggio.sh/bind` の際に使用する timeout (単位: ミリ秒) を指定します。
 
 ### 6.5.2 関数 `ble/lib/vim-arpeggio.sh/bind`<sup><a id="fn-ble_lib_vim_arpeggio_sh_bind" href="#user-content-fn-ble_lib_vim_arpeggio_sh_bind">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
 # hook:keymap_vi_load after source of "vim-arpeggio.sh"

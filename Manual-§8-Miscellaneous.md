@@ -146,13 +146,13 @@ bleopt_openat_base=30
 
 This setting needs to be set before `ble.sh` is loaded.
 Therefore the value should be assigned directly to the shell variable `bleopt_openat_base` instead of using `bleopt` command.
-This setting specifies the starting number of the file descriptors which `ble.sh` internally uses.
+This setting specifies the starting number of the file descriptors which `ble.sh` internally uses in Bash 4.0 or lower.
 The value of this setting is used as the number for the first file descriptor of internal use,
 and the next value is used for the second file descriptor, and so on.
 When you want to use the default value 30 and succeeding number 31, 32, etc. for other purposes,
-please set to this settings another value which does not collide with file descriptors of other purposes.
+please set to this settings another value which does not conflict with file descriptors of other purposes.
 
-### 8.3.8 Bleopt `syntax_debug` (空/非空)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
+### 8.3.8 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
 
 ```bash
 # default

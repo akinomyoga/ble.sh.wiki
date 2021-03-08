@@ -92,6 +92,7 @@ function sub:update-heading-link {
     ' | sort | gawk '
       {
         sub(/`bleopt-/, "`bleopt ");
+        sub(/`face-/, "`bleopt ");
         if (/説明書/) {
           print > "index-ja.md";
         } else {

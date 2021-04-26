@@ -567,7 +567,13 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 Bleopt `keymap_vi_?map_cursor` (Empty/Integer) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+### 6.3.1 Setting `ble-bind -m vi_?map --cursor VALUE` (Empty/Integer) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+
+These options control the cursor shapes for the corresponding modes.
+The value has the same meaning with the bleopt variable `term_cursor_external`.
+
+**The options `keymap_vi_?map_cursor` have been taken over by the setting `ble-bind -m KEYMAP --cursor CODE`.
+Please also check [`ble-bind`](Manual-§3-Key-Binding#user-content-fn-ble-bind).**
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -576,6 +582,13 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 # hook:keymap_vi_load
 
 # default
+ble-bind -m vi_cmap --cursor ''
+ble-bind -m vi_imap --cursor ''
+ble-bind -m vi_nmap --cursor ''
+ble-bind -m vi_omap --cursor ''
+ble-bind -m vi_smap --cursor ''
+ble-bind -m vi_xmap --cursor ''
+# Until ble-0.3
 bleopt keymap_vi_cmap_cursor=
 bleopt keymap_vi_imap_cursor=
 bleopt keymap_vi_nmap_cursor=
@@ -584,16 +597,13 @@ bleopt keymap_vi_smap_cursor=
 bleopt keymap_vi_xmap_cursor=
 
 # Example
-bleopt keymap_vi_cmap_cursor=0
-bleopt keymap_vi_imap_cursor=5
-bleopt keymap_vi_nmap_cursor=2
-bleopt keymap_vi_omap_cursor=4
-bleopt keymap_vi_smap_cursor=2
-bleopt keymap_vi_xmap_cursor=2
+ble-bind -m vi_cmap --cursor 0
+ble-bind -m vi_imap --cursor 5
+ble-bind -m vi_nmap --cursor 2
+ble-bind -m vi_omap --cursor 4
+ble-bind -m vi_smap --cursor 2
+ble-bind -m vi_xmap --cursor 2
 ```
-
-These options control the cursor shapes for the corresponding modes.
-The value has the same meaning with the bleopt variable `term_cursor_external`.
 
 ### 6.3.2 Bleopt `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 

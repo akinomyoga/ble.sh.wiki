@@ -329,7 +329,18 @@ This makes the character sequence `KSPECS` be decoded to a key `KSPEC`.
 ble-bind -k 'ESC O A' up
 ```
 
-### 3.4.9 Show current bindings
+### 3.4.9 Set the cursor state for the keymap
+
+This provides the configuration of the cursor state (shape and blinking state) used when the keymap is active.
+
+```bash
+ble-bind -m KEYMAP --cursor CODE
+```
+
+`CODE` is a <kbd>DECSCUSR</kbd> code.
+An empty value means that the cursor shape is inherited from the caller keymap.
+
+### 3.4.10 Show current bindings
 
 ```bash
 ble-bind [-m KEYMAP]... -P        # ble-0.3 and later
@@ -342,7 +353,7 @@ ble-bind -d   # ble-0.2 and before
 This prints the list of bindings currently registered to the keymaps specified by `-m KEYMAP`.
 When no `KEYMAP` is specified, it prints the bindings for all the keymaps currently loaded.
 
-### 3.4.10 Dump current bindings with the internal format
+### 3.4.11 Dump current bindings with the internal format
 
 ```bash
 ble-bind [-m KEYMAP]... -D
@@ -353,7 +364,7 @@ When `-D` is used instead of `-P`, it prints the current bindings in the interna
 When keymaps is specified, the data for the keymaps is output.
 When no keymaps is specified, all the data currently loaded is output.
 
-### 3.4.11 List available widgets
+### 3.4.12 List available widgets
 
 ```bash
 ble-bind -L

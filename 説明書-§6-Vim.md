@@ -566,7 +566,13 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # ble/array#push _ble_keymap_vi_load_hook my/vim-load-hook
 ```
 
-### 6.3.1 設定変数 `keymap_vi_?map_cursor` (空/整数) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+### 6.3.1 設定 `ble-bind -m vi_?map --cursor VALUE` (空/整数) (v0.2)<sup><a id="bleopt-keymap_vi_cmap_cursor" href="#user-content-bleopt-keymap_vi_cmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_imap_cursor" href="#user-content-bleopt-keymap_vi_imap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_nmap_cursor" href="#user-content-bleopt-keymap_vi_nmap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_omap_cursor" href="#user-content-bleopt-keymap_vi_omap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_smap_cursor" href="#user-content-bleopt-keymap_vi_smap_cursor">†</a></sup><sup><a id="bleopt-keymap_vi_xmap_cursor" href="#user-content-bleopt-keymap_vi_xmap_cursor">†</a></sup>
+
+これらの設定は各モードにおけるカーソルの形状を制御します。
+設定変数 `term_cursor_external` と同様の指定方法です。
+
+**旧設定変数 `keymap_vi_?map_cursor` は `ble-bind -m KEYMAP --cursor CODE` を使用する様に変更されました。
+[`ble-bind`](Manual-§3-Key-Binding#user-content-fn-ble-bind) の関連する記述も御確認下さい。**
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -575,6 +581,13 @@ blehook/eval-after-load keymap_vi my/vim-load-hook
 # hook:keymap_vi_load
 
 # 既定値
+ble-bind -m vi_cmap --cursor ''
+ble-bind -m vi_imap --cursor ''
+ble-bind -m vi_nmap --cursor ''
+ble-bind -m vi_omap --cursor ''
+ble-bind -m vi_smap --cursor ''
+ble-bind -m vi_xmap --cursor ''
+# ble-0.3以前
 bleopt keymap_vi_cmap_cursor=
 bleopt keymap_vi_imap_cursor=
 bleopt keymap_vi_nmap_cursor=
@@ -583,16 +596,13 @@ bleopt keymap_vi_smap_cursor=
 bleopt keymap_vi_xmap_cursor=
 
 # 設定例
-bleopt keymap_vi_cmap_cursor=0
-bleopt keymap_vi_imap_cursor=5
-bleopt keymap_vi_nmap_cursor=2
-bleopt keymap_vi_omap_cursor=4
-bleopt keymap_vi_smap_cursor=2
-bleopt keymap_vi_xmap_cursor=2
+ble-bind -m vi_cmap --cursor 0
+ble-bind -m vi_imap --cursor 5
+ble-bind -m vi_nmap --cursor 2
+ble-bind -m vi_omap --cursor 4
+ble-bind -m vi_smap --cursor 2
+ble-bind -m vi_xmap --cursor 2
 ```
-
-これらの設定変数は各モードにおけるカーソルの形状を制御します。
-設定変数 `term_cursor_external` と同様の指定方法です。
 
 ### 6.3.2  設定変数 `term_vi_?map` (v0.2)<sup><a id="bleopt-term_vi_cmap" href="#user-content-bleopt-term_vi_cmap">†</a></sup><sup><a id="bleopt-term_vi_imap" href="#user-content-bleopt-term_vi_imap">†</a></sup><sup><a id="bleopt-term_vi_nmap" href="#user-content-bleopt-term_vi_nmap">†</a></sup><sup><a id="bleopt-term_vi_omap" href="#user-content-bleopt-term_vi_omap">†</a></sup><sup><a id="bleopt-term_vi_smap" href="#user-content-bleopt-term_vi_smap">†</a></sup><sup><a id="bleopt-term_vi_xmap" href="#user-content-bleopt-term_vi_xmap">†</a></sup>
 

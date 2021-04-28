@@ -43,8 +43,8 @@ The following table shows <i>keyname</i>s for special characters.
 
 <i>keyname</i>s for C0 control characters are summarized in the following table.
 <kbd>HT</kbd> and <kbd>CR</kbd> are treated as aliases of <kbd>TAB</kbd> and <kbd>RET</kbd>, respectively.
-These control characters (originally received as characters) are converted to keys <kbd>C-@</kbd>, <kbd>C-a</kbd>...<kbd>C-z</kbd>, <kbd>C-[</kbd>
-<kbd>C-\\</kbd>, <kbd>C-]</kbd>, <kbd>C-^</kbd>, <kbd>C-_</kbd> during decoding to key sequences, so normally they cannot appear directly in key sequences.
+These control characters (originally received as characters) are converted to keys <kbd>C-@</kbd>, <kbd>C-a</kbd>...<kbd>C-z</kbd>, <kbd>C-[</kbd>,
+<kbd>C-\\</kbd>, <kbd>C-]</kbd>, <kbd>C-^</kbd>, <kbd>C-_</kbd> during decoding to key sequences, so **normally they cannot appear directly in key sequences**.
 
 | <i>keyname</i>                | Char code | <i>keyname</i>  | Char code |
 |:-----------------------------:|:---------:|:---------------:|:---------:|
@@ -134,6 +134,48 @@ These control characters (originally received as characters) are converted to ke
 Key sequence specifier (<i>kspecs</i>) is a string that represents a sequence of key inputs.
 The keyseq specifier contains one or more key specifiers (<i>kspec</i>) separated by spaces.
 For example, the <i>kspecs</i> "<kbd>C-x C-r</kbd>" means the inputs of "Control + `x` followed by Control + `r`".
+
+### 3.1.1 Representation of RET, ESC, TAB, BS, and DEL
+
+As already mentioned, in terminal-to-host communication, control 
+characters are used to represent keys with Control modifier
+(<kbd>C-@</kbd>, <kbd>C-a</kbd>...<kbd>C-z</kbd>, <kbd>C-[</kbd>,
+<kbd>C-\\</kbd>, <kbd>C-]</kbd>, <kbd>C-^</kbd>, <kbd>C-_</kbd>).
+For this reason, the keys in the user keyboard related to control characters are transmitted
+as different keys with the Control modifier.
+When the terminal supports `modifyOtherKeys` mode and it is enabled,
+these keys may be transmitted as the original control character.
+The following table summarizes such keys.
+Note that the actual bytes transmitted may be different depending on your terminal.
+
+| Key                                  | Usually transmitted as         | In `modifyOtherKeys` mode     |
+|:------------------------------------:|:------------------------------:|:-----------------------------:|
+| <kbd>Return</kbd>, <kbd>Enter</kbd>  | <kbd>C-m</kbd>                 | <kbd>RET</kbd>                |
+| <kbd>Tab</kbd>                       | <kbd>C-i</kbd>                 | <kbd>TAB</kbd>                |
+| <kbd>Escape</kbd>                    | <kbd>C-[</kbd>                 | <kbd>ESC</kbd>                |
+| <kbd>Backspace</kbd>, <kbd>DEL</kbd> | <kbd>C-?</kbd>, <kbd>C-h</kbd> | <kbd>BS</kbd>, <kbd>DEL</kbd> |
+
+For these keys, it is recommended to bind widgets to both representations.
+
+```bash
+# Examples
+
+ble-bind -m emacs -f 'C-m' accept-single-line-or-newline
+ble-bind -m emacs -f 'RET' accept-single-line-or-newline
+
+ble-bind -m vi_imap -f 'C-i' 'vi_imap/complete'
+ble-bind -m vi_imap -f 'TAB' 'vi_imap/complete'
+
+ble-bind -m vi_imap -f 'ESC' 'vi_imap/normal-mode'
+ble-bind -m vi_imap -f 'C-[' 'vi_imap/normal-mode'
+
+ble-bind -m emacs -f 'C-?' 'delete-region-or delete-backward-char'
+ble-bind -m emacs -f 'DEL' 'delete-region-or delete-backward-char'
+ble-bind -m emacs -f 'C-h' 'delete-region-or delete-backward-char'
+ble-bind -m emacs -f 'BS'  'delete-region-or delete-backward-char'
+```
+
+For <kbd>Escape</kbd> (<kbd>C-[</kbd>/<kbd>ESC</kbd>), one should also check [§3.5](#user-content-sec-esc-reception).
 
 ## 3.2 Widget (<i>widget</i>)
 
@@ -377,7 +419,7 @@ ble-bind --list-functions   # ble-0.2 and before
 
 This prints the list of the names of the currently available widgets.
 
-## 3.5 Reception and interpretation of `ESC`
+## 3.5 Reception and interpretation of `ESC`<sup><a id="sec-esc-reception" href="#user-content-sec-esc-reception">†</a></sup>
 
 When ble.sh received <kbd>ESC</kbd>,
 the <kbd>ESC</kbd> is regarded as "isolated ESC"

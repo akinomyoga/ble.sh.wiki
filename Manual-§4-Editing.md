@@ -184,6 +184,79 @@ In the non-incremental search mode, the following key bindings are available:
 | <kbd>C-j</kbd>, <kbd>C-RET</kbd>                | `nsearch/accept-line`   | Exit the current search and execute <kbd>RET</kbd>  |
 | <kbd>\_\_default\_\_</kbd>                      | `nsearch/exit-default`  | Exit the current search and do default              |
 
+### 4.10.1 Widget `history-search`<sup><a id="widget-history-search" href="#user-content-widget-history-search">†</a></sup>
+
+```
+SYNOPSIS
+
+  history-search OPTS
+  history-search-backward OPTS
+  history-search-forward OPTS
+  history-substring-search-backward OPTS
+  history-substring-search-forward OPTS
+  history-nsearch-backward OPTS
+  history-nsearch-forward OPTS
+  history-nsearch-backward-again OPTS
+  history-nsearch-forward-again OPTS
+
+OPTS is a colon-separated list of
+
+  backward, forward, substr, input, again, hide-status, immediate-accept
+  action=ACTION, point=POINT, empty=EMPTY
+
+ACTION
+
+  goto, load
+
+POINT
+
+  begin, end, match-begin, match-end
+
+EMPTY
+
+  empty-search, previous-search, hide-status, history-move
+
+```
+
+- `history-search-forward OPTS` is a synonym of `history-search forward:OPTS`
+- `history-search-backward OPTS` is a synonym of `history-search backward:OPTS`
+- `history-substring-search-forward OPTS` is a synonym of `history-search forward:substr:OPTS`
+- `history-substring-search-backward OPTS` is a synonym of `history-search backward:substr:OPTS`
+- `history-nsearch-forward OPTS` is a synonym of `history-search forward:input:OPTS`
+- `history-nsearch-backward OPTS` is a synonym of `history-search backward:input:OPTS`
+- `history-nsearch-forward-again OPTS` is a synonym of `history-search forward:again:OPTS`
+- `history-nsearch-backward-again OPTS` is a synonym of `history-search backward:again:OPTS`
+
+These widgets search a target string from the command history.
+By default, the string before the cursor in the command line is used as the target string.
+The target string may be input by the user using OPTS `input` or `again` (see below).
+By default, the history entries that start from the target string are searched.
+The history entries that contain the target string may be searched using OPTS `substr` (see below).
+
+`OPTS` is a colon-separated list of the following fields:
+
+- `backward` (default) ... Start searching in forward direction, i.e., searching for older history entries.
+- `forward` ... Start searching in forward direction, i.e., searching for newer history entries.
+- `substr` ... Find history entries that contains the target string.
+- `input` ... Prompt the user to input the target string.
+- `again` ... Use the target string previously input by the user.
+- `hide-status` ... Do not show the `nsearch` status of ``(nsearch #N: << !M >>) `NEEDLE'``.
+- `immediate-accept` ... The widget `nsearch/exit`---which is defautly bound to <kbd>C-m</kbd> and <kbd>RET</kbd>---immediately runs the command.
+- `action=ACTION` ... Specify the type of action taken when the search string is matched to a history entry. ACTION is one of the following values:
+  - `goto` (default) ... Go to the history entry.
+  - `load` ... Load the text of the history entry without moving the current history position. This is Bash's default behavior.
+- `point=POINT` ... Specify the cursor position after the action. POINT is one of the following values:
+  - `begin` ... the beginning of the command line
+  - `end` ... the end of the command line
+  - `match-begin` ... the beginning of the matched part
+  - `match-end` (default) ... the end of the matched part
+- `empty=EMPTY` ... Specify the special treatment on the empty command search.
+  - `empty-search` (default) ... Start `nsearch` with an empty string.
+  - `hide-status` ... Start `nsearch` with an empty string but do not show the nsearch status.
+  - `previous-search` ... Start `nsearch` with the previous search string.
+  - `history-move` ... Go to the previous/next history entry without starting the `nsearch`.
+    The cursor position is set to the beginning of the command line to keep the string before the cursor empty.
+
 ## 4.11 Insert words in history (`lastarg`)
 
 | Key combination                        | Widget                 | Description                                           |
@@ -223,7 +296,7 @@ This escape sequence is processed by calling the shell function `ble/prompt/back
 ```bash
 # Example: User-defined sequence "hello"
 function ble/prompt/backslash:hello {
-  ble/prompt/process-prompt-string "Hello, ${1:-world}!"  
+  ble/prompt/process-prompt-string "Hello, ${1:-world}!"
 }
 PS1='[\q{hello $USER}]\$ '
 ```

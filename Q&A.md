@@ -225,5 +225,17 @@ See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-6
 
 See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
 
+## Q19. How to run command by single RET in nsearch mode?
+
+You can specify `immediate-accept` option to the nsearch widget.
+For example, when you configure <kbd>up</kbd> and <kbd>down</kbd> for nsearch,
+
+```bash
+ble-bind -f up 'history-search-backward immediate-accept'
+ble-bind -f down 'history-search-forward immediate-accept'
+```
+
+Links: [comment](https://github.com/akinomyoga/ble.sh/issues/80#issuecomment-826129833)
+
 ---
 [ [[日本語|質問と回答]] | **English** ]

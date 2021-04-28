@@ -207,7 +207,7 @@ Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339
 
 ## Q14. How to cancel menu-complete?
 
-Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/34)
 
 ## Q15. How to hide the mode line in Vim editing mode
 

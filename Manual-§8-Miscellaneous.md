@@ -16,13 +16,24 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 This variable contains the version string of the currently loaded `ble.sh`.
 
-### 8.1.2 Shell variable `BLE_VERSINFO`<sup><a id="shvar-BLE_VERSINFO" href="#user-content-shvar-BLE_VERSINFO">†</a></sup>
+### 8.1.2 Shell variable `BLE_VERSINFO` (Array)<sup><a id="shvar-BLE_VERSINFO" href="#user-content-shvar-BLE_VERSINFO">†</a></sup>
 
 This array contains the version information of the currently loaded `ble.sh`
 The major version, minor version and patch level are contained from `${BLE_VERSINFO[0]}` to `${BLE_VERSINFO[2]}`.
 `${BLE_VERSINFO[3]}` contains the commit ID of git.
 `${BLE_VERSINFO[4]}` contains the release status such as `devel`, `alpha`, `beta` or `release`.
 `${BLE_VERSINFO[5]}` always contains the value `noarch`, i.e., `ble.sh` does not depend on a specific system.
+
+### 8.1.3 Shell variable `BLE_ONLOAD` (Array)<sup><a id="shvar-BLE_ONLOAD" href="#user-content-shvar-BLE_ONLOAD">†</a></sup>
+
+To this array, other Bash plugins can specify initialization codes to be executed on the loading of `ble.sh`.
+This is useful when the Bash plugin does not know whether `ble.sh` will be loaded later or not, and want to do additional initialization when `ble.sh` is loaded.
+
+### 8.1.4 Shell variable `BLE_ATTACHED`<sup><a id="shvar-BLE_ATTACHED" href="#user-content-shvar-BLE_ATTACHED">†</a></sup>
+
+This variable indicates the attached state of `ble.sh`.
+When `ble.sh` is attched, this variable contains a non-empty string.
+When `ble.sh` is not attached, this variable contains an empty string.
 
 ## 8.2 `ble.sh` functions
 

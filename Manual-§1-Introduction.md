@@ -177,6 +177,8 @@ blehook
 | `ERR`        | N/A      | Called after a command is executed if the command failed                                                                  |
 | `CHPWD`      | N/A      | Called after a command is executed if the current directory has been changed                                              |
 | `EXIT`       | N/A      | Called before Bash exits                                                                                                  |
+| `ATTACH`     | N/A      | Before `ble.sh` attaches                                                                                                  |
+| `DETACH`     | N/A      | After `ble.sh` detached                                                                                                   |
 
 ## 1.3 Basic settings
 

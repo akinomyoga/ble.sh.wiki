@@ -33,6 +33,7 @@ This replaces the default line editor of Bash, GNU Readline, to provide various 
 The `ble.sh` is available from [the repository on GitHub](https://github.com/akinomyoga/ble.sh)
 under [3-Clause BSD License](https://github.com/akinomyoga/ble.sh/blob/master/LICENSE.md).
 In the following description, please replace `$HOME/.local/share/blesh` with the directory path you like to install the blesh.
+You can also install `ble.sh` from [AUR](Manual-A1-Installation#user-content-AUR) in Arch Linux.
 
 **Option 1: When you do not have GitHub account, or have not registered SSH public keys**
 

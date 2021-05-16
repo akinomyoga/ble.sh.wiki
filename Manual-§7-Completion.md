@@ -309,7 +309,7 @@ the part of the directory name `dir/` is omitted by default.
 When this Readline setting is turned on,
 the directory name of filename completions are not omitted.
 
-## 7.2 Menu completion (`menu-complete`)
+## 7.2 Menu completion (`menu-complete`)<sup><a id="sec-dabbrev" href="#user-content-sec-menu-complete">†</a></sup>
 
 When the menu is shown, <kbd>C-i</kbd> or <kbd>TAB</kbd> leads to the menu completion mode.
 The dedicated key bindings (such as <kbd>C-TAB</kbd>, and
@@ -401,7 +401,7 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
-## 7.3 Auto completions (auto-complete) (Bash 4.0+) (v0.3)
+## 7.3 Auto completions (auto-complete) (Bash 4.0+) (v0.3)<sup><a id="sec-dabbrev" href="#user-content-sec-auto-complete">†</a></sup>
 
 In Bash 4.0 and later, auto completion is enabled to suggest a possible completion automatically.
 
@@ -476,7 +476,7 @@ ble-color-setface auto_complete bg=254,fg=238
 
 This face is used to show the suggested strings by auto completion.
 
-## 7.4 Filtering menu (`menu-filter`) (Bash 4.0+) (v0.3)
+## 7.4 Filtering menu (`menu-filter`) (Bash 4.0+) (v0.3)<sup><a id="sec-dabbrev" href="#user-content-sec-menu-filter">†</a></sup>
 
 In Bash 4.0 and later, menu filter is enabled.
 When the menu is shown,
@@ -512,7 +512,7 @@ ble-color-setface menu_filter_input fg=16,bg=229
 This face is used to show a range of the input text which is used for menu filtering.
 
 
-## 7.5 Static abbreviation expansion (`sabbrev`)
+## 7.5 Static abbreviation expansion (`sabbrev`)<sup><a id="sec-sabbrev" href="#user-content-sec-sabbrev">†</a></sup>
 
 | Key combination                                                     | Widget           | Description                |
 |:-------------------------------------------------------------------:|:-----------------|:---------------------------|
@@ -550,7 +550,7 @@ ble-sabbrev L='| less'
 ble-sabbrev '\date'='date +%F'
 ```
 
-## 7.6 Dynamic abbreviation expansion (`dabbrev`)
+## 7.6 Dynamic abbreviation expansion (`dabbrev`)<sup><a id="sec-dabbrev" href="#user-content-sec-dabbrev">†</a></sup>
 
 The dabbrev expansion searches a completion that matches with the current word as a prefix
 from the words in history separated by spaces or the characters in `COMP_WORDBREAKS`.

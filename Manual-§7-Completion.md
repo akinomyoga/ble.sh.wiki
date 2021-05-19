@@ -309,7 +309,7 @@ the part of the directory name `dir/` is omitted by default.
 When this Readline setting is turned on,
 the directory name of filename completions are not omitted.
 
-## 7.2 Menu completion (`menu-complete`)<sup><a id="sec-dabbrev" href="#user-content-sec-menu-complete">†</a></sup>
+## 7.2 Menu completion (`menu-complete`)<sup><a id="sec-menu-complete" href="#user-content-sec-menu-complete">†</a></sup>
 
 When the menu is shown, <kbd>C-i</kbd> or <kbd>TAB</kbd> leads to the menu completion mode.
 The dedicated key bindings (such as <kbd>C-TAB</kbd>, and
@@ -401,7 +401,7 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
-## 7.3 Auto completions (auto-complete) (Bash 4.0+) (v0.3)<sup><a id="sec-dabbrev" href="#user-content-sec-auto-complete">†</a></sup>
+## 7.3 Auto completions (auto-complete) (Bash 4.0+) (v0.3)<sup><a id="sec-auto-complete" href="#user-content-sec-auto-complete">†</a></sup>
 
 In Bash 4.0 and later, auto completion is enabled to suggest a possible completion automatically.
 
@@ -476,7 +476,7 @@ ble-color-setface auto_complete bg=254,fg=238
 
 This face is used to show the suggested strings by auto completion.
 
-## 7.4 Filtering menu (`menu-filter`) (Bash 4.0+) (v0.3)<sup><a id="sec-dabbrev" href="#user-content-sec-menu-filter">†</a></sup>
+## 7.4 Filtering menu (`menu-filter`) (Bash 4.0+) (v0.3)<sup><a id="sec-menu-filter" href="#user-content-sec-menu-filter">†</a></sup>
 
 In Bash 4.0 and later, menu filter is enabled.
 When the menu is shown,

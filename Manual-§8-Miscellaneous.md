@@ -108,6 +108,10 @@ This value is used to detect that the user inputs <kbd>C-d</kbd> in Bash 3.
 # default
 bleopt internal_suppress_bash_output=1  # ble-0.3 and later
 bleopt suppress_bash_output=1           # ble-0.2 and before
+
+# bashrc
+source ble.sh -o internal_suppress_bash_output=1   # ble-0.4 and later
+source ble.sh --debug-bash-output                  # ble-0.4 and later (disable)
 ```
 
 When a non-empty value is specified to this option, the standard output and standard error from Bash is not output to the terminal.
@@ -153,9 +157,12 @@ This option is used for the polling for the background execution when there is n
 ```bash
 # default
 bleopt_openat_base=30
+
+# bashrc
+source ble.sh -o openat_base=50   # ble-0.4 and later
 ```
 
-This setting needs to be set before `ble.sh` is loaded.
+This setting needs to be set before `ble.sh` is loaded or specified in the source options.
 Therefore the value should be assigned directly to the shell variable `bleopt_openat_base` instead of using `bleopt` command.
 This setting specifies the starting number of the file descriptors which `ble.sh` internally uses in Bash 4.0 or lower.
 The value of this setting is used as the number for the first file descriptor of internal use,

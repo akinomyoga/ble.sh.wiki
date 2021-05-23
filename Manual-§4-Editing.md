@@ -411,11 +411,15 @@ When the evaluated value is empty, the status line is disabled.
 
 ```bash
 # default
-bleopt prompt_status_align=left
+bleopt prompt_status_align=$'justify=\r'
 ```
 
 This option specifies the position of the content of the status line.
-The values `left`, `right`, and `center` can be specified.
+The values `left`, `right`, `center`, or `justify=CHAR` can be specified.
+When `justify=CHAR` (where `CHAR` is a user-specified character) is set,
+the expanded results are split by the character `CHAR`
+and arranged to fill the line just like the text justification.
+
 
 ### 4.12.11 Face `prompt_status_line`<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
 

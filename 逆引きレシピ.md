@@ -140,7 +140,7 @@ function blerc/prompt/git/describe-head {
 }
 
 function ble/prompt/backslash:X {
-  local "${_blerc_prompt_git_vars[@]}"
+  local "${_blerc_prompt_git_vars[@]/%/=}"
   if blerc/prompt/git/initialize; then
     local sgr=$'\e[1m' sgr0=$'\e[m'
     local name=$sgr${git_base##*?/}$sgr0

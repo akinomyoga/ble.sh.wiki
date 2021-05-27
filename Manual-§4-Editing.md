@@ -425,7 +425,7 @@ and arranged to fill the line just like the text justification.
 
 ```bash
 # default
-ble-color-setface prompt_status_line fg=231,bg=240
+ble-face prompt_status_line='fg=231,bg=240'
 ```
 
 This face specifies the background face of the status line.

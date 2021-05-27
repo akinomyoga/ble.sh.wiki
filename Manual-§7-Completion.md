@@ -471,7 +471,7 @@ The string is evaluated as an arithmetic expression to give the delay in millise
 
 ```bash
 # default
-ble-color-setface auto_complete bg=254,fg=238
+ble-face auto_complete='bg=254,fg=238'
 ```
 
 This face is used to show the suggested strings by auto completion.
@@ -497,7 +497,7 @@ When this setting has the empty value, menu filtering is disabled.
 
 ```bash
 # default
-ble-color-setface menu_filter_fixed bold
+ble-face menu_filter_fixed=bold
 ```
 
 This face is used to show a fixed part of menu filtering.
@@ -506,7 +506,7 @@ This face is used to show a fixed part of menu filtering.
 
 ```bash
 # default
-ble-color-setface menu_filter_input fg=16,bg=229
+ble-face menu_filter_input='fg=16,bg=229'
 ```
 
 This face is used to show a range of the input text which is used for menu filtering.

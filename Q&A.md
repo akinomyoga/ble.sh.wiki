@@ -12,7 +12,7 @@ Links: [O](https://github.com/trapd00r/zsh-syntax-highlighting-filetypes),
 ## Q2. Can I use SGR parameters to configure faces?
 ```bash
 # blerc
-ble-color-setface filename_directory sgrspec:'1;34'
+ble-face filename_directory=sgrspec:'1;34'
 ```
 Links: [R](https://github.com/akinomyoga/ble.sh/issues/19)
 
@@ -93,19 +93,19 @@ Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
 # blerc
 
 # Example 1
-ble-color-setface auto_complete fg=242,bg=235
+ble-face auto_complete='fg=242,bg=235'
 
 # Example 2
-ble-color-setface auto_complete fg=white,bg=69
+ble-face auto_complete='fg=white,bg=69'
 
 # Example 3
-ble-color-setface auto_complete fg=240,underline,italic
+ble-face auto_complete='fg=240,underline,italic'
 
 # Example 4
-ble-color-setface auto_complete fg=gray
+ble-face auto_complete='fg=gray'
 
 # Example 5
-ble-color-setface auto_complete fg=242,italic
+ble-face auto_complete='fg=242,italic'
 ```
 Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh),
 [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305),

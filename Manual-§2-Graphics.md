@@ -214,7 +214,16 @@ The face for the quotation marks.
 ble-face syntax_quotation='fg=green,bold'
 ```
 
-### 2.2.12 Face `syntax_expr`<sup><a id="face-syntax_expr" href="#user-content-face-syntax_expr">†</a></sup>
+### 2.2.12 Face `syntax_escape`<sup><a id="face-syntax_escape" href="#user-content-face-syntax_escape">†</a></sup>
+
+The face for the escape of the form `\?`.
+
+```bash
+# default
+ble-face syntax_escape='fg=magenta'
+```
+
+### 2.2.13 Face `syntax_expr`<sup><a id="face-syntax_expr" href="#user-content-face-syntax_expr">†</a></sup>
 
 The face for the arithmetic expressions.
 
@@ -223,7 +232,7 @@ The face for the arithmetic expressions.
 ble-face syntax_expr='fg=26'
 ```
 
-### 2.2.13 Face `syntax_error`<sup><a id="face-syntax_error" href="#user-content-face-syntax_error">†</a></sup>
+### 2.2.14 Face `syntax_error`<sup><a id="face-syntax_error" href="#user-content-face-syntax_error">†</a></sup>
 
 The face for the syntax errors.
 
@@ -232,7 +241,7 @@ The face for the syntax errors.
 ble-face syntax_error='bg=203,fg=231'
 ```
 
-### 2.2.14 Face `syntax_varname`<sup><a id="face-syntax_varname" href="#user-content-face-syntax_varname">†</a></sup>
+### 2.2.15 Face `syntax_varname`<sup><a id="face-syntax_varname" href="#user-content-face-syntax_varname">†</a></sup>
 
 The face for the variable names.
 
@@ -241,7 +250,7 @@ The face for the variable names.
 ble-face syntax_varname='fg=202'
 ```
 
-### 2.2.15 Face `syntax_delimiter`<sup><a id="face-syntax_delimiter" href="#user-content-face-syntax_delimiter">†</a></sup>
+### 2.2.16 Face `syntax_delimiter`<sup><a id="face-syntax_delimiter" href="#user-content-face-syntax_delimiter">†</a></sup>
 
 The face for the delimiters such as `;`, `&`, pipes and redirections.
 
@@ -250,7 +259,7 @@ The face for the delimiters such as `;`, `&`, pipes and redirections.
 ble-face syntax_delimiter=bold
 ```
 
-### 2.2.16 Face `syntax_param_expansion`<sup><a id="face-syntax_param_expansion" href="#user-content-face-syntax_param_expansion">†</a></sup>
+### 2.2.17 Face `syntax_param_expansion`<sup><a id="face-syntax_param_expansion" href="#user-content-face-syntax_param_expansion">†</a></sup>
 
 The face for the parameter expansions.
 
@@ -259,7 +268,7 @@ The face for the parameter expansions.
 ble-face syntax_param_expansion='fg=purple'
 ```
 
-### 2.2.17 Face `syntax_history_expansion`<sup><a id="face-syntax_history_expansion" href="#user-content-face-syntax_history_expansion">†</a></sup>
+### 2.2.18 Face `syntax_history_expansion`<sup><a id="face-syntax_history_expansion" href="#user-content-face-syntax_history_expansion">†</a></sup>
 
 The face for the history expansions.
 
@@ -268,7 +277,7 @@ The face for the history expansions.
 ble-face syntax_history_expansion='bg=94,fg=231'
 ```
 
-### 2.2.18 Face `syntax_function_name`<sup><a id="face-syntax_function_name" href="#user-content-face-syntax_function_name">†</a></sup>
+### 2.2.19 Face `syntax_function_name`<sup><a id="face-syntax_function_name" href="#user-content-face-syntax_function_name">†</a></sup>
 
 The face for the function names in the function definition.
 
@@ -277,7 +286,7 @@ The face for the function names in the function definition.
 ble-face syntax_function_name='fg=92,bold'
 ```
 
-### 2.2.19 Face `syntax_comment`<sup><a id="face-syntax_comment" href="#user-content-face-syntax_comment">†</a></sup>
+### 2.2.20 Face `syntax_comment`<sup><a id="face-syntax_comment" href="#user-content-face-syntax_comment">†</a></sup>
 
 The face for the comments.
 
@@ -286,7 +295,7 @@ The face for the comments.
 ble-face syntax_comment='fg=242'
 ```
 
-### 2.2.20 Face `syntax_glob` (v0.2)<sup><a id="face-syntax_glob" href="#user-content-face-syntax_glob">†</a></sup>
+### 2.2.21 Face `syntax_glob` (v0.2)<sup><a id="face-syntax_glob" href="#user-content-face-syntax_glob">†</a></sup>
 
 The face for the operators in glob patterns.
 
@@ -295,7 +304,7 @@ The face for the operators in glob patterns.
 ble-face syntax_glob='fg=198,bold'
 ```
 
-### 2.2.21 Face `syntax_brace` (v0.2)<sup><a id="face-syntax_brace" href="#user-content-face-syntax_brace">†</a></sup>
+### 2.2.22 Face `syntax_brace` (v0.2)<sup><a id="face-syntax_brace" href="#user-content-face-syntax_brace">†</a></sup>
 
 The face for the brace expansions.
 
@@ -304,7 +313,7 @@ The face for the brace expansions.
 ble-face syntax_brace='fg=37,bold'
 ```
 
-### 2.2.22 Face `syntax_tilde` (v0.2)<sup><a id="face-syntax_tilde" href="#user-content-face-syntax_tilde">†</a></sup>
+### 2.2.23 Face `syntax_tilde` (v0.2)<sup><a id="face-syntax_tilde" href="#user-content-face-syntax_tilde">†</a></sup>
 
 The face for the tilde expansions.
 
@@ -313,7 +322,7 @@ The face for the tilde expansions.
 ble-face syntax_tilde='fg=navy,bold'
 ```
 
-### 2.2.23 Face `syntax_document` (v0.2)<sup><a id="face-syntax_document" href="#user-content-face-syntax_document">†</a></sup>
+### 2.2.24 Face `syntax_document` (v0.2)<sup><a id="face-syntax_document" href="#user-content-face-syntax_document">†</a></sup>
 
 The face for the contents of the here documents.
 
@@ -322,7 +331,7 @@ The face for the contents of the here documents.
 ble-face syntax_document='fg=94'
 ```
 
-### 2.2.24 Face `syntax_document_begin` (v0.2)<sup><a id="face-syntax_document_begin" href="#user-content-face-syntax_document_begin">†</a></sup>
+### 2.2.25 Face `syntax_document_begin` (v0.2)<sup><a id="face-syntax_document_begin" href="#user-content-face-syntax_document_begin">†</a></sup>
 
 The face for the ending words of the here documents.
 
@@ -331,7 +340,7 @@ The face for the ending words of the here documents.
 ble-face syntax_document_begin='fg=94,bold'
 ```
 
-### 2.2.25 Face `command_builtin_dot`<sup><a id="face-command_builtin_dot" href="#user-content-face-command_builtin_dot">†</a></sup>
+### 2.2.26 Face `command_builtin_dot`<sup><a id="face-command_builtin_dot" href="#user-content-face-command_builtin_dot">†</a></sup>
 
 The face for the builtin command `.` (dot) in command highlighting.
 
@@ -340,7 +349,7 @@ The face for the builtin command `.` (dot) in command highlighting.
 ble-face command_builtin_dot='fg=red,bold'
 ```
 
-### 2.2.26 Face `command_builtin`<sup><a id="face-command_builtin" href="#user-content-face-command_builtin">†</a></sup>
+### 2.2.27 Face `command_builtin`<sup><a id="face-command_builtin" href="#user-content-face-command_builtin">†</a></sup>
 
 The face for the other builtin commands in command highlighting.
 
@@ -349,7 +358,7 @@ The face for the other builtin commands in command highlighting.
 ble-face command_builtin='fg=red'
 ```
 
-### 2.2.27 Face `command_alias`<sup><a id="face-command_alias" href="#user-content-face-command_alias">†</a></sup>
+### 2.2.28 Face `command_alias`<sup><a id="face-command_alias" href="#user-content-face-command_alias">†</a></sup>
 
 The face for the aliases in command highlighting.
 
@@ -358,7 +367,7 @@ The face for the aliases in command highlighting.
 ble-face command_alias='fg=teal'
 ```
 
-### 2.2.28 Face `command_function`<sup><a id="face-command_function" href="#user-content-face-command_function">†</a></sup>
+### 2.2.29 Face `command_function`<sup><a id="face-command_function" href="#user-content-face-command_function">†</a></sup>
 
 The face for the function names in command highlighting.
 
@@ -367,7 +376,7 @@ The face for the function names in command highlighting.
 ble-face command_function='fg=92'
 ```
 
-### 2.2.29 Face `command_file`<sup><a id="face-command_file" href="#user-content-face-command_file">†</a></sup>
+### 2.2.30 Face `command_file`<sup><a id="face-command_file" href="#user-content-face-command_file">†</a></sup>
 
 The face for the file commands in command highlighting.
 
@@ -376,7 +385,7 @@ The face for the file commands in command highlighting.
 ble-face command_file='fg=green'
 ```
 
-### 2.2.30 Face `command_keyword`<sup><a id="face-command_keyword" href="#user-content-face-command_keyword">†</a></sup>
+### 2.2.31 Face `command_keyword`<sup><a id="face-command_keyword" href="#user-content-face-command_keyword">†</a></sup>
 
 The face for the keywords in command highlighting.
 
@@ -385,7 +394,7 @@ The face for the keywords in command highlighting.
 ble-face command_keyword='fg=blue'
 ```
 
-### 2.2.31 Face `command_jobs`<sup><a id="face-command_jobs" href="#user-content-face-command_jobs">†</a></sup>
+### 2.2.32 Face `command_jobs`<sup><a id="face-command_jobs" href="#user-content-face-command_jobs">†</a></sup>
 
 The face for the job specs in command highlighting.
 
@@ -394,7 +403,7 @@ The face for the job specs in command highlighting.
 ble-face command_jobs='fg=red'
 ```
 
-### 2.2.32 Face `command_directory`<sup><a id="face-command_directory" href="#user-content-face-command_directory">†</a></sup>
+### 2.2.33 Face `command_directory`<sup><a id="face-command_directory" href="#user-content-face-command_directory">†</a></sup>
 
 The face for the directory names in command highlighting.
 
@@ -403,7 +412,7 @@ The face for the directory names in command highlighting.
 ble-face command_directory='fg=26,underline'
 ```
 
-### 2.2.33 Face `filename_directory`<sup><a id="face-filename_directory" href="#user-content-face-filename_directory">†</a></sup>
+### 2.2.34 Face `filename_directory`<sup><a id="face-filename_directory" href="#user-content-face-filename_directory">†</a></sup>
 
 The face for the directory names in filename highlighting.
 
@@ -412,7 +421,7 @@ The face for the directory names in filename highlighting.
 ble-face filename_directory='underline,fg=26'
 ```
 
-### 2.2.34 Face `filename_directory_sticky` (v0.3)<sup><a id="face-filename_directory_sticky" href="#user-content-face-filename_directory_sticky">†</a></sup>
+### 2.2.35 Face `filename_directory_sticky` (v0.3)<sup><a id="face-filename_directory_sticky" href="#user-content-face-filename_directory_sticky">†</a></sup>
 
 The face for the directory with sticky bits in filename highlighting.
 
@@ -421,7 +430,7 @@ The face for the directory with sticky bits in filename highlighting.
 ble-face filename_directory_sticky='underline,fg=white,bg=26'
 ```
 
-### 2.2.35 Face `filename_link`<sup><a id="face-filename_link" href="#user-content-face-filename_link">†</a></sup>
+### 2.2.36 Face `filename_link`<sup><a id="face-filename_link" href="#user-content-face-filename_link">†</a></sup>
 
 The face for the symbolic links in filename highlighting.
 
@@ -430,7 +439,7 @@ The face for the symbolic links in filename highlighting.
 ble-face filename_link='underline,fg=teal'
 ```
 
-### 2.2.36 Face `filename_orphan` (v0.3)<sup><a id="face-filename_orphan" href="#user-content-face-filename_orphan">†</a></sup>
+### 2.2.37 Face `filename_orphan` (v0.3)<sup><a id="face-filename_orphan" href="#user-content-face-filename_orphan">†</a></sup>
 
 The face for the dangling symbolic links in filename highlighting.
 
@@ -439,7 +448,7 @@ The face for the dangling symbolic links in filename highlighting.
 ble-face filename_orphan='underline,fg=teal,bg=224'
 ```
 
-### 2.2.37 Face `filename_setuid` (v0.3)<sup><a id="face-filename_setuid" href="#user-content-face-filename_setuid">†</a></sup>
+### 2.2.38 Face `filename_setuid` (v0.3)<sup><a id="face-filename_setuid" href="#user-content-face-filename_setuid">†</a></sup>
 
 The face for the files with the `setuid` bit in filename highlighting.
 
@@ -448,7 +457,7 @@ The face for the files with the `setuid` bit in filename highlighting.
 ble-face filename_setuid='underline,fg=black,bg=220'
 ```
 
-### 2.2.38 Face `filename_setgid` (v0.3)<sup><a id="face-filename_setgid" href="#user-content-face-filename_setgid">†</a></sup>
+### 2.2.39 Face `filename_setgid` (v0.3)<sup><a id="face-filename_setgid" href="#user-content-face-filename_setgid">†</a></sup>
 
 The face for the files with the `segid` bit in filename highlighting.
 
@@ -457,7 +466,7 @@ The face for the files with the `segid` bit in filename highlighting.
 ble-face filename_setgid='underline,fg=black,bg=191'
 ```
 
-### 2.2.39 Face `filename_executable`<sup><a id="face-filename_executable" href="#user-content-face-filename_executable">†</a></sup>
+### 2.2.40 Face `filename_executable`<sup><a id="face-filename_executable" href="#user-content-face-filename_executable">†</a></sup>
 
 The face for the executable files in filename highlighting
 
@@ -466,7 +475,7 @@ The face for the executable files in filename highlighting
 ble-face filename_executable='underline,fg=green'
 ```
 
-### 2.2.40 Face `filename_other`<sup><a id="face-filename_other" href="#user-content-face-filename_other">†</a></sup>
+### 2.2.41 Face `filename_other`<sup><a id="face-filename_other" href="#user-content-face-filename_other">†</a></sup>
 
 The default face for the files in filename highlighting.
 
@@ -475,7 +484,7 @@ The default face for the files in filename highlighting.
 ble-face filename_other=underline
 ```
 
-### 2.2.41 Face `filename_socket` (v0.2)<sup><a id="face-filename_socket" href="#user-content-face-filename_socket">†</a></sup>
+### 2.2.42 Face `filename_socket` (v0.2)<sup><a id="face-filename_socket" href="#user-content-face-filename_socket">†</a></sup>
 
 The face for the sockets in filename highlighting.
 
@@ -484,7 +493,7 @@ The face for the sockets in filename highlighting.
 ble-face filename_socket='underline,fg=cyan,bg=black'
 ```
 
-### 2.2.42 Face `filename_pipe` (v0.2)<sup><a id="face-filename_pipe" href="#user-content-face-filename_pipe">†</a></sup>
+### 2.2.43 Face `filename_pipe` (v0.2)<sup><a id="face-filename_pipe" href="#user-content-face-filename_pipe">†</a></sup>
 
 The face for the named pipes in filename highlighting.
 
@@ -493,7 +502,7 @@ The face for the named pipes in filename highlighting.
 ble-face filename_pipe='underline,fg=lime,bg=black'
 ```
 
-### 2.2.43 Face `filename_character` (v0.2)<sup><a id="face-filename_character" href="#user-content-face-filename_character">†</a></sup>
+### 2.2.44 Face `filename_character` (v0.2)<sup><a id="face-filename_character" href="#user-content-face-filename_character">†</a></sup>
 
 The face for the character devices in filename highlighting.
 
@@ -502,7 +511,7 @@ The face for the character devices in filename highlighting.
 ble-face filename_character='underline,fg=white,bg=black'
 ```
 
-### 2.2.44 Face `filename_block` (v0.2)<sup><a id="face-filename_block" href="#user-content-face-filename_block">†</a></sup>
+### 2.2.45 Face `filename_block` (v0.2)<sup><a id="face-filename_block" href="#user-content-face-filename_block">†</a></sup>
 
 The face for the block devices in filename highlighting.
 
@@ -511,7 +520,7 @@ The face for the block devices in filename highlighting.
 ble-face filename_block='underline,fg=yellow,bg=black'
 ```
 
-### 2.2.45 Face `filename_warning` (v0.2)<sup><a id="face-filename_warning" href="#user-content-face-filename_warning">†</a></sup>
+### 2.2.46 Face `filename_warning` (v0.2)<sup><a id="face-filename_warning" href="#user-content-face-filename_warning">†</a></sup>
 
 The face for the filenames with warnings in filename highlighting.
 
@@ -520,7 +529,7 @@ The face for the filenames with warnings in filename highlighting.
 ble-face filename_warning='underline,fg=red'
 ```
 
-### 2.2.46 Face `filename_url` (v0.4)<sup><a id="face-filename_url" href="#user-content-face-filename_url">†</a></sup>
+### 2.2.47 Face `filename_url` (v0.4)<sup><a id="face-filename_url" href="#user-content-face-filename_url">†</a></sup>
 
 The face for the URLs in filename highlighting.
 
@@ -529,7 +538,7 @@ The face for the URLs in filename highlighting.
 ble-face filename_url='underline,fg=blue'
 ```
 
-### 2.2.47 Face `filename_ls_colors` (v0.3)<sup><a id="face-filename_ls_colors" href="#user-content-face-filename_ls_colors">†</a></sup>
+### 2.2.48 Face `filename_ls_colors` (v0.3)<sup><a id="face-filename_ls_colors" href="#user-content-face-filename_ls_colors">†</a></sup>
 
 The additional graphic attributes for the bleopt variable `filename_ls_colors` in filename highlighting.
 
@@ -538,7 +547,7 @@ The additional graphic attributes for the bleopt variable `filename_ls_colors` i
 ble-face filename_ls_colors=underline
 ```
 
-### 2.2.48 Face `varname_unset` (v0.4)<sup><a id="face-varname_unset" href="#user-content-face-varname_unset">†</a></sup>
+### 2.2.49 Face `varname_unset` (v0.4)<sup><a id="face-varname_unset" href="#user-content-face-varname_unset">†</a></sup>
 
 The face for the unset variable names in variable name highlighting.
 
@@ -547,7 +556,7 @@ The face for the unset variable names in variable name highlighting.
 ble-face varname_unset='fg=124'
 ```
 
-### 2.2.49 Face `varname_export` (v0.4)<sup><a id="face-varname_export" href="#user-content-face-varname_export">†</a></sup>
+### 2.2.50 Face `varname_export` (v0.4)<sup><a id="face-varname_export" href="#user-content-face-varname_export">†</a></sup>
 
 The face for the environment variables (with attribute `-x`) in variable name highlighting.
 
@@ -556,7 +565,7 @@ The face for the environment variables (with attribute `-x`) in variable name hi
 ble-face varname_export='fg=200,bold'
 ```
 
-### 2.2.50 Face `varname_array` (v0.4)<sup><a id="face-varname_array" href="#user-content-face-varname_array">†</a></sup>
+### 2.2.51 Face `varname_array` (v0.4)<sup><a id="face-varname_array" href="#user-content-face-varname_array">†</a></sup>
 
 The face for the array names (with attribute `-a`) in variable name highlighting.
 
@@ -564,7 +573,7 @@ The face for the array names (with attribute `-a`) in variable name highlighting
 ble-face varname_array='fg=orange,bold'
 ```
 
-### 2.2.51 Face `varname_hash` (v0.4)<sup><a id="face-varname_hash" href="#user-content-face-varname_hash">†</a></sup>
+### 2.2.52 Face `varname_hash` (v0.4)<sup><a id="face-varname_hash" href="#user-content-face-varname_hash">†</a></sup>
 
 The face for the hash table names (with attribute `-A`) in variable name highlighting.
 
@@ -573,7 +582,7 @@ The face for the hash table names (with attribute `-A`) in variable name highlig
 ble-face varname_hash='fg=70,bold'
 ```
 
-### 2.2.52 Face `varname_number` (v0.4)<sup><a id="face-varname_number" href="#user-content-face-varname_number">†</a></sup>
+### 2.2.53 Face `varname_number` (v0.4)<sup><a id="face-varname_number" href="#user-content-face-varname_number">†</a></sup>
 
 The face for the integer variables (with attribute `-i`) in variable name highlighting.
 
@@ -582,7 +591,7 @@ The face for the integer variables (with attribute `-i`) in variable name highli
 ble-face varname_number='fg=64'
 ```
 
-### 2.2.53 Face `varname_readonly` (v0.4)<sup><a id="face-varname_readonly" href="#user-content-face-varname_readonly">†</a></sup>
+### 2.2.54 Face `varname_readonly` (v0.4)<sup><a id="face-varname_readonly" href="#user-content-face-varname_readonly">†</a></sup>
 
 The face for the readonly variables (with attribute `-r`) in variable name highlighting.
 
@@ -591,7 +600,7 @@ The face for the readonly variables (with attribute `-r`) in variable name highl
 ble-face varname_readonly='fg=200'
 ```
 
-### 2.2.54 Face `varname_transform` (v0.4)<sup><a id="face-varname_transform" href="#user-content-face-varname_transform">†</a></sup>
+### 2.2.55 Face `varname_transform` (v0.4)<sup><a id="face-varname_transform" href="#user-content-face-varname_transform">†</a></sup>
 
 The face for the variables with uppercase attribute (`-u`), lowercase attribute (`-l`) or capitalization attribute (`-c`) in variable name highlighting.
 
@@ -600,7 +609,7 @@ The face for the variables with uppercase attribute (`-u`), lowercase attribute 
 ble-face varname_transform='fg=29,bold'
 ```
 
-### 2.2.55 Face `varname_empty` (v0.4)<sup><a id="face-varname_empty" href="#user-content-face-varname_empty">†</a></sup>
+### 2.2.56 Face `varname_empty` (v0.4)<sup><a id="face-varname_empty" href="#user-content-face-varname_empty">†</a></sup>
 
 The face for the empty variables in variable name highlighting.
 
@@ -609,7 +618,7 @@ The face for the empty variables in variable name highlighting.
 ble-face varname_empty='fg=31'
 ```
 
-### 2.2.56 Face `varname_expr` (v0.4)<sup><a id="face-varname_expr" href="#user-content-face-varname_expr">†</a></sup>
+### 2.2.57 Face `varname_expr` (v0.4)<sup><a id="face-varname_expr" href="#user-content-face-varname_expr">†</a></sup>
 
 The face for the variables names in arithmetic expressions whose contents are arithmetic expressions.
 

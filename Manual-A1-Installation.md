@@ -24,6 +24,30 @@ makepkg -fsi
 
 # With yay
 yay -S blesh-git
+
+# With paru
+paru -S blesh-git
+
+# With pacaur
+pacaur -S blesh-git
+
+# With pikaur
+pikaur -S blesh-git
+
+# With pakku
+pakku -S blesh-git
+
+# With yaourt
+yaourt -S blesh-git
+
+# With aurman
+aurman -S blesh-git
+
+# With trizen
+trizen -S blesh-git
+
+# With aura
+sudo aura -Ax blesh-git
 ```
 
 ### blesh (stable)
@@ -38,4 +62,28 @@ makepkg -fsi
 
 # With yay
 yay -S blesh
+
+# With paru
+paru -S blesh
+
+# With pacaur
+pacaur -S blesh
+
+# With pikaur
+pikaur -S blesh
+
+# With pakku
+pakku -S blesh
+
+# With yaourt
+yaourt -S blesh
+
+# With aurman
+aurman -S blesh
+
+# With trizen
+trizen -S blesh
+
+# With aura
+sudo aura -A blesh
 ```

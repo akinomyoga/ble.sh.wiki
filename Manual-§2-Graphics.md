@@ -91,14 +91,17 @@ Various faces are used in ble.sh to draw various texts with syntax highlighting,
 #### 2.2.1.1 Set face
 
 ```bash
-ble-face FACE_NAME=[TYPE:]SPEC
-ble-face -s FACE_NAME [TYPE:]SPEC
+ble-face FACEPAT=[TYPE:]SPEC
+ble-face -s FACEPAT [TYPE:]SPEC
 
 # ble-0.3 or before
-ble-color-setface FACE_NAME=GSPEC
+ble-color-setface FACE=GSPEC
 ```
 
-This command can be used to specify a graphics setting for `FACE_NAME`.
+This command can be used to set up graphics settings for faces specified by `FACEPAT`.
+`FACEPAT` can contain a wildcard character `@`,
+which matches with an arbitrary non-empty string,
+to set multiple faces at once.
 The prefix `TYPE`, which is available in ble-0.4 or later, can be used to select the type of the graphics specification.
 
 | `TYPE`            | `SPEC`                                                              |
@@ -115,14 +118,41 @@ The prefix `TYPE`, which is available in ble-0.4 or later, can be used to select
 
 ble-face region='bg=60,fg=white'
 ```
-
-#### 2.2.1.2 List faces (v0.4)
+#### 2.2.1.2 Define new faces (v0.4)
 
 ```bash
-ble-face
+ble-face FACE:=[TYPE:]SPEC
+ble-face -d FACE [TYPE:]SPEC
 ```
 
-When `ble-face` is called without arguments, a list of the currently available faces is printed.
+New faces can be defined by users.
+`FACE` specifies the new face name.
+The wildcard `@` cannot be used in `FACE`.
+`[TYPE:]SPEC` specifies the default setting.
+
+#### 2.2.1.3 Show settings of faces (v0.4)
+
+```bash
+ble-face [-u | --color[=WHEN]]... [FACEPAT...]
+```
+
+This command prints the current state of the specified faces.
+When no faces are specified, the state of all the faces are printed.
+When `-u` option is specified, only the faces that have different values from the default are shown.
+The `--color[=WHEN]` option can be used to control the highlighting of output.
+When `--color` or `--color=always` is used, the output is always highlighted.
+When `--color=never` is used, the output will never be highlighted.
+When `--color=auto` is used, the output is highlighted when the standard output is a terminal device.
+The default behavior is `--color=auto`.
+
+#### 2.2.1.4 Reset faces (v0.4)
+
+```bash
+ble-face -r [FACEPAT...]
+```
+
+This resets the specified faces to the default state.
+When no faces are specified, all the faces will be reset.
 
 ### 2.2.2 Face `region`<sup><a id="face-region" href="#user-content-face-region">†</a></sup>
 

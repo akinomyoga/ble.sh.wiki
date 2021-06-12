@@ -514,9 +514,10 @@ This face is used to show a range of the input text which is used for menu filte
 
 ## 7.5 Static abbreviation expansion (`sabbrev`)<sup><a id="sec-sabbrev" href="#user-content-sec-sabbrev">†</a></sup>
 
-| Key combination                                                     | Widget           | Description                |
-|:-------------------------------------------------------------------:|:-----------------|:---------------------------|
-| <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs) <br/> <kbd>C-]</kbd> (Vim) | `sabbrev-expand` | Perform sabbrev expansion  |
+| Key combination                                                     | Widget           | Description                                  |
+|:-------------------------------------------------------------------:|:-----------------|:---------------------------------------------|
+| <kbd>SP</kbd>                                                       | `magic-space`    | Perform various expansions including sabbrev |
+| <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs) <br/> <kbd>C-]</kbd> (Vim) | `sabbrev-expand` | Perform sabbrev expansion                    |
 
 The sabbrev expansion provides the feature like `zsh-abbreviations`.
 The sabbrev expansion can be performed by

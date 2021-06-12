@@ -279,29 +279,53 @@ In the lastarg mode, the following bindings are available.
 
 ## 4.12 Prompt
 
-In `ble.sh`, *prompt string* can be specified for `PS1`, `PS2`, `PS0`, `bleopt prompt_rps1`, `read -p`.
+In `ble.sh`, *prompt string* can be specified for various places such as `PS1`, `PS2`, `PS0`, `bleopt prompt_rps1`, `read -p`.
+In addition to the standard Bash escape sequences of the form `\...`, there are also a few extensions.
 
-In addition to the escape sequences defined by Bash, user-defined sequences can be added and specified in the prompt string.
+### 4.12.1 Prompt sequence `\g{GSPEC}` (v0.4)
+
+Graphic attributes can be specified by *gspec* format.
+
+```bash
+# Example
+PS1='[\g{bold,fg=green}\u\g{none}@\g{bold,fg=navy}\h\g{none}]\$ '
+```
+
+### 4.12.2 User-defined prompt sequences
+
+```bash
+function ble/prompt/backslash:X {
+  ble/prompt/print STRING
+  ble/prompt/process-prompt-string PROMPT_STRING
+  ble/prmopt/unit/add-hash '$VARNAME'
+}
+PS1='[\X]\$ '
+```
+
+In addition to the prompt sequences defined by Bash, user-defined sequences can be added and specified in the prompt string.
 A sequence `\X` can be defined by creating a shell function named `ble/prompt/backslash:X`.
 In the shell function, the string to be inserted in the prompt can be added by
 calling `ble/prompt/print STRING` or `ble/prompt/process-prompt-string PROMPT_STRING`.
 The former form inserts the literal argument in the prompt
 while the latter processes the argument as another prompt string,
-i.e., the escape sequences and shell expansions in the argument will be processed.
+i.e., the prompt sequences and shell expansions in the argument will be processed.
+By calling `ble/prompt/unit/add-hash '$VARNAME'`, the dependencies of the expanded results on arbitrary variables can be declared.
+The corresponding prompts will be automatically updated on the variable changes.
 
-The escape sequence `\q{NAME ARGS...}` (v0.4) can be used to call
-the long-name escape sequence with arguments.
-This escape sequence is processed by calling the shell function `ble/prompt/backslash:NAME ARGS...`.
+The prompt sequence `\q{NAME ARGS...}` (v0.4) can be used to call
+the long-name prompt sequence with arguments.
+This prompt sequence is processed by calling the shell function `ble/prompt/backslash:NAME ARGS...`.
 
 ```bash
 # Example: User-defined sequence "hello"
 function ble/prompt/backslash:hello {
-  ble/prompt/process-prompt-string "Hello, ${1:-world}!"
+  ble/prompt/print "Hello, ${1:-world}!"
 }
 PS1='[\q{hello $USER}]\$ '
 ```
 
-### 4.12.1 Bleopt `prompt_rps1` (Prompt string) (v0.3)<sup><a id="bleopt-prompt_rps1" href="#user-content-bleopt-prompt_rps1">†</a></sup>
+
+### 4.12.3 Bleopt `prompt_rps1` (Prompt string) (v0.3)<sup><a id="bleopt-prompt_rps1" href="#user-content-bleopt-prompt_rps1">†</a></sup>
 
 ```bash
 # default
@@ -316,7 +340,7 @@ The option sets the right prompt.
 bleopt prompt_rps1='\t'
 ```
 
-### 4.12.2 Bleopt `prompt_ps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_ps1_final" href="#user-content-bleopt-prompt_ps1_final">†</a></sup>
+### 4.12.4 Bleopt `prompt_ps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_ps1_final" href="#user-content-bleopt-prompt_ps1_final">†</a></sup>
 
 ```bash
 # default
@@ -326,7 +350,7 @@ bleopt prompt_ps1_final=
 When a non-empty value is specified,
 the prompt is replaced by this value before leaving the current command line.
 
-### 4.12.3 Bleopt `prompt_ps1_transient` (Colon-separated list) (v0.4)<sup><a id="bleopt-prompt_ps1_transient" href="#user-content-bleopt-prompt_ps1_transient">†</a></sup>
+### 4.12.5 Bleopt `prompt_ps1_transient` (Colon-separated list) (v0.4)<sup><a id="bleopt-prompt_ps1_transient" href="#user-content-bleopt-prompt_ps1_transient">†</a></sup>
 
 ```bash
 # default
@@ -342,7 +366,7 @@ When a field `same-dir` is contained in the value
 and the current working directory is different from the final directory of the previous command line,
 this option `prompt_ps1_transient` is ignored.
 
-### 4.12.4 Bleopt `prompt_rps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_rps1_final" href="#user-content-bleopt-prompt_rps1_final">†</a></sup>
+### 4.12.6 Bleopt `prompt_rps1_final` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_rps1_final" href="#user-content-bleopt-prompt_rps1_final">†</a></sup>
 
 ```bash
 # default
@@ -352,7 +376,7 @@ bleopt prompt_rps1_final=
 When a non-empty value is specified,
 the right prompt is replaced by this value before leaving the current command line.
 
-### 4.12.5 Bleopt `prompt_rps1_transient` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-prompt_rps1_transient" href="#user-content-bleopt-prompt_rps1_transient">†</a></sup>
+### 4.12.7 Bleopt `prompt_rps1_transient` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-prompt_rps1_transient" href="#user-content-bleopt-prompt_rps1_transient">†</a></sup>
 
 ```bash
 # default
@@ -363,7 +387,7 @@ bleopt rps1_transient=        # ble-0.3 (obsolete)
 When `prompt_rps1_final` is empty and this option has a non-empty value,
 the right prompt specified by bleopt option `prompt_rps1` is erased before going to a new line.
 
-### 4.12.6 Bleopt `prompt_xterm_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_xterm_title" href="#user-content-bleopt-prompt_xterm_title">†</a></sup>
+### 4.12.8 Bleopt `prompt_xterm_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_xterm_title" href="#user-content-bleopt-prompt_xterm_title">†</a></sup>
 
 ```bash
 # default
@@ -374,7 +398,7 @@ When a non-empty value is specified,
 the title of the termiinal is replaced by the specified string
 using <kbd>OSC 0 ; ... BEL</kbd> just before showing `PS1`.
 
-### 4.12.7 Bleopt `prompt_screen_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_screen_title" href="#user-content-bleopt-prompt_screen_title">†</a></sup>
+### 4.12.9 Bleopt `prompt_screen_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_screen_title" href="#user-content-bleopt-prompt_screen_title">†</a></sup>
 
 ```bash
 # default
@@ -386,7 +410,7 @@ When a non-empty value is specified,
 the window title of the terminal multiplexer is replaced by the specified string
 using <kbd>ESC k ... ST</kbd> just before showing `PS1`.
 
-### 4.12.8 Bleopt `prompt_term_status` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_term_status" href="#user-content-bleopt-prompt_term_status">†</a></sup>
+### 4.12.10 Bleopt `prompt_term_status` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_term_status" href="#user-content-bleopt-prompt_term_status">†</a></sup>
 
 ```bash
 # default
@@ -397,7 +421,7 @@ This option is only effective when terminfo entries `tsl` and `fsl` (or termcap 
 When a non-empty value is specified,
 the content of the status line is replaced using terminfo just before showing `PS1`.
 
-### 4.12.9 Bleopt `prompt_status_line` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_status_line" href="#user-content-bleopt-prompt_status_line">†</a></sup>
+### 4.12.11 Bleopt `prompt_status_line` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_status_line" href="#user-content-bleopt-prompt_status_line">†</a></sup>
 
 ```bash
 # default
@@ -407,7 +431,7 @@ bleopt prompt_status_line=
 This option specifies the content of the status line which would be shown at the bottom line of the terminal.
 When the evaluated value is empty, the status line is disabled.
 
-### 4.12.10 Bleopt `prompt_status_align` (Enumerable) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
+### 4.12.12 Bleopt `prompt_status_align` (Enumerable) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
 
 ```bash
 # default
@@ -421,7 +445,7 @@ the expanded results are split by the character `CHAR`
 and arranged to fill the line just like the text justification.
 
 
-### 4.12.11 Face `prompt_status_line`<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
+### 4.12.13 Face `prompt_status_line`<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
 
 ```bash
 # default

@@ -140,7 +140,7 @@ This setting controls the interval of user input checks in the unit of the numbe
 
 ```bash
 # default
-bleopt complete_limit=500
+bleopt complete_limit=
 ```
 
 This options gives a hint on the maximum acceptable size of any data structure generated during the completion process,
@@ -153,13 +153,23 @@ For auto-completion, please also see `complete_limit_auto` below.
 
 ```bash
 # default
-bleopt complete_limit_auto=200
+bleopt complete_limit_auto=2000
 ```
 
-This option is the same as `complete_limit` but is used for auto-completion.
+This option is the same as `complete_limit` but is used for `auto-complete`.
 When its value is empty, the setting of `complete_limit` is used.
 
-### 7.1.8 Bleopt `complete_timeout_auto` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-complete_timeout_auto" href="#user-content-bleopt-complete_timeout_auto">†</a></sup>
+### 7.1.8 Bleopt `complete_limit_auto_menu` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-complete_limit_auto_menu" href="#user-content-bleopt-complete_limit_auto_menu">†</a></sup>
+
+```bash
+# default
+bleopt complete_limit_auto_menu=100
+```
+
+This option is the same as `complete_limit` but is used for `auto-complete`.
+When its value is empty, the setting of `complete_limit` is used.
+
+### 7.1.9 Bleopt `complete_timeout_auto` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-complete_timeout_auto" href="#user-content-bleopt-complete_timeout_auto">†</a></sup>
 
 ```bash
 # default
@@ -172,7 +182,7 @@ When the word contains a glob pattern that takes a long time to evaluate the pat
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-### 7.1.9 Bleopt `complete_timeout_compvar` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-complete_timeout_compvar" href="#user-content-bleopt-complete_timeout_compvar">†</a></sup>
+### 7.1.10 Bleopt `complete_timeout_compvar` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-complete_timeout_compvar" href="#user-content-bleopt-complete_timeout_compvar">†</a></sup>
 
 ```bash
 # default
@@ -186,7 +196,7 @@ The value specifies ## the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
 
-### 7.1.10 Bleopt `complete_allow_reduction` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_allow_reduction" href="#user-content-bleopt-complete_allow_reduction">†</a></sup>
+### 7.1.11 Bleopt `complete_allow_reduction` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_allow_reduction" href="#user-content-bleopt-complete_allow_reduction">†</a></sup>
 
 ```bash
 # default
@@ -197,7 +207,7 @@ When the generated completion does not contain the already existing text,
 The non-empty value of this setting allows the rewrite of the existing text.
 When this setting has the empty value, it allows the rewrite only when the possible completion is unique.
 
-### 7.1.11 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
+### 7.1.12 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
 
 ```bash
 # bashrc
@@ -209,7 +219,7 @@ shopt -u no_empty_cmd_completion
 When this Bash setting is enabled,
 the command name generation using the empty text is disabled.
 
-### 7.1.12 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
+### 7.1.13 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
 
 ```bash
 # bashrc
@@ -222,7 +232,7 @@ When this Bash setting is enabled,
 all kinds of generated completions, not restricted in pathnames, are filtered by the shell variable `FIGNORE`.
 The completions that have one of the suffixes specified in the colon-separated value of `FIGNORE` will be removed.
 
-### 7.1.13 Readline variable `completion-ignore-case`<sup><a id="rlvar-completion-ignore-case" href="#user-content-rlvar-completion-ignore-case">†</a></sup>
+### 7.1.14 Readline variable `completion-ignore-case`<sup><a id="rlvar-completion-ignore-case" href="#user-content-rlvar-completion-ignore-case">†</a></sup>
 
 ```bash
 # bashrc
@@ -234,7 +244,7 @@ bind 'set completion-ignore-case off'
 When this Bash setting is enabled,
 the cases of alphabets are ignored on completion generation.
 
-### 7.1.14 Readline variable `skip-completed-text`<sup><a id="rlvar-skip-completed-text" href="#user-content-rlvar-skip-completed-text">†</a></sup>
+### 7.1.15 Readline variable `skip-completed-text`<sup><a id="rlvar-skip-completed-text" href="#user-content-rlvar-skip-completed-text">†</a></sup>
 
 ```bash
 # bashrc
@@ -246,7 +256,7 @@ bind 'set skip-completed-text off'
 When this Readline setting is turned on,
 the matching text on the right of the cursor is removed when insertion of the completion.
 
-### 7.1.15 Readline variable `visible-stats`<sup><a id="rlvar-visible-stats" href="#user-content-rlvar-visible-stats">†</a></sup>
+### 7.1.16 Readline variable `visible-stats`<sup><a id="rlvar-visible-stats" href="#user-content-rlvar-visible-stats">†</a></sup>
 
 ```bash
 # bashrc
@@ -259,7 +269,7 @@ When this Readline setting is turned on,
 suffixes are added to the filename completions in the menu.
 The characters `@`, `/` and `*` are added to symbolic links, directories and executables, respectively.
 
-### 7.1.16 Readline variable `mark-directories`<sup><a id="rlvar-mark-directories" href="#user-content-rlvar-mark-directories">†</a></sup>
+### 7.1.17 Readline variable `mark-directories`<sup><a id="rlvar-mark-directories" href="#user-content-rlvar-mark-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -271,7 +281,7 @@ bind 'set mark-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after the insertion of directory names.
 
-### 7.1.17 Readline variable `mark-symlinked-directories`<sup><a id="rlvar-mark-symlinked-directories" href="#user-content-rlvar-mark-symlinked-directories">†</a></sup>
+### 7.1.18 Readline variable `mark-symlinked-directories`<sup><a id="rlvar-mark-symlinked-directories" href="#user-content-rlvar-mark-symlinked-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -283,7 +293,7 @@ bind 'set mark-symlinked-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after symbolic links pointing to directories.
 
-### 7.1.18 Readline variable `match-hidden-files`<sup><a id="rlvar-match-hidden-files" href="#user-content-rlvar-match-hidden-files">†</a></sup>
+### 7.1.19 Readline variable `match-hidden-files`<sup><a id="rlvar-match-hidden-files" href="#user-content-rlvar-match-hidden-files">†</a></sup>
 
 ```bash
 # bashrc
@@ -295,7 +305,7 @@ bind 'set match-hidden-files on'
 When this Readline setting is turned on,
 the filenames starting with `.` is also generated as possible completions.
 
-### 7.1.19 Readline variable `menu-complete-display-prefix`<sup><a id="rlvar-menu-complete-display-prefix" href="#user-content-rlvar-menu-complete-display-prefix">†</a></sup>
+### 7.1.20 Readline variable `menu-complete-display-prefix`<sup><a id="rlvar-menu-complete-display-prefix" href="#user-content-rlvar-menu-complete-display-prefix">†</a></sup>
 
 ```bash
 # bashrc

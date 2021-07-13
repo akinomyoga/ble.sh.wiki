@@ -125,6 +125,7 @@ These control characters (originally received as characters) are converted to ke
 | <kbd>\_\_before\_widget\_\_</kbd> | (See the section of Keymap)                    |
 | <kbd>\_\_after\_widget\_\_</kbd>  | (See the section of Keymap)                    |
 | <kbd>\_\_attach\_\_</kbd>         | (See the section of Keymap)                    |
+| <kbd>\_\_detach\_\_</kbd>         | (See the section of Keymap)                    |
 | <kbd>\_\_ignore\_\_</kbd>         | (Internal) Already processed. Ignored later    |
 | <kbd>\_\_error\_\_</kbd>          | (Internal) Unrecognized CSI sequences          |
 | <kbd>@ESC</kbd>                   | (Internal) Character to represent isolated ESC |
@@ -248,6 +249,7 @@ The following special <i>kspecs</i>, which are generated for special situations,
 | <kbd>\_\_before_widget\_\_</kbd> | Before a widget is called for the keymap             |
 | <kbd>\_\_after_widget\_\_</kbd>  | After a widget is called for the keymap              |
 | <kbd>\_\_attach\_\_</kbd>        | When the keymap becomes the base keymap              |
+| <kbd>\_\_detach\_\_</kbd>        | When the keymap becomes not the base keymap          |
 
 Note that when unbounded character is processed by <kbd>\_\_defchar\_\_</kbd>,
 <kbd>\_\_default\_\_</kbd> will not be triggered by that character.

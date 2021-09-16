@@ -139,7 +139,7 @@ When an argument of the form `name=value` is provided, it sets `value` to the ex
 If the bleopt variable `name` does not exist, the command fails.
 If an invalid value is specified to `value`, the command fails.
 When an argument of the form `name:=value` is provided, it sets `value` to the bleopt variable `name` after creating the new variable if needed.
-When an argument of the form `name`, it prints the current setting of the bleopt variable `name`.
+When an argument of the form `name` is provided, it prints the current setting of the bleopt variable `name`.
 If the bleopt variable `name` does not exist, the command fails.
 
 Some basic bleopt variables are described in the next section 1.3.

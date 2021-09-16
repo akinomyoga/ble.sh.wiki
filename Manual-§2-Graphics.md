@@ -678,7 +678,7 @@ bleopt char_width_version=auto
 
 This option specifies the Unicode version that char width determination bases on.
 When `auto` is specified, `ble.sh` automatically tests the behavior of the terminal on startup and try to determine the appropriate version.
-Supported versions are `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `6.0`, `7.0`, `8.0`, `9.0`, `10.0`, `11.0`, `12.0`, `12.1`, and `13.0`.
+Supported versions are `4.1`, `5.0`, `5.2`, `6.0`, `6.1`, `6.2`, `6.3`, `7.0`, `8.0`, `9.0`, `10.0`, `11.0`, `12.0`, `12.1`, `13.0`, and `14.0`.
 The default value is `auto`.
 
 ### 2.3.3 Bleopt `emoji_width` (Empty/Integer) (v0.2)<sup><a id="bleopt-emoji_width" href="#user-content-bleopt-emoji_width">†</a></sup>

@@ -46,7 +46,16 @@ When the option `-d` or `--delay` is specified, the loading is delayed if possib
 ble-import [-d|--delay] SCRIPTFILE
 ```
 
-### 8.2.2 Function `ble-autoload`<sup><a id="fn-ble-autoload" href="#user-content-fn-ble-autoload">†</a></sup>
+### 8.2.2 Bleopt `import_path` (colon-separated dirpaths) (v0.4)<sup><a id="bleopt-import_path" href="#user-content-bleopt-import_path">†</a></sup>
+
+```bash
+# default
+bleopt import_path="${XDG_DATA_HOME:-$HOME/.local/share}/blesh/local"
+```
+
+This option specifies a colon-separated list of custom search paths of `ble-import`.
+
+### 8.2.3 Function `ble-autoload`<sup><a id="fn-ble-autoload" href="#user-content-fn-ble-autoload">†</a></sup>
 
 This sets the delayed load for the function `FUNCTION`.
 When the function `FUNCTION` is called for the first time, `ble-import SCRIPTFILE` is called.
@@ -57,7 +66,7 @@ When `shopt -s extdebug` is set, the arguments for each function call are also o
 ble-autoload SCRIPTFILE FUNCTION...
 ```
 
-### 8.2.3 Function `ble-stackdump`<sup><a id="fn-ble-stackdump" href="#user-content-fn-ble-stackdump">†</a></sup>
+### 8.2.4 Function `ble-stackdump`<sup><a id="fn-ble-stackdump" href="#user-content-fn-ble-stackdump">†</a></sup>
 
 This is the function for debugging purpose.
 It prints the information of call stack of shell functions.
@@ -66,7 +75,7 @@ It prints the information of call stack of shell functions.
 ble-stackdump MESSAGE
 ```
 
-### 8.2.4 Function `ble-assert`<sup><a id="fn-ble-assert" href="#user-content-fn-ble-assert">†</a></sup>
+### 8.2.5 Function `ble-assert`<sup><a id="fn-ble-assert" href="#user-content-fn-ble-assert">†</a></sup>
 
 This is the function for debugging purpose.
 First, `COMMAND` is evaluated by the `eval` builtin.

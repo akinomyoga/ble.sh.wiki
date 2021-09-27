@@ -193,11 +193,13 @@ bleopt char_width_mode=east # ble-0.2 and before
 ```
 
 The option `char_width_mode` controls the width of the Unicode characters with `East_Asian_Width=A` (Ambiguous characters).
-Currently four values `emacs`, `west`, `east`, and `auto` are supported. With the value `emacs`, the default width in emacs is used.
+Currently five values `west`, `east`, `musl`, `emacs` and `auto` are supported.
 With `west` all the ambiguous characters have width 1 (Hankaku). With `east` all the ambiguous characters have width 2 (Zenkaku).
-With `auto` the width mode `west` or `east` is automatically chosen based on the terminal behavior.
+With the value `emacs`, the default width in Emacs is used.
+With the value `musl`, the table for `wcwidth` of `musl` C library is used.
+With `auto` the width mode, the mode is automatically chosen based on the terminal behavior.
 The default value is `auto`. Appropriate value should be chosen in accordance with your terminal behavior.
-For example, the value can be changed to `west` as:
+For example, the value can be changed to `west` as
 
 ```bash
 bleopt char_width_mode='west'

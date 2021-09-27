@@ -708,7 +708,7 @@ Currently available values are `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `11.0`, `12.0`
 
 ```bash
 # default
-bleopt emoji_width=ri
+bleopt emoji_opts=ri
 ```
 
 This option specifies a colon-separated list of emoji features supported by the terminal.

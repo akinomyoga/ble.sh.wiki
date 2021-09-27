@@ -793,7 +793,7 @@ bleopt keymap_vi_imap_undo=
 bleopt keymap_vi_imap_undo=more
 ```
 
-## 6.4 `lib/vim-surround.sh` の設定
+## 6.4 モジュール `lib/vim-surround`
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -801,7 +801,7 @@ bleopt keymap_vi_imap_undo=more
 ```bash
 # hook:keymap_vi_load
 
-source "$_ble_base/lib/vim-surround.sh"
+ble-import lib/vim-surround
 ```
 
 ### 6.4.1 設定変数 `vim_surround_omap_bind` (空/非空)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
@@ -810,7 +810,7 @@ source "$_ble_base/lib/vim-surround.sh"
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-surround.sh"
+# hook:keymap_vi_load after importing "lib/vim-surround"
 
 # 既定値
 bleopt vim_surround_omap_bind=1
@@ -834,7 +834,7 @@ bleopt vim_surround_omap_bind=1
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-surround.sh"
+# hook:keymap_vi_load after importing "lib/vim-surround"
 
 # 既定値
 bleopt vim_surround_45:=$'$(\r)'
@@ -843,7 +843,7 @@ bleopt vim_surround_Q:=\"
 bleopt vim_surround_q:=\'
 ```
 
-## 6.5 `lib/vim-arpeggio.sh` の設定
+## 6.5 モジュール `lib/vim-arpeggio`
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -851,7 +851,7 @@ bleopt vim_surround_q:=\'
 ```bash
 # hook:keymap_vi_load
 
-source "$_ble_base/lib/vim-arpeggio.sh"
+ble-import lib/vim-arpeggio
 ```
 
 ### 6.5.1 設定変数 `vim_arpeggio_timeoutlen` 整数<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
@@ -860,7 +860,7 @@ source "$_ble_base/lib/vim-arpeggio.sh"
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-arpeggio.sh"
+# hook:keymap_vi_load after importing "lib/vim-arpeggio"
 
 # 既定値
 bleopt vim_arpeggio_timeoutlen=40
@@ -874,7 +874,7 @@ bleopt vim_arpeggio_timeoutlen=40
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-arpeggio.sh"
+# hook:keymap_vi_load after importing "lib/vim-arpeggio"
 
 # 使用法
 ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
@@ -883,6 +883,117 @@ ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 `KEYS` にはキーの組み合わせを指定します。`C-S-M-A-s-H-` 等の修飾子とキー二文字の組み合わせです。
 例えば `KEYS` に `jk` を指定した場合は <kbd>j</kbd> と <kbd>k</kbd> の二つのキーを同時に押した時の束縛を設定します。
 また `KEYS` に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。
+
+## 6.6 モジュール `lib/vim-airline` (v0.4)
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load
+
+ble-import lib/vim-airline
+```
+
+### 6.6.1 設定変数 `vim_airline_theme` (Enumerate) (v0.4)<sup><a id="bleopt-vim_airline_theme" href="#user-content-bleopt-vim_airline_theme">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# 既定値
+bleopt vim_airline_theme=dark
+```
+
+`airline` のテーマを指定します。
+利用できるテーマ名は `contrib/airlinnnne/*.bash` のファイル名をご参照下さい。
+
+### 6.6.2 設定変数 `vim_airline_section_?` (Prompt string) (v0.4)<sup><a id="bleopt-vim_airline_section_?" href="#user-content-bleopt-vim_airline_section_?">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# 既定値
+bleopt vim_airline_section_a='\e[1m\q{lib/vim-airline/mode}'
+bleopt vim_airline_section_b='\q{lib/vim-airline/gitstatus}'
+bleopt vim_airline_section_c='\w'
+bleopt vim_airline_section_x='bash'
+bleopt vim_airline_section_y='$_ble_util_locale_encoding[unix]'
+bleopt vim_airline_section_z=' \q{history-percentile} \e[1m!\q{history-index}/\!\e[22m \q{position}'
+```
+
+これらの設定は `airline` の対応するセクションの内容を指定します。
+`ariline` 内のセクションは左から順に `a`, `b`, `c`, `x`, `y`, `z` になります。
+
+### 6.6.3 設定変数 `vim_airline_{left,right}{,_alt}_sep` (v0.4)<sup><a id="bleopt-vim_airline_left_sep" href="#user-content-bleopt-vim_airline_left_sep">†</a></sup><sup><a id="bleopt-vim_airline_left_alt_sep" href="#user-content-bleopt-vim_airline_left_alt_sep">†</a></sup><sup><a id="bleopt-vim_airline_right_sep" href="#user-content-bleopt-vim_airline_right_sep">†</a></sup><sup><a id="bleopt-vim_airline_right_alt_sep" href="#user-content-bleopt-vim_airline_right_alt_sep">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# 既定値
+bleopt vim_airline_left_sep=$'\uE0B0'
+bleopt vim_airline_left_alt_sep=$'\uE0B1'
+bleopt vim_airline_right_sep=$'\uE0B2'
+bleopt vim_airline_right_alt_sep=$'\uE0B3'
+```
+
+セクション境界に用いられる文字を指定します。
+`left` 及び `right` を含む設定は、それぞれ `a`-`c` 及び `c`-`z` の間のセクション境界に使われます。
+2つの同じ背景色のセクションの境界には名前に `sep` を含む設定が使われます。
+それ以外の場合には、`sep` を含まない設定が使われます。
+
+### 6.6.4 設定変数 `vim_airline_symbol_branch` (v0.4)<sup><a id="bleopt-vim_airline_symbol_branch" href="#user-content-bleopt-vim_airline_symbol_branch">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# 既定値
+bleopt vim_airline_symbol_branch=$'\uE0A0'
+```
+
+ブランチ名の前に表示される文字を指定します。
+
+### 6.6.5 設定変数 `vim_airline_symbol_dirty` (v0.4)<sup><a id="bleopt-vim_airline_symbol_dirty" href="#user-content-bleopt-vim_airline_symbol_dirty">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# 既定値
+bleopt vim_airline_symbol_dirty=$'\u26A1'
+```
+
+リポジトリに変更がある時にブランチ名の後に表示される文字を指定します。
+
+### 6.6.6 描画設定 `vim_airline_{a,b,c,x,y,z,error,term,warning}{,_normal,_insert,_replace,_visual,_commandline,_inactive}{,_modified}` (v0.4)<sup><a id="face-vim_airline_*" href="#user-content-face-vim_airline_*">†</a></sup>
+
+```bash
+# 既定値
+ble-face -s vim_airline_a       fg=17,bg=45
+ble-face -s vim_airline_b       fg=231,bg=27
+ble-face -s vim_airline_c       fg=231,bg=18
+ble-face -s vim_airline_x       ref:vim_airline_c
+ble-face -s vim_airline_y       ref:vim_airline_b
+ble-face -s vim_airline_z       ref:vim_airline_a
+ble-face -s vim_airline_error   fg=16,bg=88
+ble-face -s vim_airline_term    fg=158,bg=234
+ble-face -s vim_airline_warning fg=16,bg=166
+```
+
+それぞれのセクションの様々な状態の描画属性を指定します。
 
 ----
 [ **日本語** | [[English|Manual-§6-Vim-Mode]] ] ≫

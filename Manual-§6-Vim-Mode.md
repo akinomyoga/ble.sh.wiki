@@ -796,7 +796,7 @@ bleopt keymap_vi_imap_undo=
 bleopt keymap_vi_imap_undo=more
 ```
 
-## 6.4 Setting `lib/vim-surround.sh`
+## 6.4 Module `lib/vim-surround`
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -804,7 +804,7 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 ```bash
 # hook:keymap_vi_load
 
-source "$_ble_base/lib/vim-surround.sh"
+ble-import lib/vim-surround
 ```
 
 ### 6.4.1 Bleopt `vim_surround_omap_bind` (Empty/Non-empty)<sup><a id="bleopt-vim_surround_omap_bind" href="#user-content-bleopt-vim_surround_omap_bind">†</a></sup>
@@ -813,7 +813,7 @@ source "$_ble_base/lib/vim-surround.sh"
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-surround.sh"
+# hook:keymap_vi_load after importing "lib/vim-surround"
 
 # default
 bleopt vim_surround_omap_bind=1
@@ -837,7 +837,7 @@ When the value does not contain CR, the value is used as a common string for the
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-surround.sh"
+# hook:keymap_vi_load after importing "lib/vim-surround"
 
 # default
 bleopt vim_surround_45:=$'$(\r)'
@@ -846,7 +846,7 @@ bleopt vim_surround_Q:=\"
 bleopt vim_surround_q:=\'
 ```
 
-## 6.5 Setting `lib/vim-arpeggio.sh`
+## 6.5 Module `lib/vim-arpeggio`
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -854,7 +854,7 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 ```bash
 # hook:keymap_vi_load
 
-source "$_ble_base/lib/vim-arpeggio.sh"
+ble-import lib/vim-arpeggio
 ```
 
 ### 6.5.1 Bleopt `vim_arpeggio_timeoutlen` (Integer)<sup><a id="bleopt-vim_arpeggio_timeoutlen" href="#user-content-bleopt-vim_arpeggio_timeoutlen">†</a></sup>
@@ -863,7 +863,7 @@ source "$_ble_base/lib/vim-arpeggio.sh"
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-arpeggio.sh"
+# hook:keymap_vi_load after importing "lib/vim-arpeggio"
 
 # default
 bleopt vim_arpeggio_timeoutlen=40
@@ -877,7 +877,7 @@ This option specifies the timeout which are used for `ble/lib/vim-arpeggio.sh/bi
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
 
 ```bash
-# hook:keymap_vi_load after source of "vim-arpeggio.sh"
+# hook:keymap_vi_load after importing "lib/vim-arpeggio"
 
 # Usage
 ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
@@ -886,6 +886,117 @@ ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 `KEYS` specifies the key combination: two characters followed by zero or modifiers such as `C-S-M-A-s-H-`.
 For example, when `jk` is specified for `KEYS`, it sets up the binding for the keys <kbd>j</kbd> and <kbd>k</kbd> pressed simultaneously.
 For another example, when `C-df` is specified for `KEYS`, it sets up the binding for the keys <kbd>C-d</kbd> and <kbd>C-f</kbd> pressed simultaneously.
+
+## 6.6 Module `lib/vim-airline` (v0.4)
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load
+
+ble-import lib/vim-airline
+```
+
+### 6.6.1 Bleopt `vim_airline_theme` (Enumerate) (v0.4)<sup><a id="bleopt-vim_airline_theme" href="#user-content-bleopt-vim_airline_theme">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# default
+bleopt vim_airline_theme=dark
+```
+
+This option specifies the theme for the airline.
+Please find the files `contrib/airline/*.bash` for the available theme names.
+
+### 6.6.2 Bleopt `vim_airline_section_?` (Prompt string) (v0.4)<sup><a id="bleopt-vim_airline_section_?" href="#user-content-bleopt-vim_airline_section_?">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# default
+bleopt vim_airline_section_a='\e[1m\q{lib/vim-airline/mode}'
+bleopt vim_airline_section_b='\q{lib/vim-airline/gitstatus}'
+bleopt vim_airline_section_c='\w'
+bleopt vim_airline_section_x='bash'
+bleopt vim_airline_section_y='$_ble_util_locale_encoding[unix]'
+bleopt vim_airline_section_z=' \q{history-percentile} \e[1m!\q{history-index}/\!\e[22m \q{position}'
+```
+
+These options specify the contents of corresponding sections in the airline.
+Sections are named `a`, `b`, `c`, `x`, `y`, and `z` from left to right.
+
+### 6.6.3 Bleopt `vim_airline_{left,right}{,_alt}_sep` (v0.4)<sup><a id="bleopt-vim_airline_left_sep" href="#user-content-bleopt-vim_airline_left_sep">†</a></sup><sup><a id="bleopt-vim_airline_left_alt_sep" href="#user-content-bleopt-vim_airline_left_alt_sep">†</a></sup><sup><a id="bleopt-vim_airline_right_sep" href="#user-content-bleopt-vim_airline_right_sep">†</a></sup><sup><a id="bleopt-vim_airline_right_alt_sep" href="#user-content-bleopt-vim_airline_right_alt_sep">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# default
+bleopt vim_airline_left_sep=$'\uE0B0'
+bleopt vim_airline_left_alt_sep=$'\uE0B1'
+bleopt vim_airline_right_sep=$'\uE0B2'
+bleopt vim_airline_right_alt_sep=$'\uE0B3'
+```
+
+These options specify the separater characters on the section boundaries.
+The options whose name contain `left` and `right` specify the separaters between the sections `a`-`c` and sections `c`-`z`, respectively.
+If the sections around the boundary have the same background colors, the separaters specified by the option whose name contains `sep` is used.
+Otherwise, the option whose name does not contain `sep` is used.
+
+### 6.6.4 Bleopt `vim_airline_symbol_branch` (v0.4)<sup><a id="bleopt-vim_airline_symbol_branch" href="#user-content-bleopt-vim_airline_symbol_branch">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# default
+bleopt vim_airline_symbol_branch=$'\uE0A0'
+```
+
+This option specifies the character placed before the branch name.
+
+### 6.6.5 Bleopt `vim_airline_symbol_dirty` (v0.4)<sup><a id="bleopt-vim_airline_symbol_dirty" href="#user-content-bleopt-vim_airline_symbol_dirty">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load after importing "lib/vim-airline"
+
+# default
+bleopt vim_airline_symbol_dirty=$'\u26A1'
+```
+
+This option specifies the character placed after the branch name when the repository is in a dirty state.
+
+### 6.6.6 Face `vim_airline_{a,b,c,x,y,z,error,term,warning}{,_normal,_insert,_replace,_visual,_commandline,_inactive}{,_modified}` (v0.4)<sup><a id="face-vim_airline_*" href="#user-content-face-vim_airline_*">†</a></sup>
+
+```bash
+# default
+ble-face -s vim_airline_a       fg=17,bg=45
+ble-face -s vim_airline_b       fg=231,bg=27
+ble-face -s vim_airline_c       fg=231,bg=18
+ble-face -s vim_airline_x       ref:vim_airline_c
+ble-face -s vim_airline_y       ref:vim_airline_b
+ble-face -s vim_airline_z       ref:vim_airline_a
+ble-face -s vim_airline_error   fg=16,bg=88
+ble-face -s vim_airline_term    fg=158,bg=234
+ble-face -s vim_airline_warning fg=16,bg=166
+```
+
+These faces specify the graphics settings for different states of sections.
 
 ----
 [ [[日本語|説明書-§6-Vim]] | **English** ] ≫

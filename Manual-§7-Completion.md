@@ -411,6 +411,15 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
+### 7.2.6 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+
+The face for the menu items generated based on `CDPATH`.
+
+```bash
+# default
+ble-face cmdinfo_cd_cdpath='fg=26,bg=155'
+```
+
 ## 7.3 Auto completions (auto-complete) (Bash 4.0+) (v0.3)<sup><a id="sec-auto-complete" href="#user-content-sec-auto-complete">†</a></sup>
 
 In Bash 4.0 and later, auto completion is enabled to suggest a possible completion automatically.

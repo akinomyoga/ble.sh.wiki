@@ -697,12 +697,12 @@ because this value is used to calculate the coordinates and layouts in ble.sh.
 
 ```bash
 # default
-bleopt emoji_version=13.1
+bleopt emoji_version=14.0
 ```
 
 This options sets the version of Unicode Emoji to specify the set of emoji code points.
 Since the set of emoji depends on the Emoji verion, the Emoji version that your terminal supports needs to be specified.
-Currently available values are `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `11.0`, `12.0`, `12.1`, `13.0`, and `13.1`.
+Currently available values are `0.6`, `0.7`, `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `11.0`, `12.0`, `12.1`, `13.0`, `13.1`, and `14.0`.
 
 ### 2.3.5 Bleopt `emoji_opts` (opts) (v0.4)<sup><a id="bleopt-emoji_opts" href="#user-content-bleopt-emoji_opts">†</a></sup>
 

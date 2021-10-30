@@ -739,7 +739,24 @@ This option specifies the type of the supported grapheme cluster of the terminal
 The empty string indicates that the terminal does not support the grapheme clusters.
 The values `extended` and `legacy` indicate that the terminal supports the extended and legacy grapheme clusters, respectively.
 
-### 2.3.7 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
+
+### 2.3.7 Bleopt `canvas_winch_action` (Enumerate) (v0.4)<sup><a id="bleopt-canvas_winch_action" href="#user-content-bleopt-canvas_winch_action">†</a></sup>
+
+```bash
+# default
+bleopt canvas_winch_action=redraw-here
+```
+
+This option controls the behavior when `ble.sh` receives `SIGWINCH`.
+When the value `redraw-here` is specified, `ble.sh` redraws the new prompt starting from the line of the current cursor position.
+When the value `redraw-prev` is specified, `ble.sh` tries to go to the beginning of the current prompt and overwrite the current one.
+This is similar to the behavior of GNU Readline.
+This possibly erases the output of the previous command
+because `ble.sh` tries to go to the beginning of the current prompt assuming that the number of lines of the prompt does not change on the terminal resize.
+When the value `clear` is specified, the terminal content is erased and the new prompt will be drawn at the top of the terminal.
+The previous terminal contents including the command outputs will be lost.
+
+### 2.3.8 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
 
 ```bash
 # default
@@ -755,7 +772,7 @@ When this option is empty or `0`,
 the terminal is considered not to support the color specification by the color index.
 The default value is set by a guess based on `TERM`.
 
-### 2.3.8 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
+### 2.3.9 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
 
 ```bash
 # default
@@ -768,7 +785,7 @@ The empty value implies that the terminal does not support 24 bit color specific
 In this case, `ble.sh` reduces colors to represent it with the closest colors in 256, 88, 16 or 8 colors based on the terminal color support.
 The default value is `semicolon`. The 24 bit colors are not reduced (if any 24 bit colors are specified for faces).
 
-### 2.3.9 Bleopt `filename_ls_colors` (v0.3)<sup><a id="bleopt-filename_ls_colors" href="#user-content-bleopt-filename_ls_colors">†</a></sup>
+### 2.3.10 Bleopt `filename_ls_colors` (v0.3)<sup><a id="bleopt-filename_ls_colors" href="#user-content-bleopt-filename_ls_colors">†</a></sup>
 
 ```bash
 # default
@@ -806,7 +823,7 @@ Unrecognized *key* is just ignored.
 | `bd`  | `filename_block`            |
 | `*.`*ext* | `filename_other` (files which have the extension *ext*) |
 
-### 2.3.10 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
+### 2.3.11 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
 
 ```bash
 # default
@@ -815,7 +832,7 @@ bleopt highlight_syntax=1
 
 When a non-empty value is set, highlighting based on shell syntax is activated.
 
-### 2.3.11 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_filename" href="#user-content-bleopt-highlight_filename">†</a></sup>
+### 2.3.12 Bleopt `highlight_filename` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_filename" href="#user-content-bleopt-highlight_filename">†</a></sup>
 
 ```bash
 # default
@@ -826,7 +843,7 @@ When a non-empty value is set, highlighting based on the filename and command na
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
 
-### 2.3.12 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
+### 2.3.13 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
 
 ```bash
 # default
@@ -836,7 +853,7 @@ bleopt highlight_variable=1
 When a non-empty value is set, highlighting based on the variable type is enabled as a part of the syntax highlighting.
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
-### 2.3.13 Bleopt `highlight_timeout_sync` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_sync" href="#user-content-bleopt-highlight_timeout_sync">†</a></sup>
+### 2.3.14 Bleopt `highlight_timeout_sync` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_sync" href="#user-content-bleopt-highlight_timeout_sync">†</a></sup>
 
 ```bash
 # default
@@ -849,7 +866,7 @@ the foreground syntax highlighting based on the filename is deferred to the back
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-### 2.3.14 Bleopt `highlight_timeout_async` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_async" href="#user-content-bleopt-highlight_timeout_async">†</a></sup>
+### 2.3.15 Bleopt `highlight_timeout_async` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_timeout_async" href="#user-content-bleopt-highlight_timeout_async">†</a></sup>
 
 ```bash
 # default
@@ -862,7 +879,7 @@ the background syntax highlighting based on the filename is canceled based on th
 The value specifies the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-### 2.3.15 Bleopt `syntax_eval_polling_interval` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-syntax_eval_polling_interval" href="#user-content-bleopt-syntax_eval_polling_interval">†</a></sup>
+### 2.3.16 Bleopt `syntax_eval_polling_interval` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-syntax_eval_polling_interval" href="#user-content-bleopt-syntax_eval_polling_interval">†</a></sup>
 
 ```bash
 # default

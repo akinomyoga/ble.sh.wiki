@@ -411,7 +411,20 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
-### 7.2.6 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.6 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
+
+```bash
+# default
+bleopt menu_desc_multicolumn_width=65
+
+# Example: disable multicolumn
+bleopt menu_desc_multicolumn_width=
+```
+
+This setting specifies the minimum column width for the multicolumn description for `complete_menu_style=desc`.
+When the empty value is specified, the multicolumn mode is disabled.
+
+### 7.2.7 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 

@@ -180,7 +180,7 @@ ble-bind -m emacs -f 'BS'  'delete-region-or delete-backward-char'
 # Control-Backspace (for typical modern terminals)
 ble-bind -m emacs -f 'C-_'   'emacs/undo'
 ble-bind -m emacs -f 'C-DEL' 'emacs/undo'
-ble-bind -m emacs -f 'C-BS   'emacs/undo'
+ble-bind -m emacs -f 'C-BS'  'emacs/undo'
 ```
 
 For <kbd>Escape</kbd> (<kbd>C-[</kbd>/<kbd>ESC</kbd>), one should also check [§3.5](#user-content-sec-esc-reception).

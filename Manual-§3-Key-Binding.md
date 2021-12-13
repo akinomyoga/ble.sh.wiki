@@ -149,13 +149,26 @@ these keys may be transmitted as the original control character.
 The following table summarizes such keys.
 Note that the actual bytes transmitted may be different depending on your terminal.
 
-| Key                                      | Usually transmitted as                             | In `modifyOtherKeys` mode         |
-|:----------------------------------------:|:--------------------------------------------------:|:---------------------------------:|
-| <kbd>Return</kbd>, <kbd>Enter</kbd>      | <kbd>C-m</kbd>                                     | <kbd>RET</kbd>                    |
-| <kbd>Tab</kbd>                           | <kbd>C-i</kbd>                                     | <kbd>TAB</kbd>                    |
-| <kbd>Escape</kbd>                        | <kbd>C-[</kbd>                                     | <kbd>ESC</kbd>                    |
-| <kbd>Backspace</kbd>, <kbd>DEL</kbd>     | <kbd>C-?</kbd> (or <kbd>C-h</kbd>)                 | <kbd>BS</kbd>, <kbd>DEL</kbd>     |
-| <kbd>C-Backspace</kbd>, <kbd>C-DEL</kbd> | <kbd>C-_</kbd> (or <kbd>C-?</kbd>, <kbd>C-w</kbd>) | <kbd>C-BS</kbd>, <kbd>C-DEL</kbd> |
+| Key                                      | Usually transmitted as                                             | In `modifyOtherKeys` mode         |
+|:----------------------------------------:|:------------------------------------------------------------------:|:---------------------------------:|
+| <kbd>Return</kbd>, <kbd>Enter</kbd>      | <kbd>C-m</kbd>                                                     | <kbd>RET</kbd>                    |
+| <kbd>Tab</kbd>                           | <kbd>C-i</kbd>                                                     | <kbd>TAB</kbd>                    |
+| <kbd>Escape</kbd>                        | <kbd>C-[</kbd>                                                     | <kbd>ESC</kbd>                    |
+| <kbd>Backspace</kbd>, <kbd>DEL</kbd>     | <kbd>C-?</kbd> (or <kbd>C-h</kbd>)                                 | <kbd>BS</kbd>, <kbd>DEL</kbd>     |
+| <kbd>C-Backspace</kbd>, <kbd>C-DEL</kbd> | <kbd>C-h</kbd> (or <kbd>C-?</kbd>, <kbd>C-_</kbd>, <kbd>C-w</kbd>) | <kbd>C-BS</kbd>, <kbd>C-DEL</kbd> |
+
+In particular, <kbd>Backspace</kbd> and <kbd>C-Backspace</kbd> largely depend on the terminal you use.
+Here is the summary of the escape codes for <kbd>Backspace</kbd> and <kbd>C-Backspace</kbd> in different terminals:
+
+
+| <kbd>Backspace</kbd> | <kbd>C-Backspace</kbd> | Terminal                                                                                                                          |
+|:--------------------:|:----------------------:|:---------------------------------------------------------------------------------------------------------------------------------:|
+| <kbd>C-?</kbd>       | <kbd>C-h</kbd>         | Linux console, mintty, xterm, konsole, terminator, cygwin (pcon), Windows terminal, rxvt, urxvt, GNOME Terminal, alacritty, kitty |
+| <kbd>C-?</kbd>       | <kbd>C-?</kbd>         | FreeBSD console, lxterminal, termit                                                                                               |
+| <kbd>C-?</kbd>       | <kbd>C-w</kbd>         | VSCode Terminal                                                                                                                   |
+| <kbd>C-?</kbd>       | <kbd>C-_</kbd>         | contra                                                                                                                            |
+| <kbd>C-h</kbd>       | <kbd>C-h</kbd>         | Solaris console, terminator, RLogin                                                                                               |
+| <kbd>C-h</kbd>       | <kbd>C-?</kbd>         | Minix console, Poderosa                                                                                                           |
 
 For these keys, it is recommended to bind widgets to both representations.
 
@@ -171,16 +184,32 @@ ble-bind -m vi_imap -f 'TAB' 'vi_imap/complete'
 ble-bind -m vi_imap -f 'ESC' 'vi_imap/normal-mode'
 ble-bind -m vi_imap -f 'C-[' 'vi_imap/normal-mode'
 
-# Backspace (for typical modern terminals)
+# Backspace
 ble-bind -m emacs -f 'C-?' 'delete-region-or delete-backward-char'
 ble-bind -m emacs -f 'DEL' 'delete-region-or delete-backward-char'
 ble-bind -m emacs -f 'C-h' 'delete-region-or delete-backward-char'
 ble-bind -m emacs -f 'BS'  'delete-region-or delete-backward-char'
 
 # Control-Backspace (for typical modern terminals)
+ble-bind -m emacs -f 'C-h'   'emacs/undo'
+ble-bind -m emacs -f 'C-DEL' 'emacs/undo'
+ble-bind -m emacs -f 'C-BS'  'emacs/undo'
+
+# Control Backspace (FreeBSD console, Minix console, lxterminal, termit, Poderosa)
+ble-bind -m emacs -f 'C-?'   'emacs/undo'
+ble-bind -m emacs -f 'C-DEL' 'emacs/undo'
+ble-bind -m emacs -f 'C-BS'  'emacs/undo'
+
+# Control Backspace (VSCode terminal)
+ble-bind -m emacs -f 'C-w'   'emacs/undo'
+ble-bind -m emacs -f 'C-DEL' 'emacs/undo'
+ble-bind -m emacs -f 'C-BS'  'emacs/undo'
+
+# Control Backspace (contra)
 ble-bind -m emacs -f 'C-_'   'emacs/undo'
 ble-bind -m emacs -f 'C-DEL' 'emacs/undo'
 ble-bind -m emacs -f 'C-BS'  'emacs/undo'
+
 ```
 
 For <kbd>Escape</kbd> (<kbd>C-[</kbd>/<kbd>ESC</kbd>), one should also check [§3.5](#user-content-sec-esc-reception).

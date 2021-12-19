@@ -378,17 +378,7 @@ Control characters in descriptions are replaced with some visible representation
 When the value `desc-raw` is specified, each line show one completion
 with a description that contains control characters and escape sequences.
 
-### 7.2.3 Bleopt `complete_menu_align` (Arithmetic) (v0.3)<sup><a id="bleopt-complete_menu_align" href="#user-content-bleopt-complete_menu_align">†</a></sup>
-
-```bash
-# default
-bleopt complete_menu_align=20
-```
-
-This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
-This specifies the maximal unit width of the alignment.
-
-### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
+### 7.2.3 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
 
 ```bash
 # default
@@ -397,7 +387,28 @@ bleopt complete_menu_maxlines=-1
 
 When this value is evaluated to be a positive integer, the maximal line number of the menu is limited to that value.
 
-### 7.2.5 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
+### 7.2.4 Bleopt `menu_align_max` (Arithmetic) (v0.3)<sup><a id="bleopt-menu_align_max" href="#user-content-bleopt-menu_align_max">†</a></sup>
+
+```bash
+# default
+bleopt menu_align_max=20      # ble-0.4
+bleopt complete_menu_align=20 # ble-0.3 (obsoleted in ble-0.4)
+```
+
+This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
+This specifies the maximal unit width of the alignment.
+
+### 7.2.5 Bleopt `menu_align_min` (Arithmetic) (v0.4)<sup><a id="bleopt-menu_align_min" href="#user-content-bleopt-menu_align_min">†</a></sup>
+
+```bash
+# default
+bleopt menu_align_min=4
+```
+
+This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
+This specifies the minimal unit width of the alignment.
+
+### 7.2.6 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
 
 ```bash
 # default
@@ -411,7 +422,7 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
-### 7.2.6 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
+### 7.2.7 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
 
 ```bash
 # default
@@ -424,7 +435,7 @@ bleopt menu_desc_multicolumn_width=
 This setting specifies the minimum column width for the multicolumn description for `complete_menu_style=desc`.
 When the empty value is specified, the multicolumn mode is disabled.
 
-### 7.2.7 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.8 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 

@@ -215,10 +215,10 @@ Note that users needs to use `trap` but not `builtin trap`.
 
 ```bash
 # ble-0.4
-builtin trap -- 'ble/builtin/trap/.handler 0 EXIT; builtin eval -- "$_ble_builtin_trap_hook"' EXIT
-builtin trap -- 'ble/builtin/trap/.handler 2 INT; builtin eval -- "$_ble_builtin_trap_hook"' SIGINT
-builtin trap -- 'ble/builtin/trap/.handler 28 WINCH; builtin eval -- "$_ble_builtin_trap_hook"' SIGWINCH
-builtin trap -- 'ble-edit/exec:gexec/.TRAPDEBUG "$*" || { (($?==2)) && return 0 || break; } &>/dev/null' DEBUG
+builtin trap -- 'ble/builtin/trap/.handler 0 EXIT; builtin eval -- "$_ble_builtin_trap_postproc"' EXIT
+builtin trap -- 'ble/builtin/trap/.handler 2 INT; builtin eval -- "$_ble_builtin_trap_postproc"' SIGINT
+builtin trap -- 'ble/builtin/trap/.handler 28 WINCH; builtin eval -- "$_ble_builtin_trap_postproc"' SIGWINCH
+builtin trap -- 'ble-edit/exec:gexec/.TRAPDEBUG "$*"; builtin eval -- "$_ble_edit_exec_TRAPDEBUG_postproc"' DEBUG
 
 # ble-0.3
 builtin trap -- 'ble-edit/exec:gexec/.eval-TRAPINT' INT

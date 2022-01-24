@@ -591,11 +591,11 @@ When the empty value is specified, the ruler is disabled.  This is the default.
 When the value `empty-line` is specified, an empty line is inserted between the command and the prompt.
 When the other values are specified, the value is interpreted as an ANSI sequences, and the result is repeated to fill a line.
 
-### 4.13.12 Bleopt `prompt_command_changes_layout` (Empty/Enumerate/ANSI escape sequences) (v0.4)<sup><a id="bleopt-prompt_command_changes_layout" href="#user-content-bleopt-prompt_command_changes_layout">†</a></sup>
+### 4.13.12 Bleopt `prompt_command_changes_layout` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-prompt_command_changes_layout" href="#user-content-bleopt-prompt_command_changes_layout">†</a></sup>
 
 ```bash
 # default
-bleopt prompt_command_changes_layout ''
+bleopt prompt_command_changes_layout=
 ```
 
 This option specifies whether the commands called from the blehook `PRECMD` or the variable `PROMPT_COMMAND` output texts to the terminal and changes the layout.

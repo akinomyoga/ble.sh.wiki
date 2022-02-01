@@ -215,9 +215,9 @@ Note that users needs to use `trap` but not `builtin trap`.
 
 ```bash
 # ble-0.4
-builtin trap -- 'ble/builtin/trap/.handler 0 EXIT; builtin eval -- "$_ble_builtin_trap_postproc"' EXIT
-builtin trap -- 'ble/builtin/trap/.handler 2 INT; builtin eval -- "$_ble_builtin_trap_postproc"' SIGINT
-builtin trap -- 'ble/builtin/trap/.handler 28 WINCH; builtin eval -- "$_ble_builtin_trap_postproc"' SIGWINCH
+builtin trap -- 'ble/builtin/trap/.handler 0 EXIT; builtin eval -- "$_ble_builtin_trap_postproc" # "$_ble_builtin_trap_lastarg"' EXIT
+builtin trap -- 'ble/builtin/trap/.handler 2 INT; builtin eval -- "$_ble_builtin_trap_postproc" # "$_ble_builtin_trap_lastarg"' SIGINT
+builtin trap -- 'ble/builtin/trap/.handler 28 WINCH; builtin eval -- "$_ble_builtin_trap_postproc" # "$_ble_builtin_trap_lastarg"' SIGWINCH
 builtin trap -- 'ble-edit/exec:gexec/.TRAPDEBUG "$*"; builtin eval -- "$_ble_edit_exec_TRAPDEBUG_postproc"' DEBUG
 
 # ble-0.3
@@ -226,6 +226,7 @@ builtin trap -- 'ble/base/unload' EXIT
 builtin trap -- 'ble-edit/attach/TRAPWINCH' WINCH
 
 # Bash 3.2 and before
+builtin trap -- 'ble/builtin/trap/.handler 10 USR1; builtin eval -- "$_ble_builtin_trap_postproc" \# "$_ble_builtin_trap_lastarg"' SIGUSR1
 builtin trap -- 'ble-edit/bind/stdout/TRAPUSR1' USR1
 
 # Currently not used

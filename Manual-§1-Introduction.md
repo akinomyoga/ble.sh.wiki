@@ -158,7 +158,13 @@ blehook hook_name+=shell-command
 blehook hook_name-=shell-command
 
 # Register handler if not registered
+blehook hook_name!=shell-command
+
+# Remove duplicates and append the handler
 blehook hook_name-+=shell-command
+
+# Remove duplicates and prepend the handler
+blehook hook_name+-=shell-command
 
 # Overwrite handler (remove existing handlers)
 blehook hook_name=shell-command
@@ -235,7 +241,7 @@ bleopt editor=
 
 The option specifies the editor used for the widget `edit-and-execute` (<kbd>C-x C-e</kbd>)
 and editor for `bleopt line_limit_type=editor`.
-Possible values are, for example, `emacs -nw`, `vim` or `nano`.
+Possible values include, for example, `emacs -nw`, `vim` and `nano`.
 When this value is empty, the value of the shell variable `VISUAL` is used.
 When `VISUAL` is also empty, the value of the shell variable `EDITOR` is used.
 When `EDITOR` is also empty, commands `emacs -nw`, `vim` or `nano` are selected if available.

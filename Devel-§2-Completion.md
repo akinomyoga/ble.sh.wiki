@@ -29,7 +29,7 @@ bleopt complete_menu_style=desc
 # 2.2 Completion API for progcomp functions
 
 This section describes the APIs that can be used inside the progcomp functions specified by `complete -F func COMMAND` or defined as `ble/cmdinfo/complete:COMMAND`.
-The progcomp functions are called inside `source:argument`, so all the APIs for the completion sources can also be used from the progcomp functions.
+All the APIs for the completion sources can also be used by the progcomp functions since the progcomp functions are called inside `source:argument`.
 
 ## 2.2.1 Function `compopt`
 

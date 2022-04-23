@@ -622,21 +622,41 @@ The value of each modifier is summarized below.
 | <kbd>H-</kbd> | 16       |
 | <kbd>A-</kbd> | 32       |
 
-Here is examples of escape sequences.
+Here are examples of escape sequences.
 
-| Key combination    | Escape sequences           | Key combination    | Escape sequences             |
-|:------------------:|:--------------------------:|:------------------:|:----------------------------:|
-| <kbd>S-RET</kbd>   | <kbd>ESC [ 1 3 ; 2 u</kbd> | <kbd>C-0</kbd>     | <kbd>ESC [ 4 8 ; 5 u</kbd>   |
-| <kbd>C-RET</kbd>   | <kbd>ESC [ 1 3 ; 5 u</kbd> | <kbd>C-1</kbd>     | <kbd>ESC [ 4 9 ; 5 u</kbd>   |
-| <kbd>C-S-RET</kbd> | <kbd>ESC [ 1 3 ; 6 u</kbd> | <kbd>C-2</kbd>     | <kbd>ESC [ 5 0 ; 5 u</kbd>   |
-| <kbd>S-TAB</kbd>   | <kbd>ESC [ 9 ; 2 u</kbd>   | <kbd>C-3</kbd>     | <kbd>ESC [ 5 1 ; 5 u</kbd>   |
-| <kbd>C-TAB</kbd>   | <kbd>ESC [ 9 ; 5 u</kbd>   | <kbd>C-4</kbd>     | <kbd>ESC [ 5 2 ; 5 u</kbd>   |
-| <kbd>C-S-TAB</kbd> | <kbd>ESC [ 9 ; 6 u</kbd>   | <kbd>C-5</kbd>     | <kbd>ESC [ 5 3 ; 5 u</kbd>   |
-| <kbd>S-SP</kbd>    | <kbd>ESC [ 3 2 ; 2 u</kbd> | <kbd>C-6</kbd>     | <kbd>ESC [ 5 4 ; 5 u</kbd>   |
-| <kbd>C-S-SP</kbd>  | <kbd>ESC [ 3 2 ; 6 u</kbd> | <kbd>C-7</kbd>     | <kbd>ESC [ 5 5 ; 5 u</kbd>   |
-| <kbd>S-BS</kbd>    | <kbd>ESC [ 8 ; 2 u</kbd>   | <kbd>C-8</kbd>     | <kbd>ESC [ 5 6 ; 5 u</kbd>   |
-| <kbd>C-S-BS</kbd>  | <kbd>ESC [ 8 ; 6 u</kbd>   | <kbd>C-9</kbd>     | <kbd>ESC [ 5 7 ; 5 u</kbd>   |
-| <kbd>C-S-a</kbd>   | <kbd>ESC [ 9 7 ; 6 u</kbd> | <kbd>C-S-z</kbd>   | <kbd>ESC [ 1 2 2 ; 6 u</kbd> |
+| Key combination    | Escape sequence            | Key combination  | Escape sequence              |
+|:------------------:|:--------------------------:|:----------------:|:----------------------------:|
+| <kbd>S-RET</kbd>   | <kbd>ESC [ 1 3 ; 2 u</kbd> | <kbd>C-0</kbd>   | <kbd>ESC [ 4 8 ; 5 u</kbd>   |
+| <kbd>C-RET</kbd>   | <kbd>ESC [ 1 3 ; 5 u</kbd> | <kbd>C-1</kbd>   | <kbd>ESC [ 4 9 ; 5 u</kbd>   |
+| <kbd>C-S-RET</kbd> | <kbd>ESC [ 1 3 ; 6 u</kbd> | <kbd>C-2</kbd>   | <kbd>ESC [ 5 0 ; 5 u</kbd>   |
+| <kbd>S-TAB</kbd>   | <kbd>ESC [ 9 ; 2 u</kbd>   | <kbd>C-3</kbd>   | <kbd>ESC [ 5 1 ; 5 u</kbd>   |
+| <kbd>C-TAB</kbd>   | <kbd>ESC [ 9 ; 5 u</kbd>   | <kbd>C-4</kbd>   | <kbd>ESC [ 5 2 ; 5 u</kbd>   |
+| <kbd>C-S-TAB</kbd> | <kbd>ESC [ 9 ; 6 u</kbd>   | <kbd>C-5</kbd>   | <kbd>ESC [ 5 3 ; 5 u</kbd>   |
+| <kbd>S-SP</kbd>    | <kbd>ESC [ 3 2 ; 2 u</kbd> | <kbd>C-6</kbd>   | <kbd>ESC [ 5 4 ; 5 u</kbd>   |
+| <kbd>C-S-SP</kbd>  | <kbd>ESC [ 3 2 ; 6 u</kbd> | <kbd>C-7</kbd>   | <kbd>ESC [ 5 5 ; 5 u</kbd>   |
+| <kbd>S-BS</kbd>    | <kbd>ESC [ 8 ; 2 u</kbd>   | <kbd>C-8</kbd>   | <kbd>ESC [ 5 6 ; 5 u</kbd>   |
+| <kbd>C-S-BS</kbd>  | <kbd>ESC [ 8 ; 6 u</kbd>   | <kbd>C-9</kbd>   | <kbd>ESC [ 5 7 ; 5 u</kbd>   |
+| <kbd>C-S-a</kbd>   | <kbd>ESC [ 9 7 ; 6 u</kbd> | <kbd>C-S-z</kbd> | <kbd>ESC [ 1 2 2 ; 6 u</kbd> |
+
+Most terminals support the following function-key modification by default, but, in case not, these can also be configured.
+The sequences of <kbd>insert</kbd>, <kbd>delete</kbd>, and <kbd>prior</kbd> depend on the terminal type, xterm-like one or vt100-like one.
+Modern terminals are basically xterm-like.
+
+| Key combination                  | Escape sequence          | Key combination     | Escape sequence          | Key combination       | Escape sequence          |
+|:--------------------------------:|:------------------------:|:-------------------:|:------------------------:|-----------------------|--------------------------|
+| <kbd>S-up</kbd>                  | <kbd>ESC [ 1 ; 2 A</kbd> | <kbd>C-up</kbd>     | <kbd>ESC [ 1 ; 5 A</kbd> | <kbd>C-S-up</kbd>     | <kbd>ESC [ 1 ; 6 A</kbd> |
+| <kbd>S-down</kbd>                | <kbd>ESC [ 1 ; 2 B</kbd> | <kbd>C-down</kbd>   | <kbd>ESC [ 1 ; 5 B</kbd> | <kbd>C-S-down</kbd>   | <kbd>ESC [ 1 ; 6 B</kbd> |
+| <kbd>S-right</kbd>               | <kbd>ESC [ 1 ; 2 C</kbd> | <kbd>C-right</kbd>  | <kbd>ESC [ 1 ; 5 C</kbd> | <kbd>C-S-right</kbd>  | <kbd>ESC [ 1 ; 6 C</kbd> |
+| <kbd>S-left</kbd>                | <kbd>ESC [ 1 ; 2 D</kbd> | <kbd>C-left</kbd>   | <kbd>ESC [ 1 ; 5 D</kbd> | <kbd>C-S-left</kbd>   | <kbd>ESC [ 1 ; 6 D</kbd> |
+| <kbd>S-home</kbd>                | <kbd>ESC [ 1 ; 2 H</kbd> | <kbd>C-home</kbd>   | <kbd>ESC [ 1 ; 5 H</kbd> | <kbd>C-S-home</kbd>   | <kbd>ESC [ 1 ; 6 H</kbd> |
+| <kbd>S-end</kbd>                 | <kbd>ESC [ 1 ; 2 F</kbd> | <kbd>C-end</kbd>    | <kbd>ESC [ 1 ; 5 F</kbd> | <kbd>C-S-end</kbd>    | <kbd>ESC [ 1 ; 6 F</kbd> |
+| <kbd>S-insert</kbd> (xterm-like) | <kbd>ESC [ 2 ; 2 ~</kbd> | <kbd>C-insert</kbd> | <kbd>ESC [ 2 ; 5 ~</kbd> | <kbd>C-S-insert</kbd> | <kbd>ESC [ 2 ; 6 ~</kbd> |
+| <kbd>S-delete</kbd> (xterm-like) | <kbd>ESC [ 3 ; 2 ~</kbd> | <kbd>C-delete</kbd> | <kbd>ESC [ 3 ; 5 ~</kbd> | <kbd>C-S-delete</kbd> | <kbd>ESC [ 3 ; 6 ~</kbd> |
+| <kbd>S-prior</kbd>  (xterm-like) | <kbd>ESC [ 5 ; 2 ~</kbd> | <kbd>C-prior</kbd>  | <kbd>ESC [ 5 ; 5 ~</kbd> | <kbd>C-S-prior</kbd>  | <kbd>ESC [ 5 ; 6 ~</kbd> |
+| <kbd>S-insert</kbd> (vt100-like) | <kbd>ESC [ 1 ; 2 ~</kbd> | <kbd>C-insert</kbd> | <kbd>ESC [ 1 ; 5 ~</kbd> | <kbd>C-S-insert</kbd> | <kbd>ESC [ 1 ; 6 ~</kbd> |
+| <kbd>S-delete</kbd> (vt100-like) | <kbd>ESC [ 4 ; 2 ~</kbd> | <kbd>C-delete</kbd> | <kbd>ESC [ 4 ; 5 ~</kbd> | <kbd>C-S-delete</kbd> | <kbd>ESC [ 4 ; 6 ~</kbd> |
+| <kbd>S-prior</kbd>  (vt100-like) | <kbd>ESC [ 3 ; 2 ~</kbd> | <kbd>C-prior</kbd>  | <kbd>ESC [ 3 ; 5 ~</kbd> | <kbd>C-S-prior</kbd>  | <kbd>ESC [ 3 ; 6 ~</kbd> |
+| <kbd>S-next</kbd>                | <kbd>ESC [ 6 ; 2 ~</kbd> | <kbd>C-next</kbd>   | <kbd>ESC [ 6 ; 5 ~</kbd> | <kbd>C-S-next</kbd>   | <kbd>ESC [ 6 ; 6 ~</kbd> |
 
 ## 3.7 Input settings
 

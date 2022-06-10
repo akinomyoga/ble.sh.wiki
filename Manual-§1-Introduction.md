@@ -189,6 +189,31 @@ blehook
 
 In the hooks `PRECMD`, `PREEXEC`, `POSTEXEC`, and `ERR`, the array `BLE_PIPESTATUS`, which contains the value of `PIPESTATUS` for the previous command, is available.
 
+For example, if one wants to cancel the addition of the current command in the command history, `ADDHISTORY` hook may be configured in the following way:
+
+```bash
+# blerc
+
+function my/addhistory.hook {
+  local command=$1 pattern='<some pattern>'     # <-- Here, <some pattern> is an exclude glob pattern for the command
+  [[ $command != $pattern ]]
+}
+blehook ADDHISTORY=my/addhistory.hook
+```
+
+If one wants to register a transformed command instead of the real command that has been executed, one can cancel the addition and instead manually add a history entry:
+
+```bash
+# blerc
+
+function my/addhistory.hook {
+  local command=$1
+  history -s "$(transform "$command")"      # <-- Manually registers a string, where "transform" is an appropriate command to transform the command
+  return 1                                  # <-- Always cancels the automatic registration
+}
+blehook ADDHISTORY=my/addhistory.hook
+```
+
 ## 1.3 Basic settings
 
 ### 1.3.1 Bleopt `char_width_mode` ―East_Asian_Width―<sup><a id="bleopt-char_width_mode" href="#user-content-bleopt-char_width_mode">†</a></sup>

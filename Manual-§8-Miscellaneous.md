@@ -189,6 +189,15 @@ bleopt_syntax_debug=
 When a non-empty value is specified to this option, displays the internal syntax analysis information and the syntax tree.
 This is only effective in devel versions.
 
+### 8.3.9 Bleopt `debug_xtrace` (Empty/Filename)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
+
+```bash
+# default
+bleopt_debug_xtrace=
+```
+
+When a filename is specified, the xtrace log (internally enabled by `set -x`) for `ble.sh`'s internal processing is written to the file.
+
 ## 8.4 Limitations of `ble.sh`
 
 `ble.sh` overwrites the user settings by `.inputrc` or by builtin command `bind`.

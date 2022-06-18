@@ -73,7 +73,7 @@ Emacs 編集モードは基本的に「4. コマンドライン編集」で説�
 | <kbd>C-x C-v</kbd>             | `display-shell-version` | 現在のシェルバージョンを表示 |
 | <kbd>C-z</kbd>, <kbd>M-z</kbd> | (command) `fg`          | 一時停止中のジョブを再開     |
 
-## 5.3 Emacs 編集モード特有の設定
+## 5.3 Emacs 編集モード特有の設定<a id="sec-emacs-mode-settings" href="#user-content-sec-emacs-mode-settings">†</a>
 
 Emacs 編集モード特有の設定は hook `keymap_emacs_load` 経由で実行することができます。
 
@@ -89,6 +89,24 @@ blehook/eval-after-load keymap_emacs my/emacs-load-hook
 # ble-0.3以前
 # ble/array#push _ble_keymap_emacs_load_hook my/emacs-load-hook
 ```
+
+### 5.3.1 設定変数 `keymap_emacs_mode_string_multiline` (ANSI制御シーケンス) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+
+[ 注意: 以下の設定は `keymap_emacs_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-emacs-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_emacs_load
+
+# 既定値
+bleopt keymap_emacs_mode_string_multiline=$'\e[1m-- MULTILINE --\e[m'
+
+# 複数行編集モードでも モード名を表示しない
+bleopt keymap_emacs_mode_string_multiline=
+```
+
+複数行編集モードにおいてinfo行に表示するモード名を指定します。
+空文字列が指定されている時は、複数行編集モードにあってもモード名は表示されません。
 
 ----
 [ **日本語** | [[English|Manual-§5-Emacs-Mode]] ] ≫

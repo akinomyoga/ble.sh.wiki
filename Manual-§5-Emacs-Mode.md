@@ -73,7 +73,7 @@ The specific bindings in Emacs editing mode explained here.
 | <kbd>C-x C-v</kbd>             | `display-shell-version` | Display the shell version        |
 | <kbd>C-z</kbd>, <kbd>M-z</kbd> | (command) `fg`          | Resume the stopped job           |
 
-## 5.3 Settings specific to Emacs editing mode
+## 5.3 Settings specific to Emacs editing mode<a id="sec-emacs-mode-settings" href="#user-content-sec-emacs-mode-settings">†</a>
 
 Settings specific to Emacs editing mode can be performed through the hook `keymap_emacs_load`.
 
@@ -89,6 +89,24 @@ blehook/eval-after-load keymap_emacs my/emacs-load-hook
 # ble-0.3 and before
 # ble/array#push _ble_keymap_emacs_load_hook my/emacs-load-hook
 ```
+
+### 5.3.1 Bleopt `keymap_emacs_mode_string_multiline` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+
+[ Note: Please specify the following settings through the hook `keymap_emacs_load`.
+See [the code example at the section beginning](#user-content-sec-emacs-mode-settings). ]
+
+```bash
+# hook:keymap_emacs_load
+
+# default
+bleopt keymap_emacs_mode_string_multiline=$'\e[1m-- MULTILINE --\e[m'
+
+# Do not show the mode string in the multiline editing mode
+bleopt keymap_emacs_mode_string_multiline=
+```
+
+This option specifies the mode string shown in the information line in the multiline editing mode.
+When an empty string is specified, the mode string is not shown in the multiline editing mode.
 
 ----
 [ [[日本語|説明書-§5-Emacs]] | **English** ] ≫

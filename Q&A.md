@@ -1,31 +1,40 @@
 [ [[日本語|質問と回答]] | **English** ]
 
-## Q1. Can I import filename highlighting settings from `LS_COLORS`?
+<!-- ###################################################################### -->
+<details><summary><big>🎨 Can I import filename highlighting settings from <cpde>LS_COLORS</code>?</big></summary>
+
 ```bash
 # blerc
 bleopt filename_ls_colors="$LS_COLORS"
 ```
-Links: [O](https://github.com/trapd00r/zsh-syntax-highlighting-filetypes),
+Links:
+<!-- [O](https://github.com/trapd00r/zsh-syntax-highlighting-filetypes), -->
 [S](https://github.com/akinomyoga/ble.sh/issues/19#issuecomment-447623999)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>🎨 Can I use SGR parameters to configure faces?</big></summary>
 
-## Q2. Can I use SGR parameters to configure faces?
 ```bash
 # blerc
 ble-face filename_directory=sgrspec:'1;34'
 ```
 Links: [R](https://github.com/akinomyoga/ble.sh/issues/19)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to turn off auto-complete?</big></summary>
 
-## Q3. How to turn off auto-complete?
 ```bash
 # blerc
 bleopt complete_auto_complete=
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/23)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to set a delay of auto-complete?</big></summary>
 
-## Q4. How to set a delay of auto-complete?
 ```bash
 # blerc
 
@@ -35,18 +44,22 @@ bleopt complete_auto_delay=300
 # Example 2: 10 msec
 bleopt complete_auto_delay=10
 ```
-Links: [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L256)
+<!-- Links: [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L256) -->
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ Can I share command history with other bash sessions?</big></summary>
 
-## Q5. Can I share command history with other bash sessions?
 ```bash
 # blerc
 bleopt history_share=1
 ```
 Links: [S](https://github.com/akinomyoga/ble.sh/issues/24#issuecomment-507234933)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to bind "simultaneous key combinations" (as in <code>key-chord.el</code> or <code>vim-arpeggio</code>)?</big></summary>
 
-## Q6. How to bind "simultaneous key combinations" (as in `key-chord.el` or `vim-arpeggio`)?
 ```bash
 # blerc
 
@@ -62,9 +75,11 @@ bleopt vim_arpeggio_timeoutlen=40
 ble/lib/vim-arpeggio.sh/bind -m vi_imap -f jk vi_imap/normal-mode
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to edit a command line in vim (like <code>v</code> in default Bash <code>vi-command</code> map)?</big></summary>
 
-## Q7. How to edit a command line in vim (like `v` in default Bash `vi-command` map)?
 ```bash
 # blerc
 
@@ -78,17 +93,21 @@ ble-bind -m vi_imap -f 'C-x C-v' 'edit-and-execute-command'
 ble-bind -m vi_nmap -f 'C-x C-v' 'vi-command/edit-and-execute-command'
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31#issuecomment-550660964)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to enable case-insensitive completion?</big></summary>
 
-## Q8. How to enable case-insensitive completion?
 ```bash
 # blerc
 bind 'set completion-ignore-case on'
 ```
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
+</details>
 
+<!-- ###################################################################### -->
+<details><summary><big>🎨 How to change the color of suggestions of auto-complete?</big></summary>
 
-## Q9. How to change the color of suggestions of auto-complete?
 ```bash
 # blerc
 
@@ -107,12 +126,13 @@ ble-face auto_complete='fg=gray'
 # Example 5
 ble-face auto_complete='fg=242,italic'
 ```
-Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh),
-[E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305),
-[E](https://github.com/MohamedElsiddig/MyDotFiles/blob/afbe74f3a9938aa862c45b3308d2365dc974a0fb/blerc#L324)
+Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh).
+<!-- [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305), -->
+<!-- [E](https://github.com/MohamedElsiddig/MyDotFiles/blob/afbe74f3a9938aa862c45b3308d2365dc974a0fb/blerc#L324) -->
+</details>
 
-
-## Q10. How to turn off the exit status mark `[ble: exit ???]`?
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to turn off the exit status mark <code>[ble: exit ???]</code>?</big></summary>
 
 ```bash
 # blerc
@@ -123,8 +143,10 @@ By default, `ble.sh` outputs a line like `[ble: exit ???]` after the command wit
 To turn off this behavior, you can set empty string to the ble option `exec_errexit_mark`.
 
 Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh#comment2288342_1512656)
+</details>
 
-## Q11. `M-right` does not work in my terminal.
+<!-- ###################################################################### -->
+<details><summary><big>⌨ <kbd>M-right</kbd> does not work in my terminal.</big></summary>
 
 This is related to your setting of the Meta key in the terminal.
 There are historically two different roles for Meta key in terminals:
@@ -166,8 +188,10 @@ setting could vary.  Below is the setting for iTerm2:
   please set "Left ⌥ Key" to be "Meta" and "Right ⌥ Key" to "Esc+".
 
 Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+</details>
 
-## Q12. How to use special key combinations such as `S-RET`, etc?
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to use special key combinations such as <kbd>S-RET</kbd>, etc?</big></summary>
 
 If you use the terminal with the feature called `modifyOtherKeys`, you can use these key combinations by default.
 If your terminal doesn't support `modifyOtherKeys` but can be configured to send specified escape sequences,
@@ -190,8 +214,10 @@ For the detailed description, please see
 [this section](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A73-Key-Binding#36-settings-for-modifyotherkeys) in the manual.
 
 Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+</details>
 
-## Q13. Can I change the word delimiter for `M-right` to accept a word in auto-comlete?
+<!-- ###################################################################### -->
+<details><summary><big>⌨ Can I change the word delimiter for <kbd>M-right</kbd> to accept a word in auto-comlete?</big></summary>
 
 Ble option [`complete_auto_wordbreaks`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A77-Completion#734-bleopt-complete_auto_wordbreaks-emptynon-empty-v04) can be used to configure the word delimiter in auto-complete mode.
 
@@ -204,28 +230,42 @@ bleopt complete_auto_wordbreaks=$' \t\n/'
 ```
 
 Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339)
+</details>
 
-## Q14. How to cancel menu-complete?
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to cancel menu-complete?</big></summary>
+
+Press <kbd>C-g</kbd>.
 
 Links: [Q](https://github.com/akinomyoga/ble.sh/issues/34)
+</details>
 
-## Q15. How to hide the mode line in Vim editing mode
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to hide the mode line in Vim editing mode</big></summary>
 
 Links: [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+</details>
 
-## Q16. How to show current vim mode in the prompt
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to show current vim mode in the prompt</big></summary>
 
 See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+</details>
 
-## Q17. How to achieve p10k transient prompt in ble.sh
-
-See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
-
-## Q18. How to print the command time in the prompt
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to achieve p10k transient prompt in ble.sh</big></summary>
 
 See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+</details>
 
-## Q19. How to run command by single RET in nsearch mode?
+<!-- ###################################################################### -->
+<details><summary><big>⚙️ How to print the command time in the prompt</big></summary>
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to run command by single RET in nsearch mode?</big></summary>
 
 You can specify `immediate-accept` option to the nsearch widget.
 For example, when you configure <kbd>up</kbd> and <kbd>down</kbd> for nsearch,
@@ -236,10 +276,10 @@ ble-bind -f down 'history-search-forward immediate-accept'
 ```
 
 Links: [comment](https://github.com/akinomyoga/ble.sh/issues/80#issuecomment-826129833)
+</details>
 
-## ⌨ Q20. How to run command by RET / C-m in MULTILINE mode?
-
-You can use the following keybinding settings
+<!-- ###################################################################### -->
+<details><summary><big>⌨ How to run command by <kbd>RET</kbd> / <kbd>C-m</kbd> in MULTILINE mode?</big></summary>
 
 ```bash
 # For emacs editing mode
@@ -252,6 +292,7 @@ ble-bind -m vi_imap -f 'RET' 'accept-line'
 ble-bind -m vi_nmap -f 'C-m' 'accept-line'
 ble-bind -m vi_nmap -f 'RET' 'accept-line'
 ```
+</details>
 
 ---
 [ [[日本語|質問と回答]] | **English** ]

@@ -1,64 +1,9 @@
 [ [[日本語|質問と回答]] | **English** ]
 
-<!-- ###################################################################### -->
-<details><summary><big>🎨 Can I import filename highlighting settings from <cpde>LS_COLORS</code>?</big></summary>
-
-```bash
-# blerc
-bleopt filename_ls_colors="$LS_COLORS"
-```
-Links:
-<!-- [O](https://github.com/trapd00r/zsh-syntax-highlighting-filetypes), -->
-[S](https://github.com/akinomyoga/ble.sh/issues/19#issuecomment-447623999)
-</details>
+## Keybindings
 
 <!-- ###################################################################### -->
-<details><summary><big>🎨 Can I use SGR parameters to configure faces?</big></summary>
-
-```bash
-# blerc
-ble-face filename_directory=sgrspec:'1;34'
-```
-Links: [R](https://github.com/akinomyoga/ble.sh/issues/19)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to turn off auto-complete?</big></summary>
-
-```bash
-# blerc
-bleopt complete_auto_complete=
-```
-Links: [Q](https://github.com/akinomyoga/ble.sh/issues/23)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to set a delay of auto-complete?</big></summary>
-
-```bash
-# blerc
-
-# Example 1: 300 msec
-bleopt complete_auto_delay=300
-
-# Example 2: 10 msec
-bleopt complete_auto_delay=10
-```
-<!-- Links: [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L256) -->
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ Can I share command history with other bash sessions?</big></summary>
-
-```bash
-# blerc
-bleopt history_share=1
-```
-Links: [S](https://github.com/akinomyoga/ble.sh/issues/24#issuecomment-507234933)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⌨ How to bind "simultaneous key combinations" (as in <code>key-chord.el</code> or <code>vim-arpeggio</code>)?</big></summary>
+<details><summary>⌨ How to bind "simultaneous key combinations" (as in <code>key-chord.el</code> or <code>vim-arpeggio</code>)?</summary>
 
 ```bash
 # blerc
@@ -78,7 +23,7 @@ Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31)
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⌨ How to edit a command line in vim (like <code>v</code> in default Bash <code>vi-command</code> map)?</big></summary>
+<details><summary>⌨ How to edit a command line in vim (like <code>v</code> in default Bash <code>vi-command</code> map)?</summary>
 
 ```bash
 # blerc
@@ -96,57 +41,7 @@ Links: [Q](https://github.com/akinomyoga/ble.sh/issues/31#issuecomment-550660964
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⚙️ How to enable case-insensitive completion?</big></summary>
-
-```bash
-# blerc
-bind 'set completion-ignore-case on'
-```
-Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>🎨 How to change the color of suggestions of auto-complete?</big></summary>
-
-```bash
-# blerc
-
-# Example 1
-ble-face auto_complete='fg=242,bg=235'
-
-# Example 2
-ble-face auto_complete='fg=white,bg=69'
-
-# Example 3
-ble-face auto_complete='fg=240,underline,italic'
-
-# Example 4
-ble-face auto_complete='fg=gray'
-
-# Example 5
-ble-face auto_complete='fg=242,italic'
-```
-Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh).
-<!-- [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305), -->
-<!-- [E](https://github.com/MohamedElsiddig/MyDotFiles/blob/afbe74f3a9938aa862c45b3308d2365dc974a0fb/blerc#L324) -->
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to turn off the exit status mark <code>[ble: exit ???]</code>?</big></summary>
-
-```bash
-# blerc
-bleopt exec_errexit_mark=
-```
-
-By default, `ble.sh` outputs a line like `[ble: exit ???]` after the command with non-zero exit status.
-To turn off this behavior, you can set empty string to the ble option `exec_errexit_mark`.
-
-Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh#comment2288342_1512656)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⌨ <kbd>M-right</kbd> does not work in my terminal.</big></summary>
+<details><summary>⌨ <kbd>M-right</kbd> does not work in my terminal.</summary>
 
 This is related to your setting of the Meta key in the terminal.
 There are historically two different roles for Meta key in terminals:
@@ -191,7 +86,7 @@ Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⌨ How to use special key combinations such as <kbd>S-RET</kbd>, etc?</big></summary>
+<details><summary>⌨ How to use special key combinations such as <kbd>S-RET</kbd>, etc?</summary>
 
 If you use the terminal with the feature called `modifyOtherKeys`, you can use these key combinations by default.
 If your terminal doesn't support `modifyOtherKeys` but can be configured to send specified escape sequences,
@@ -217,7 +112,7 @@ Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⌨ Can I change the word delimiter for <kbd>M-right</kbd> to accept a word in auto-comlete?</big></summary>
+<details><summary>⌨ Can I change the word delimiter for <kbd>M-right</kbd> to accept a word in auto-comlete?</summary>
 
 Ble option [`complete_auto_wordbreaks`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A77-Completion#734-bleopt-complete_auto_wordbreaks-emptynon-empty-v04) can be used to configure the word delimiter in auto-complete mode.
 
@@ -233,39 +128,7 @@ Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⌨ How to cancel menu-complete?</big></summary>
-
-Press <kbd>C-g</kbd>.
-
-Links: [Q](https://github.com/akinomyoga/ble.sh/issues/34)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to hide the mode line in Vim editing mode</big></summary>
-
-Links: [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to show current vim mode in the prompt</big></summary>
-
-See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to achieve p10k transient prompt in ble.sh</big></summary>
-
-See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⚙️ How to print the command time in the prompt</big></summary>
-
-See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
-</details>
-
-<!-- ###################################################################### -->
-<details><summary><big>⌨ How to run command by single RET in nsearch mode?</big></summary>
+<details><summary>⌨ How to run the command by a single <kbd>RET</kbd> in nsearch mode?</summary>
 
 You can specify `immediate-accept` option to the nsearch widget.
 For example, when you configure <kbd>up</kbd> and <kbd>down</kbd> for nsearch,
@@ -279,7 +142,7 @@ Links: [comment](https://github.com/akinomyoga/ble.sh/issues/80#issuecomment-826
 </details>
 
 <!-- ###################################################################### -->
-<details><summary><big>⌨ How to run command by <kbd>RET</kbd> / <kbd>C-m</kbd> in MULTILINE mode?</big></summary>
+<details><summary>⌨ How to run the command by <kbd>RET</kbd> / <kbd>C-m</kbd> in MULTILINE mode?</summary>
 
 ```bash
 # For emacs editing mode
@@ -292,6 +155,153 @@ ble-bind -m vi_imap -f 'RET' 'accept-line'
 ble-bind -m vi_nmap -f 'C-m' 'accept-line'
 ble-bind -m vi_nmap -f 'RET' 'accept-line'
 ```
+</details>
+
+## Highlighting
+
+<!-- ###################################################################### -->
+<details><summary>🎨 Can I import filename highlighting settings from <code>$LS_COLORS</code>?</summary>
+
+```bash
+# blerc
+bleopt filename_ls_colors="$LS_COLORS"
+```
+Links:
+<!-- [O](https://github.com/trapd00r/zsh-syntax-highlighting-filetypes), -->
+[S](https://github.com/akinomyoga/ble.sh/issues/19#issuecomment-447623999)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>🎨 Can I use SGR parameters to configure faces?</summary>
+
+```bash
+# blerc
+ble-face filename_directory=sgrspec:'1;34'
+```
+Links: [R](https://github.com/akinomyoga/ble.sh/issues/19)
+</details>
+
+## Completions
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to turn off auto-complete?</summary>
+
+```bash
+# blerc
+bleopt complete_auto_complete=
+```
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/23)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to set a delay of auto-complete?</summary>
+
+```bash
+# blerc
+
+# Example 1: 300 msec
+bleopt complete_auto_delay=300
+
+# Example 2: 10 msec
+bleopt complete_auto_delay=10
+```
+<!-- Links: [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L256) -->
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to enable case-insensitive completion?</summary>
+
+```bash
+# blerc
+bind 'set completion-ignore-case on'
+```
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>🎨 How to change the color of suggestions of auto-complete?</summary>
+
+```bash
+# blerc
+
+# Example 1
+ble-face auto_complete='fg=242,bg=235'
+
+# Example 2
+ble-face auto_complete='fg=white,bg=69'
+
+# Example 3
+ble-face auto_complete='fg=240,underline,italic'
+
+# Example 4
+ble-face auto_complete='fg=gray'
+
+# Example 5
+ble-face auto_complete='fg=242,italic'
+```
+Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh).
+<!-- [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305), -->
+<!-- [E](https://github.com/MohamedElsiddig/MyDotFiles/blob/afbe74f3a9938aa862c45b3308d2365dc974a0fb/blerc#L324) -->
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⌨ How to cancel menu-complete?</summary>
+
+Press <kbd>C-g</kbd>.
+
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/34)
+</details>
+
+## Prompt
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to turn off the exit status mark <code>[ble: exit ???]</code>?</summary>
+
+```bash
+# blerc
+bleopt exec_errexit_mark=
+```
+
+By default, `ble.sh` outputs a line like `[ble: exit ???]` after the command with non-zero exit status.
+To turn off this behavior, you can set empty string to the ble option `exec_errexit_mark`.
+
+Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh#comment2288342_1512656)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to hide the mode line in Vim editing mode</summary>
+
+Links: [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to show current vim mode in the prompt</summary>
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631273762)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to achieve p10k transient prompt in ble.sh</summary>
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to print the command time in the prompt</summary>
+
+See [this comment](https://github.com/akinomyoga/ble.sh/issues/57#issuecomment-631870907)
+</details>
+
+## Misc
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ Can I share the command history with other bash sessions?</summary>
+
+```bash
+# blerc
+bleopt history_share=1
+```
+Links: [S](https://github.com/akinomyoga/ble.sh/issues/24#issuecomment-507234933)
 </details>
 
 ---

@@ -237,5 +237,21 @@ ble-bind -f down 'history-search-forward immediate-accept'
 
 Links: [comment](https://github.com/akinomyoga/ble.sh/issues/80#issuecomment-826129833)
 
+## ⌨ Q20. How to run command by RET / C-m in MULTILINE mode?
+
+You can use the following keybinding settings
+
+```bash
+# For emacs editing mode
+ble-bind -m emacs -f 'C-m' 'accept-line'
+ble-bind -m emacs -f 'RET' 'accept-line'
+
+# For vim editing mode
+ble-bind -m vi_imap -f 'C-m' 'accept-line'
+ble-bind -m vi_imap -f 'RET' 'accept-line'
+ble-bind -m vi_nmap -f 'C-m' 'accept-line'
+ble-bind -m vi_nmap -f 'RET' 'accept-line'
+```
+
 ---
 [ [[日本語|質問と回答]] | **English** ]

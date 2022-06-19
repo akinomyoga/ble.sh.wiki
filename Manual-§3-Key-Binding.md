@@ -797,6 +797,19 @@ When Bash is in Vi editing mode (`set -o vi`), Vim editing mode of `ble.sh` is e
 When the value `emacs` is set, Emacs editing mode of `ble.sh` is always used regardless of the state of Bash's editing mode.
 When the value `vi` is set, Vim editing mode of `ble.sh` is always used.
 
+### 3.7.13 Bleopt `term_bracketed_paste_mode` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-term_bracketed_paste_mode" href="#user-content-bleopt-term_bracketed_paste_mode">†</a></sup>
+
+```bash
+# bashrc
+
+# default
+bleopt term_bracketed_paste_mode=on
+bind 'set enable-bracketed-paste on'
+```
+
+When a non-empty value is specified, the terminal's Bracketed Paste Mode (DEC mode 2004) is enabled.
+This setting is synchronized with the readline variable `enable-bracketed-paste`.
+
 ----
 [ [[日本語|説明書-§3-キーバインディング]] | **English** ] ≫
 Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]

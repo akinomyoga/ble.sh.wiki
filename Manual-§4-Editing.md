@@ -445,7 +445,7 @@ the expanded results are split by the character `CHAR`
 and arranged to fill the line just like the text justification.
 
 
-### 4.12.13 Face `prompt_status_line`<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
+### 4.12.13 Face `prompt_status_line` (v0.4)<sup><a id="face-prompt_status_line" href="#user-content-face-prompt_status_line">†</a></sup>
 
 ```bash
 # default

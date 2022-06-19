@@ -244,7 +244,7 @@ The face for the quotation marks.
 ble-face syntax_quotation='fg=green,bold'
 ```
 
-### 2.2.12 Face `syntax_escape`<sup><a id="face-syntax_escape" href="#user-content-face-syntax_escape">†</a></sup>
+### 2.2.12 Face `syntax_escape` (v0.4)<sup><a id="face-syntax_escape" href="#user-content-face-syntax_escape">†</a></sup>
 
 The face for the escape of the form `\?`.
 
@@ -442,7 +442,7 @@ The face for the directory names in command highlighting.
 ble-face command_directory='fg=26,underline'
 ```
 
-### 2.2.34 Face `argument_option`<sup><a id="face-argument_option" href="#user-content-face-argument_option">†</a></sup>
+### 2.2.34 Face `argument_option` (v0.4)<sup><a id="face-argument_option" href="#user-content-face-argument_option">†</a></sup>
 
 The face for the option names such as `-h` and `--help`.
 
@@ -451,7 +451,7 @@ The face for the option names such as `-h` and `--help`.
 ble-face argument_option='fg=teal'
 ```
 
-### 2.2.35 Face `argument_error`<sup><a id="face-argument_error" href="#user-content-face-argument_error">†</a></sup>
+### 2.2.35 Face `argument_error` (v0.4)<sup><a id="face-argument_error" href="#user-content-face-argument_error">†</a></sup>
 
 The face for the errors of the command-line arguments.
 

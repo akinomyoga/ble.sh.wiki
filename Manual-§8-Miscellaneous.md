@@ -189,7 +189,7 @@ bleopt_syntax_debug=
 When a non-empty value is specified to this option, displays the internal syntax analysis information and the syntax tree.
 This is only effective in devel versions.
 
-### 8.3.9 Bleopt `debug_xtrace` (Empty/Filename)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
+### 8.3.9 Bleopt `debug_xtrace` (Empty/Filename) (v0.4)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
 
 ```bash
 # default

@@ -435,7 +435,7 @@ bleopt menu_desc_multicolumn_width=
 This setting specifies the minimum column width for the multicolumn description for `complete_menu_style=desc`.
 When the empty value is specified, the multicolumn mode is disabled.
 
-### 7.2.8 Face `cmdinfo_cd_cdpath`<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.8 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 

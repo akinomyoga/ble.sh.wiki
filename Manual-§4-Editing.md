@@ -706,6 +706,19 @@ This option specifies the maximal number of characters which can be appended int
 When this option has a positive value, commands with the length longer than the value is not appended to the history.
 When this option has a non-positive value, commands are always appended to the history regardless of their length.
 
+### 4.13.22 Bleopt `history_erasedups_limit` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-history_erasedups_limit" href="#user-content-bleopt-history_erasedups_limit">†</a></sup>
+
+```bash
+# default
+bleopt history_erasedups_limit=0
+```
+
+This option controls the target range in the command history for `erasedups`, which is performed when it is specified in `HISTCONTROL`.
+When this option has an empty value, the target range is the entire history as in the plain Bash.
+When this option evaluates to a positive integer `count`, the target range is the last `n` entries in the command history.
+When this option evaluates to a non-positive integer `offset`, `offset` specifies the beginning of the target range relative to the history count at the session start.
+The end of the target range is always the end of the command history.
+
 ----
 [ [[日本語|説明書-§4-編集]] | **English** ] ≫
 Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]

@@ -715,7 +715,7 @@ bleopt history_erasedups_limit=0
 
 This option controls the target range in the command history for `erasedups`, which is performed when it is specified in `HISTCONTROL`.
 When this option has an empty value, the target range is the entire history as in the plain Bash.
-When this option evaluates to a positive integer `count`, the target range is the last `n` entries in the command history.
+When this option evaluates to a positive integer `count`, the target range is the last `count` entries in the command history.
 When this option evaluates to a non-positive integer `offset`, `offset` specifies the beginning of the target range relative to the history count at the session start.
 The end of the target range is always the end of the command history.
 

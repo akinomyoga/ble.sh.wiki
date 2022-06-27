@@ -198,6 +198,15 @@ bleopt_debug_xtrace=
 
 When a filename is specified, the xtrace log (internally enabled by `set -x`) for `ble.sh`'s internal processing is written to the file.
 
+### 8.3.10 Bleopt `debug_xtrace_ps4` (Prompt string) (v0.4)<sup><a id="bleopt-debug_xtrace_ps4" href="#user-content-bleopt-debug_xtrace_ps4">†</a></sup>
+
+```bash
+# default
+bleopt_debug_xtrace_ps4='+ '
+```
+
+This option specifies the value of `PS4` for `xtrace` enabled by `bleopt debug_xtrace`.
+
 ## 8.4 Limitations of `ble.sh`
 
 `ble.sh` overwrites the user settings by `.inputrc` or by builtin command `bind`.

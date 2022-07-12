@@ -90,7 +90,23 @@ blehook/eval-after-load keymap_emacs my/emacs-load-hook
 # ble/array#push _ble_keymap_emacs_load_hook my/emacs-load-hook
 ```
 
-### 5.3.1 設定変数 `keymap_emacs_mode_string_multiline` (ANSI制御シーケンス) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+### 5.3.1 設定変数 `prompt_emacs_mode_indicator` (プロンプト文字列) (v0.4)<sup><a id="bleopt-prompt_emacs_mode_indicator" href="#user-content-bleopt-prompt_emacs_mode_indicator">†</a></sup>
+
+Info行に配置されるモード表示の内容をプロンプト文字列で指定します。
+
+[ 注意: 以下の設定は `keymap_emacs_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-emacs-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_emacs_load
+
+# 既定値
+bleopt prompt_emacs_mode_indicator='\q{keymap:emacs/mode-indicator}'
+```
+
+### 5.3.2 設定変数 `keymap_emacs_mode_string_multiline` (ANSI制御シーケンス) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+
+複数行編集モードにおいて `\q{keymap:emacs/mode-indicator}` で使用するモード名を指定します。
 
 [ 注意: 以下の設定は `keymap_emacs_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-emacs-mode-settings) を御覧ください。 ]
@@ -104,9 +120,6 @@ bleopt keymap_emacs_mode_string_multiline=$'\e[1m-- MULTILINE --\e[m'
 # 複数行編集モードでも モード名を表示しない
 bleopt keymap_emacs_mode_string_multiline=
 ```
-
-複数行編集モードにおいてinfo行に表示するモード名を指定します。
-空文字列が指定されている時は、複数行編集モードにあってもモード名は表示されません。
 
 ----
 [ **日本語** | [[English|Manual-§5-Emacs-Mode]] ] ≫

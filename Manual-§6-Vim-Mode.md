@@ -670,10 +670,24 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 bleopt keymap_vi_mode_update_prompt=
 ```
 
-### 6.3.6 Bleopt `keymap_vi_mode_show` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
+### 6.3.6 Bleopt `prompt_vi_mode_indicator` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_vi_mode_indicator" href="#user-content-bleopt-prompt_vi_mode_indicator">†</a></sup>
 
-This option controls if the mode line is shown.
-When this option has a non-empty value, the mode line is shown.
+This option specifies the content of the mode indicator shown in the information line as a prompt sequence.
+
+[ Note: Please specify the following settings through the hook `keymap_vi_load`.
+See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
+
+```bash
+# hook:keymap_vi_load
+
+# default
+bleopt prompt_vi_mode_indicator='\q{keymap:vi/mode-indicator}'
+```
+
+### 6.3.7 Bleopt `keymap_vi_mode_show` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
+
+This option controls if the mode indicator is shown by `\q{keymap:vi/mode-indicator}`.
+When this option has a non-empty value, `\q{keymap:vi/mode-indicator}` is expanded to an empty string.
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -685,9 +699,9 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 bleopt keymap_vi_mode_show=1
 ```
 
-### 6.3.7 Bleopt `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
+### 6.3.8 Bleopt `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
-These options sets the name of modes in the mode line.
+These options sets the name of modes used by `\q{keymap:vi/mode-indicator}`.
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -710,7 +724,9 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 Bleopt `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
+### 6.3.9 Bleopt `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
+
+This option specifies the string used by `\q{keymap:vi/mode-indicator}` in the normal mode.
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -723,7 +739,6 @@ bleopt keymap_vi_mode_string_nmap=$'\e[1m~\e[m' # ble-0.4
 bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (obsolete)
 ```
 
-This option specifies the string shown below the edited line in normal mode.
 For example, if you want to show an explicit name of the mode like in other modes, please use the following setting:
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
@@ -746,7 +761,7 @@ See [the code example at the section beginning](#user-content-sec-vim-mode-setti
 bleopt keymap_vi_mode_string_nmap=
 ```
 
-### 6.3.9 Bleopt `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
+### 6.3.10 Bleopt `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -762,7 +777,7 @@ This option specifies the operator name when the user input `g@`  in normal mode
 The function `ble/keymap:vi/operator:$value`, where `$value` is the value of this setting,
 is used as the implementation of the operator.
 
-### 6.3.10 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
+### 6.3.11 Bleopt `keymap_vi_search_match_current` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -778,7 +793,7 @@ When this option has a non-empty value,
 <kbd>/</kbd>, <kbd>?</kbd>, <kbd>n</kbd>, <kbd>N</kbd> search the word on the current position.
 When this option has the empty value, these keys follows the behavior of `vim`.
 
-### 6.3.11 Bleopt `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
+### 6.3.12 Bleopt `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
 
 This option controls the frequency of recording `undo`.
 When the value `more` is specified, `undo` will be recorded for various operations in `vi_imap`.

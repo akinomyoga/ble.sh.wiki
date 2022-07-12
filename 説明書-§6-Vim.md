@@ -669,9 +669,24 @@ bleopt keymap_vi_macro_depth=64
 bleopt keymap_vi_mode_update_prompt=
 ```
 
-### 6.3.6 設定変数 `keymap_vi_mode_show` (空/非空) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
+### 6.3.6 設定変数 `prompt_vi_mode_indicator` (プロンプト文字列) (v0.4)<sup><a id="bleopt-prompt_vi_mode_indicator" href="#user-content-bleopt-prompt_vi_mode_indicator">†</a></sup>
 
-モード行を表示するかどうかを制御します。非空文字列の時に表示します。
+Info行に配置されるモード表示の内容をプロンプト文字列で指定します。
+
+[ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
+[この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
+
+```bash
+# hook:keymap_vi_load
+
+# 既定値
+bleopt prompt_vi_mode_indicator='\q{keymap:vi/mode-indicator}'
+```
+
+### 6.3.7 設定変数 `keymap_vi_mode_show` (空/非空) (v0.4)<sup><a id="bleopt-keymap_vi_mode_show" href="#user-content-bleopt-keymap_vi_mode_show">†</a></sup>
+
+モード表示 `\q{keymap:vi/mode-indicator}` を有効化するかどうかを制御します。
+空文字列が指定されている時 `\q{keymap:vi/mode-indicator}` は空文字列に展開されます。
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -683,9 +698,9 @@ bleopt keymap_vi_mode_update_prompt=
 bleopt keymap_vi_mode_show=1
 ```
 
-### 6.3.7 設定変数 `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
+### 6.3.8 設定変数 `keymap_vi_mode_name_*` (v0.4)<sup><a id="bleopt-keymap_vi_mode_name_insert" href="#user-content-bleopt-keymap_vi_mode_name_insert">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_replace" href="#user-content-bleopt-keymap_vi_mode_name_replace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_vreplace" href="#user-content-bleopt-keymap_vi_mode_name_vreplace">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_visual" href="#user-content-bleopt-keymap_vi_mode_name_visual">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_select" href="#user-content-bleopt-keymap_vi_mode_name_select">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_linewise" href="#user-content-bleopt-keymap_vi_mode_name_linewise">†</a></sup><sup><a id="bleopt-keymap_vi_mode_name_blockwise" href="#user-content-bleopt-keymap_vi_mode_name_blockwise">†</a></sup>
 
-モード表示に使うモード名を指定します。
+`\q{keymap:vi/mode-indicator}` で使うモード名を指定します。
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -708,7 +723,9 @@ bleopt keymap_vi_mode_name_{visual=ビジュアル,select=選択}
 bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 ```
 
-### 6.3.8 設定変数 `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
+### 6.3.9 設定変数 `keymap_vi_mode_string_nmap` (v0.2)<sup><a id="bleopt-keymap_vi_mode_string_nmap" href="#user-content-bleopt-keymap_vi_mode_string_nmap">†</a></sup>
+
+ノーマルモードで `\q{keymap:vi/mode-indicator}` で使用するモード名を指定します。
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -720,8 +737,6 @@ bleopt keymap_vi_mode_name_{linewise=行,blockwise=矩形}
 bleopt keymap_vi_mode_string_nmap=$'\e[1m~\e[m' # ble-0.4
 bleopt keymap_vi_nmap_name=$'\e[1m~\e[m'        # ble-0.2 (互換性)
 ```
-
-ノーマルモードで編集文字列下部に表示する文字列を指定します。
 例えば、他のモードと同様に明示的にモード名を表示するには以下の様にします。
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
@@ -744,7 +759,7 @@ bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m
 bleopt keymap_vi_mode_string_nmap=
 ```
 
-### 6.3.9 設定変数 `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
+### 6.3.10 設定変数 `keymap_vi_operatorfunc` (v0.2)<sup><a id="bleopt-keymap_vi_operatorfunc" href="#user-content-bleopt-keymap_vi_operatorfunc">†</a></sup>
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -760,7 +775,7 @@ bleopt keymap_vi_operatorfunc=
 関数 `ble/keymap:vi/operator:$value` (`$value` はこの変数に指定された値)
 がオペレータの実装として使用されます。
 
-### 6.3.10 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
+### 6.3.11 設定変数 `keymap_vi_search_match_current` (空/非空) (v0.2)<sup><a id="bleopt-keymap_vi_search_match_current" href="#user-content-bleopt-keymap_vi_search_match_current">†</a></sup>
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -776,7 +791,7 @@ bleopt keymap_vi_search_match_current=
 現在のカーソルの下にある単語に一致します。
 空文字列が設定されている時は `vim` の振る舞いに倣います。
 
-### 6.3.11 設定変数 `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
+### 6.3.12 設定変数 `keymap_vi_imap_undo` (v0.3)<sup><a id="bleopt-keymap_vi_imap_undo" href="#user-content-bleopt-keymap_vi_imap_undo">†</a></sup>
 
 `undo` を記録する頻度を制御します。`more` を設定すると `vi_imap` に於ける様々な動作の折に `undo` を記録します。
 

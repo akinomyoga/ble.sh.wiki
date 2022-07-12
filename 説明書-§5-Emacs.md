@@ -104,7 +104,16 @@ Info行に配置されるモード表示の内容をプロンプト文字列で�
 bleopt prompt_emacs_mode_indicator='\q{keymap:emacs/mode-indicator}'
 ```
 
-### 5.3.2 設定変数 `keymap_emacs_mode_string_multiline` (ANSI制御シーケンス) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+### 5.3.2 プロンプトシーケンス `\q{keymap:emacs/mode-indicator}` (v0.4)<sup><a id="backslash-keymap-emacs-mode-indicator" href="#user-content-backslash-keymap-emacs-mode-indicator">†</a></sup>
+
+複数行モードにおいてモード名およびヒントに展開されます。
+複数行モードの外では空文字列に展開されます。
+
+```
+\q{keymap:emacs/mode-indicator}  # 展開例: -- MULTILINE -- (RET or C-m: insert a newline, C-j: run)
+```
+
+### 5.3.3 設定変数 `keymap_emacs_mode_string_multiline` (ANSI制御シーケンス) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
 
 複数行編集モードにおいて `\q{keymap:emacs/mode-indicator}` で使用するモード名を指定します。
 

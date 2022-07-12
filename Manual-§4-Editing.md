@@ -313,8 +313,8 @@ By calling `ble/prompt/unit/add-hash '$VARNAME'`, the dependencies of the expand
 The corresponding prompts will be automatically updated on the variable changes.
 
 The prompt sequence `\q{NAME ARGS...}` (v0.4) can be used to call
-the long-name prompt sequence with arguments.
-This prompt sequence is processed by calling the shell function `ble/prompt/backslash:NAME ARGS...`.
+the named prompt sequence with arguments.
+The named prompt sequences are processed by calling the shell function `ble/prompt/backslash:NAME ARGS...`.
 
 ```bash
 # Example: User-defined sequence "hello"
@@ -322,6 +322,64 @@ function ble/prompt/backslash:hello {
   ble/prompt/print "Hello, ${1:-world}!"
 }
 PS1='[\q{hello $USER}]\$ '
+```
+
+### 4.12.3 Prompt sequence `\q{row}` (v0.4)<sup><a id="backslash-row" href="#user-content-backslash-row">†</a></sup>
+
+This is expanded to the current line number in the command line.
+
+```
+\q{row}  # Example result: 1
+```
+
+### 4.12.4 Prompt sequence `\q{column}` (v0.4)<sup><a id="backslash-column" href="#user-content-backslash-column">†</a></sup>
+
+This is expanded to the current column number in the command line.
+
+```
+\q{column}  # Example result: 5
+```
+
+### 4.12.5 Prompt sequence `\q{position}` (v0.4)<sup><a id="backslash-position" href="#user-content-backslash-position">†</a></sup>
+
+This is expanded to the current line and column numbers in the command line.
+The format can be specified to the first argument as a printf format string.
+
+```
+\q{position}                     # Example result: (1,5)
+\q{position line %s, column %s}  # Example result: line 1, column 5
+```
+
+### 4.12.6 Prompt sequence `\q{point}` (v0.4)<sup><a id="backslash-point" href="#user-content-backslash-point">†</a></sup>
+
+This is expanded to the current offset of the cursor position in the command line string.
+
+```
+\q{point}  # Example result: 3
+```
+
+### 4.12.7 Prompt sequence `\q{mark}` (v0.4)<sup><a id="backslash-mark" href="#user-content-backslash-mark">†</a></sup>
+
+This is expanded to the current offset of the mark position in the command line string.
+
+```
+\q{mark}  # Example result: 0
+```
+
+### 4.12.8 Prompt sequence `\q{history-index}` (v0.4)<sup><a id="backslash-history-index" href="#user-content-backslash-history-index">†</a></sup>
+
+This is expanded to the current history index in the command history.
+
+```
+\q{history-index}  # Example result: 0
+```
+
+### 4.12.9 Prompt sequence `\q{history-percentile}` (v0.4)<sup><a id="backslash-history-percentile" href="#user-content-backslash-history-percentile">†</a></sup>
+
+This is expanded to the percentile position of the current history position in the command history.
+
+```
+\q{history-percentile}  # Example result: 100%
 ```
 
 ## 4.13 Prompts

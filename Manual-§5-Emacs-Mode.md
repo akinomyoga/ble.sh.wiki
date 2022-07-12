@@ -104,7 +104,16 @@ See [the code example at the section beginning](#user-content-sec-emacs-mode-set
 bleopt prompt_emacs_mode_indicator='\q{keymap:emacs/mode-indicator}'
 ```
 
-### 5.3.2 Bleopt `keymap_emacs_mode_string_multiline` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
+### 5.3.2 Prompt sequence `\q{keymap:emacs/mode-indicator}` (v0.4)<sup><a id="backslash-keymap-emacs-mode-indicator" href="#user-content-backslash-keymap-emacs-mode-indicator">†</a></sup>
+
+This is expanded to the mode name and hints in the multiline editing mode.
+When it is not in the multiline editing mode, this is expanded to an empty string.
+
+```
+\q{keymap:emacs/mode-indicator}  # Example result: -- MULTILINE -- (RET or C-m: insert a newline, C-j: run)
+```
+
+### 5.3.3 Bleopt `keymap_emacs_mode_string_multiline` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-keymap_emacs_mode_string_multiline" href="#user-content-bleopt-keymap_emacs_mode_string_multiline">†</a></sup>
 
 This option specifies the mode name in the multiline editing mode used by the prompt sequence `\q{keymap:emacs/mode-indicator}`.
 

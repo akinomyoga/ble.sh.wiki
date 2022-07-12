@@ -566,10 +566,19 @@ have distinguishable escape sequences with modifications by modifier keys.
 The control sequences <kbd>CSI > 4 m</kbd>, <kbd>CSI > 4 ; 1 m</kbd> and <kbd>CSI > 4 ; 2 m</kbd>
 are sent to turn the state to `0`, `1` and `2`, respectively.
 
+To enable `modifyOtherKeys` in `tmux`, the following setting should be added to `~/.tmux.conf`.
+To apply the new setting, all the existing sessions might need to be terminated before creating a new session.
+
+```bash
+# ~/.tmux.conf
+
+set -g extended-keys on
+```
+
 The following options can be used to configure the `modifyOtherKeys` state
 when `ble.sh` is waiting user inputs and when it is in another states.
 
-### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_internal" href="#user-content-bleopt-term_modifyOtherKeys_internal">†</a></sup>
+### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_internal" href="#user-content-bleopt-term_modifyOtherKeys_internal">†</a></sup>
 
 ```bash
 # default
@@ -585,7 +594,7 @@ the terminal is possibly `libvte` which have bugs in parsing control sequences,
 so no control sequences are sent for `modifyOtherKeys`.
 When other values are set, no control sequences are sent.
 
-### 3.6.2 Bleopt `term_modifyOtherKeys_external` (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_external" href="#user-content-bleopt-term_modifyOtherKeys_external">†</a></sup>
+### 3.6.2 Bleopt `term_modifyOtherKeys_external` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_external" href="#user-content-bleopt-term_modifyOtherKeys_external">†</a></sup>
 
 ```bash
 # default
@@ -599,7 +608,26 @@ When the value is `auto`, just like the case of `term_modifyOtherKeys_internal`
 the state will be changed to `1` when the terminal's <kbd>DA2</kbd> response doesn't start with `1;`.
 When other values are set, no control sequences are sent.
 
-### 3.6.3 Settings for terminals without `modifyOtherKeys` feature
+### 3.6.3 Bleopt `term_modifyOtherKeys_passthrough_kitty_protocol` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-term_modifyOtherKeys_passthrough_kitty_protocol" href="#user-content-bleopt-term_modifyOtherKeys_passthrough_kitty_protocol">†</a></sup>
+
+```bash
+# default
+bleopt term_modifyOtherKeys_passthrough_kitty_protocol=
+```
+
+This setting controls whether the kitty-keyboard-protocol sequences should pass-through the terminal multiplexers when the outermost terminal is kitty.
+When this option has a non-empty string, the pass-through kitty protocol sequences are enabled.
+
+* This is intended to be used with tmux 3.4+.
+  This works with tmux-3.3a and below as far as the user does not enable <kbd>CapsLock</kbd> or <kbd>NumLock</kbd>.
+  Note that this might cause problems of keyboard inputs after detaching from tmux;
+  You might lose the control of the terminal applications that do not support extended keys outside the terminal multiplexers.
+
+* This will cause the same problems when used with multiple windows in GNU screen.
+  You will lose the control of the terminal applications without the support for extended keys
+  when there are more than one ble.sh session or when there is at least one foreground ble.sh session in GNU screen.
+
+### 3.6.4 Settings for terminals without `modifyOtherKeys` feature
 
 `ble.sh` can be used without problems even if your terminal does not support `modifyOtherKeys`.
 

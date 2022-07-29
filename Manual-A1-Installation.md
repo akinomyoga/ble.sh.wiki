@@ -87,3 +87,22 @@ trizen -S blesh
 # With aura
 sudo aura -A blesh
 ```
+
+## NixOS (nixpkgs)<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
+
+### blesh
+
+[ToDo: Is this correct?]
+
+```bash
+nix-channel --update
+nix-env -iA nixpkgs.blesh
+```
+
+[ToDo: Fix blesh-share. Describe the usage of blesh-share]
+
+```bash
+source "$(blesh-share)"/ble.sh --attach=none # does not work currently
+...
+[[ ${BLE_VERSION-} ]] && ble-attach
+```

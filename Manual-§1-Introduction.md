@@ -181,13 +181,15 @@ blehook
 | `ADDHISTORY` | command  | Called when a command is added to the command history. If the handler fails the command will not be added to the history. |
 | `PREEXEC`    | command  | Called before a command is executed                                                                                       |
 | `POSTEXEC`   | N/A      | Called after a command is executed                                                                                        |
-| `ERR`        | N/A      | Called after a command is executed if the command failed                                                                  |
+| `ERREXEC`    | N/A      | Called after a command is executed if the command failed                                                                  |
 | `CHPWD`      | N/A      | Called after a command is executed if the current directory has been changed                                              |
 | `EXIT`       | N/A      | Called before Bash exits                                                                                                  |
 | `ATTACH`     | N/A      | Before `ble.sh` attaches                                                                                                  |
 | `DETACH`     | N/A      | After `ble.sh` detached                                                                                                   |
 
-In the hooks `PRECMD`, `PREEXEC`, `POSTEXEC`, and `ERR`, the array `BLE_PIPESTATUS`, which contains the value of `PIPESTATUS` for the previous command, is available.
+In the hooks `PRECMD`, `PREEXEC`, `POSTEXEC`, and `ERREXEC`, the array `BLE_PIPESTATUS`, which contains the value of `PIPESTATUS` for the previous command, is available.
+
+[ Note: `ERR` has been renamed to `ERREXEC` in ble-0.4-devel3 (2022-08-22). ]
 
 For example, if one wants to cancel the addition of the current command in the command history, `ADDHISTORY` hook may be configured in the following way:
 

@@ -39,12 +39,19 @@ When `ble.sh` is not attached, this variable contains an empty string.
 
 ### 8.2.1 Function `ble-import`<sup><a id="fn-ble-import" href="#user-content-fn-ble-import">†</a></sup>
 
+```bash
+ble-import [-dfq|--delay|--force|--query] [--] [SCRIPTFILE...]
+```
+
 Search file `SCRIPTFILE` from the specific paths, and sources the file if the file has not yet been sourced.
 When the option `-d` or `--delay` is specified, the loading is delayed if possible.
 
-```bash
-ble-import [-d|--delay] SCRIPTFILE
-```
+When any of the specified files are not found, the call of `ble-import` is cancled and no files will be sourced.
+When the option `-f` or `--force` is specified, non-existent files are ignored without errors, and only existing files are sourced.
+
+When the option `-q` or `--query` is specified with no files, `ble-import` prints the list of files already sourced.
+When the option `-q` or `--query` is specified with one or more files, `ble-import` checks whether all of the specified files are already sourced and returns the result with the exit status:
+status 127 if any files are not found, status 1 if any files have not yet sourced, or otherwise status 0.
 
 ### 8.2.2 Bleopt `import_path` (colon-separated dirpaths) (v0.4)<sup><a id="bleopt-import_path" href="#user-content-bleopt-import_path">†</a></sup>
 

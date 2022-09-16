@@ -765,21 +765,33 @@ because `ble.sh` tries to go to the beginning of the current prompt assuming tha
 When the value `clear` is specified, the terminal content is erased and the new prompt will be drawn at the top of the terminal.
 The previous terminal contents including the command outputs will be lost.
 
-### 2.3.8 Bleopt `term_index_colors` (Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
+### 2.3.8 Bleopt `term_index_colors` (Enumerate/Arithmetic) (v0.3)<sup><a id="bleopt-term_index_colors" href="#user-content-bleopt-term_index_colors">†</a></sup>
 
 ```bash
-# default
+# default (v0.4 or later)
+bleopt term_index_colors=auto
+
+# default (v0.3)
 bleopt term_index_colors='256'   # If TERM == [xk]term*|*256color on loading ble.sh
 bleopt term_index_colors='88'    # If TERM == *88color            on loading ble.sh
 bleopt term_index_colors=        # Otherwise
 ```
 
-When this option has an integer value,
-the terminal is assumed to support the color settings with the escape sequences <kbd>SGR(38;5;ColorIndex)</kbd> and <kbd>SGR(48;5;ColorIndex)</kbd>.
-The value specifies the number of available colors.
-When this option is empty or `0`,
-the terminal is considered not to support the color specification by the color index.
-The default value is set by a guess based on `TERM`.
+This option specifies the number of index colors that `ble.sh` uses to set foreground and background colors of terminals.
+When the index colors are enabled,
+the terminal is supposed to support the color settings
+with the escape sequences <kbd>SGR(38;5;ColorIndex)</kbd> and <kbd>SGR(48;5;ColorIndex)</kbd>.
+
+- When this option has the value `auto`, the number of index colors are determined based on the terminfo database and the shell variable `TERM` on the startup of `ble.sh`:
+  the result is `256` if `TERM` matches `[xk]term*|*256color`,
+  `88` if `TERM` matches `*88color`,
+  or otherwise the result of `tput colors`.
+- Otherwise the value is evaluated as an arithmetic expression.
+
+When the result is 256, the index colors are assumed to be xterm 256-color palette (16 basic + 6x6x6 color cube + 24 gray scale).
+When the result is 88, the index colors are assumed to be xterm 88-color palette (16 basic + 4x4x4 color cube + 8 gray scale).
+When the result is 0, `ble.sh` will never use the index colors to set colors.
+When the result is other integers, the value specifies the maximum available index.
 
 ### 2.3.9 Bleopt `term_true_colors` (Empty/colon/semicolon) (v0.4)<sup><a id="bleopt-term_true_colors" href="#user-content-bleopt-term_true_colors">†</a></sup>
 

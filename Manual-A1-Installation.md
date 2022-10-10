@@ -88,21 +88,65 @@ trizen -S blesh
 sudo aura -A blesh
 ```
 
-## NixOS (nixpkgs)<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
+## Nix (nixpkgs)<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
 
 ### blesh
 
-[ToDo: Is this correct?]
+#### Install manually
+
+**[ToDo: Fix blesh-share]**
+
+Use either `nix-env` or `nix profile` to install blesh.
 
 ```bash
-nix-channel --update
-nix-env -iA nixpkgs.blesh
+$ nix-env -iA blesh
+$ nix profile install nixpkgs#blesh
 ```
 
-[ToDo: Fix blesh-share. Describe the usage of blesh-share]
+`blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
+You can use it to configure ble.sh in your `~/.bashrc`.
 
 ```bash
+# ~/.bashrc
 source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 ...
 [[ ${BLE_VERSION-} ]] && ble-attach
 ```
+
+#### Install with [home-manager](https://github.com/nix-community/home-manager)
+
+**[ToDo: Waiting for [home-manager#3238](https://github.com/nix-community/home-manager/pull/3238) to be merged]**
+
+Home-manager automatically configures ble.sh.
+The minimum configuration is as follows:
+
+```nix
+{pkgs, ...}: {
+  programs.bash.enable = true;
+  programs.blesh.enable = true;
+}
+```
+
+You can configure ble.sh options in a manner of home-manager:
+
+```nix
+{pkgs}: {
+  programs.blesh = {
+    enable = true;
+    options = {
+      prompt_ps1_transient = "trim:same-dir";
+      prompt_ruler = "empty-line";
+    };
+    blercExtra = ''
+      function my/complete-load-hook {
+        bleopt complete_auto_history=
+        bleopt complete_ambiguous=
+        bleopt complete_menu_maxlines=10
+      };
+      blehook/eval-after-load complete my/complete-load-hook
+    '';
+  };
+}
+```
+
+See [home-manager's documentation](https://nix-community.github.io/home-manager/options.html#opt-programs.blesh.enable) for any other options available.

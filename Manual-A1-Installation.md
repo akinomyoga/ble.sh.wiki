@@ -130,7 +130,7 @@ The minimum configuration is as follows:
 You can configure ble.sh options in a manner of home-manager:
 
 ```nix
-{pkgs}: {
+{pkgs, ...}: {
   programs.blesh = {
     enable = true;
     options = {

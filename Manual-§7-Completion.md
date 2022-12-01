@@ -517,7 +517,7 @@ When this has a non-empty value,
 auto completions are generated from the history.
 The history entries containing the current text as a prefix are generated as a completion.
 
-### 7.3.4 Bleopt `complete_auto_wordbreaks` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_auto_wordbreaks" href="#user-content-bleopt-complete_auto_wordbreaks">†</a></sup>
+### 7.3.4 Bleopt `complete_auto_wordbreaks` (Character set) (v0.4)<sup><a id="bleopt-complete_auto_wordbreaks" href="#user-content-bleopt-complete_auto_wordbreaks">†</a></sup>
 
 ```bash
 # default
@@ -527,7 +527,18 @@ bleopt complete_auto_wordbreaks=$' \t\n'
 This setting is used to identify the words used in <kbd>M-right</kbd> (`menu_complete/insert-word`).
 This specifies a set of the characters that breaks the completion into words.
 
-### 7.3.5 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-complete_auto_menu" href="#user-content-bleopt-complete_auto_menu">†</a></sup>
+### 7.3.5 Bleopt `complete_auto_after_complete` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_auto_after_complete" href="#user-content-bleopt-complete_auto_after_complete">†</a></sup>
+
+```bash
+# default
+bleopt complete_auto_after_complete=1
+```
+
+This setting controls whether `auto-complete` is enabled after TAB completions.
+If this option has a non-empty value, `auto-complete` is enabled after TAB completions.
+Otherwise, `auto-complete` is disabled after TAB completions.
+
+### 7.3.6 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-complete_auto_menu" href="#user-content-bleopt-complete_auto_menu">†</a></sup>
 
 ```bash
 # default
@@ -539,7 +550,7 @@ When a non-empty string is set, auto-menu is enabled.
 The string is evaluated as an arithmetic expression to give the delay in milliseconds.
 `ble.sh` will automatically show the menu of completions after the idle time (for which user input does not arrive) reaches the delay.
 
-### 7.3.6 Face `auto_complete` (v0.3)<sup><a id="face-auto_complete" href="#user-content-face-auto_complete">†</a></sup>
+### 7.3.7 Face `auto_complete` (v0.3)<sup><a id="face-auto_complete" href="#user-content-face-auto_complete">†</a></sup>
 
 ```bash
 # default

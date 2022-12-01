@@ -157,6 +157,26 @@ ble-bind -m vi_nmap -f 'RET' 'accept-line'
 ```
 </details>
 
+<!-- ###################################################################### -->
+<details><summary>⌨ How to run multiple widgets with a single key sequence?</summary>
+
+You can define your own widget by creating a function of the name `ble/widget/YOUR_WIDGET_NAME`
+and calls multiple widgets there as illustrated in the following example.
+It is highly recommended to prefix the widget name with `YOUR_NAME/`, `my/`, `blerc/`, `dotfiles/`, etc.
+in order not to conflict with the names of the existing standard widgets.
+
+```bash
+# Example of calling multiple widgets with the key C-t
+function ble/widget/my/example1 {
+  ble/widget/beginning-of-logical-line
+  ble/widget/insert-string 'echo $('
+  ble/widget/end-of-logical-line
+  ble/widget/insert-string ')'
+}
+ble-bind -f C-t my/example1
+```
+</details>
+
 ## Highlighting
 
 <!-- ###################################################################### -->

@@ -360,7 +360,18 @@ triggers the menu completion mode when the menu is shown.
 If this has the empty value,
 a normal completion is tried again instead of entering the menu completion.
 
-### 7.2.2 Bleopt `complete_menu_style` (v0.3)<sup><a id="bleopt-complete_menu_style" href="#user-content-bleopt-complete_menu_style">†</a></sup>
+### 7.2.2 Bleopt `complete_menu_complete_opts` (Colon-separated list)<sup><a id="bleopt-complete_menu_complete_opts" href="#user-content-bleopt-complete_menu_complete_opts">†</a></sup>
+
+```bash
+# default
+bleopt complete_menu_complete_opts=insert-selection
+```
+
+This setting controls the detailed behavior of `menu-complete` with a colon-separated list of options:
+
+- When the option `insert-selection` is specified, the currently selected menu item is temporarily inserted in the command line.
+
+### 7.2.3 Bleopt `complete_menu_style` (v0.3)<sup><a id="bleopt-complete_menu_style" href="#user-content-bleopt-complete_menu_style">†</a></sup>
 
 ```bash
 # default
@@ -381,7 +392,7 @@ Control characters in descriptions are replaced with some visible representation
 When the value `desc-raw` is specified, each line show one completion
 with a description that contains control characters and escape sequences.
 
-### 7.2.3 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
+### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
 
 ```bash
 # default
@@ -390,7 +401,7 @@ bleopt complete_menu_maxlines=-1
 
 When this value is evaluated to be a positive integer, the maximal line number of the menu is limited to that value.
 
-### 7.2.4 Bleopt `menu_align_max` (Arithmetic) (v0.3)<sup><a id="bleopt-menu_align_max" href="#user-content-bleopt-menu_align_max">†</a></sup>
+### 7.2.5 Bleopt `menu_align_max` (Arithmetic) (v0.3)<sup><a id="bleopt-menu_align_max" href="#user-content-bleopt-menu_align_max">†</a></sup>
 
 ```bash
 # default
@@ -401,7 +412,7 @@ bleopt complete_menu_align=20 # ble-0.3 (obsoleted in ble-0.4)
 This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
 This specifies the maximal unit width of the alignment.
 
-### 7.2.5 Bleopt `menu_align_min` (Arithmetic) (v0.4)<sup><a id="bleopt-menu_align_min" href="#user-content-bleopt-menu_align_min">†</a></sup>
+### 7.2.6 Bleopt `menu_align_min` (Arithmetic) (v0.4)<sup><a id="bleopt-menu_align_min" href="#user-content-bleopt-menu_align_min">†</a></sup>
 
 ```bash
 # default
@@ -411,7 +422,7 @@ bleopt menu_align_min=4
 This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
 This specifies the minimal unit width of the alignment.
 
-### 7.2.6 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
+### 7.2.7 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
 
 ```bash
 # default
@@ -425,7 +436,7 @@ This setting is used when blesh option `complete_menu_style` has the value `line
 This specifies the format for the item number in the beginning of the line.
 The escape sequences can be used.
 
-### 7.2.7 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
+### 7.2.8 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
 
 ```bash
 # default
@@ -438,7 +449,7 @@ bleopt menu_desc_multicolumn_width=
 This setting specifies the minimum column width for the multicolumn description for `complete_menu_style=desc`.
 When the empty value is specified, the multicolumn mode is disabled.
 
-### 7.2.8 Bleopt `complete_menu_color` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_menu_color" href="#user-content-bleopt-complete_menu_color">†</a></sup>
+### 7.2.9 Bleopt `complete_menu_color` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_menu_color" href="#user-content-bleopt-complete_menu_color">†</a></sup>
 
 ```bash
 # bashrc
@@ -451,7 +462,7 @@ bind 'set colored-stats on'
 When a non-empty value is specified, the highlighting of the menu items is enabled.
 This setting is synchronized with the readline variable `colored-stats`.
 
-### 7.2.9 Bleopt `complete_menu_color_match` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_menu_color_match" href="#user-content-bleopt-complete_menu_color_match">†</a></sup>
+### 7.2.10 Bleopt `complete_menu_color_match` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_menu_color_match" href="#user-content-bleopt-complete_menu_color_match">†</a></sup>
 
 ```bash
 # bashrc
@@ -464,7 +475,7 @@ bind 'set colored-completion-prefix on'
 When a non-empty value is specified, the part of the menu items matching with the already input text is highlighted.
 This setting is synchronized with the readline variable `colored-completion-prefix`.
 
-### 7.2.10 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.11 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 
@@ -527,16 +538,17 @@ bleopt complete_auto_wordbreaks=$' \t\n'
 This setting is used to identify the words used in <kbd>M-right</kbd> (`menu_complete/insert-word`).
 This specifies a set of the characters that breaks the completion into words.
 
-### 7.3.5 Bleopt `complete_auto_after_complete` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_auto_after_complete" href="#user-content-bleopt-complete_auto_after_complete">†</a></sup>
+### 7.3.5 Bleopt `complete_auto_complete_opts` (Colon-separated list) (v0.4)<sup><a id="bleopt-complete_auto_complete_opts" href="#user-content-bleopt-complete_auto_complete_opts">†</a></sup>
 
 ```bash
 # default
-bleopt complete_auto_after_complete=1
+bleopt complete_auto_complete_opts=
 ```
 
-This setting controls whether `auto-complete` is enabled after TAB completions.
-If this option has a non-empty value, `auto-complete` is enabled after TAB completions.
-Otherwise, `auto-complete` is disabled after TAB completions.
+This setting controls the detailed behavior of `auto-complete` with a colon-separated list of options:
+
+- When the option `suppress-after-complete` is specified, `auto-complete` is enabled after TAB completions.
+  Otherwise, `auto-complete` is disabled after TAB completions.
 
 ### 7.3.6 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-complete_auto_menu" href="#user-content-bleopt-complete_auto_menu">†</a></sup>
 

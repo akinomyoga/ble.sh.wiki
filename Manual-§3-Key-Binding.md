@@ -10,7 +10,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 # 3. Key Binding
 
-## 3.1 Key specifier (<i>kspec</i>) / Keyseq specifier (<i>kspecs</i>)
+## 3.1 Key specifier (<i>kspec</i>) / Keyseq specifier (<i>kspecs</i>)<a id="sec-kspecs" href="#user-content-sec-kspecs">†</a></sup>
 
 In `ble.sh`, received "byte sequences" of user inputs are decoded into "character sequences", and then they are decoded into "key sequences".
 Key specifier (<i>kspec</i>) is a common text representation of a byte, a character or a key.
@@ -136,7 +136,7 @@ Key sequence specifier (<i>kspecs</i>) is a string that represents a sequence of
 The keyseq specifier contains one or more key specifiers (<i>kspec</i>) separated by spaces.
 For example, the <i>kspecs</i> "<kbd>C-x C-r</kbd>" means the inputs of "Control + `x` followed by Control + `r`".
 
-### 3.1.1 Representation of RET, ESC, TAB, BS, DEL, and C-BS
+### 3.1.1 Representation of RET, ESC, TAB, BS, DEL, and C-BS<a id="sec-kspecs-ret" href="#user-content-sec-kspecs-ret">†</a></sup>
 
 As already mentioned, in terminal-to-host communication, control 
 characters are used to represent keys with Control modifier
@@ -627,7 +627,7 @@ When this option has a non-empty string, the pass-through kitty protocol sequenc
   You will lose the control of the terminal applications without the support for extended keys
   when there are more than one ble.sh session or when there is at least one foreground ble.sh session in GNU screen.
 
-### 3.6.4 Settings for terminals without `modifyOtherKeys` feature
+### 3.6.4 Settings for terminals without `modifyOtherKeys` feature<a id="sec-modifyOtherKeys-manual" href="#user-content-sec-modifyOtherKeys-manual">†</a></sup>
 
 `ble.sh` can be used without problems even if your terminal does not support `modifyOtherKeys`.
 

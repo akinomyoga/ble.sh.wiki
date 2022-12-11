@@ -360,7 +360,7 @@ triggers the menu completion mode when the menu is shown.
 If this has the empty value,
 a normal completion is tried again instead of entering the menu completion.
 
-### 7.2.2 Bleopt `complete_menu_complete_opts` (Colon-separated list)<sup><a id="bleopt-complete_menu_complete_opts" href="#user-content-bleopt-complete_menu_complete_opts">†</a></sup>
+### 7.2.2 Bleopt `complete_menu_complete_opts` (Colon-separated list) (v0.4)<sup><a id="bleopt-complete_menu_complete_opts" href="#user-content-bleopt-complete_menu_complete_opts">†</a></sup>
 
 ```bash
 # default

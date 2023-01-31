@@ -35,6 +35,14 @@ This variable indicates the attached state of `ble.sh`.
 When `ble.sh` is attched, this variable contains a non-empty string.
 When `ble.sh` is not attached, this variable contains an empty string.
 
+### 8.1.5 Shell variable `BLE_SESSION_ID`<sup><a id="shvar-BLE_SESSION_ID" href="#user-content-shvar-BLE_SESSION_ID">†</a></sup>
+
+This variables contains the ID string of the current session, which has the form of the `(Session Start Time in Unix Epoch)/(Bash Process ID)`.
+
+### 8.1.6 Shell variable `BLE_COMMAND_ID`<sup><a id="shvar-BLE_COMMAND_ID" href="#user-content-shvar-BLE_COMMAND_ID">†</a></sup>
+
+This variables contains the command ID of the current user command, which is sequential number.
+
 ## 8.2 `ble.sh` functions
 
 ### 8.2.1 Function `ble-import`<sup><a id="fn-ble-import" href="#user-content-fn-ble-import">†</a></sup>

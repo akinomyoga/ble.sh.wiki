@@ -231,7 +231,7 @@ The option `char_width_mode` controls the width of the Unicode characters with `
 Currently five values `west`, `east`, `musl`, `emacs` and `auto` are supported.
 With `west` all the ambiguous characters have width 1 (Hankaku). With `east` all the ambiguous characters have width 2 (Zenkaku).
 With the value `emacs`, the default width in Emacs is used.
-With the value `musl`, the table for `wcwidth` of `musl` C library is used.
+With the value `musl`, the table for `wcwidth` of `musl` C library in 2014 is used [Note: recent versions of musl library is more conforming to Unicode so favor `west` or `east`].
 With `auto` the width mode, the mode is automatically chosen based on the terminal behavior.
 The default value is `auto`. Appropriate value should be chosen in accordance with your terminal behavior.
 For example, the value can be changed to `west` as

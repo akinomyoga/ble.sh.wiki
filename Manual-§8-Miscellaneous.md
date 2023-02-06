@@ -222,6 +222,15 @@ bleopt_debug_xtrace_ps4='+ '
 
 This option specifies the value of `PS4` for `xtrace` enabled by `bleopt debug_xtrace`.
 
+### 8.3.11 Bleopt `debug_idle` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-debug_idle" href="#user-content-bleopt-debug_idle">†</a></sup>
+
+```bash
+# default
+bleopt_debug_idle=
+```
+
+When a non-empty value is specified, the background tasks currently running are shown in the info panel.
+
 ## 8.4 Limitations of `ble.sh`
 
 `ble.sh` overwrites the user settings by `.inputrc` or by builtin command `bind`.

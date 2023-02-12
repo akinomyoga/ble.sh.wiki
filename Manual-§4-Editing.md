@@ -282,9 +282,10 @@ In the lastarg mode, the following bindings are available.
 In `ble.sh`, *prompt string* can be specified for various places such as `PS1`, `PS2`, `PS0`, `bleopt prompt_rps1`, `read -p`.
 In addition to the standard Bash escape sequences of the form `\...`, there are also a few extensions.
 
-### 4.12.1 Prompt sequence `\g{GSPEC}` (v0.4)
+### 4.12.1 Prompt sequence `\g{[TYPE:]SPEC}` (v0.4)
 
-Graphic attributes can be specified by *gspec* format.
+Graphic attributes can be specified by the *gspec* format or the format used in `ble-face face=[TYPE:]SPEC`.
+In addition to `TYPE` accepted by `ble-face`, `face` can also be used as a synonym of `copy`.
 
 ```bash
 # Example

@@ -763,11 +763,14 @@ bleopt canvas_winch_action=redraw-here
 ```
 
 This option controls the behavior when `ble.sh` receives `SIGWINCH`.
-When the value `redraw-here` is specified, `ble.sh` redraws the new prompt starting from the line of the current cursor position.
+When the value `redraw-safe` is specified, `ble.sh` redraws the new prompt starting from the line of the current cursor position.
 When the value `redraw-prev` is specified, `ble.sh` tries to go to the beginning of the current prompt and overwrite the current one.
 This is similar to the behavior of GNU Readline.
 This possibly erases the output of the previous command
 because `ble.sh` tries to go to the beginning of the current prompt assuming that the number of lines of the prompt does not change on the terminal resize.
+When the value `redraw-here` is specified, `ble.sh` tries to determine the number of lines that can be safely erased and go to the beginning of the safe lines before the redraw.
+This is the default behavior.  In principle, this can also erase the previous outputs,
+but it would be supposed to be rarely happen as far as the text reflowing of the terminal behaves in a reasonable way.
 When the value `clear` is specified, the terminal content is erased and the new prompt will be drawn at the top of the terminal.
 The previous terminal contents including the command outputs will be lost.
 

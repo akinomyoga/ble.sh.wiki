@@ -219,7 +219,7 @@ shopt -u no_empty_cmd_completion
 When this Bash setting is enabled,
 the command name generation using the empty text is disabled.
 
-### 7.1.13 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
+### 7.1.13 Shopt `force_fignore`<sup><a id="shopt-force_fignore" href="#user-content-shopt-force_fignore">†</a></sup>
 
 ```bash
 # bashrc

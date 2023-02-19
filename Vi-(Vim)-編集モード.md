@@ -152,10 +152,18 @@ bleopt keymap_vi_mode_string_nmap=
 
 ## 各モードに対するカーソル形状
 
-各モードに移行した際に送られる制御シーケンスを設定変数 `term_vi_?map` で指定できます。
+各モードに移行した際に送られる制御シーケンスを `ble-bind -m KEYMAP --cursor NUM` で指定できます。
 例えば、`DECSCUSR`に幾らか対応している端末を使用している場合、次のように設定することでモード毎にカーソル形状が切り替わるようにできます。
 
 ```bash
+# ble-0.4+
+ble-bind -m vi_nmap --cursor 2
+ble-bind -m vi_imap --cursor 5
+ble-bind -m vi_omap --cursor 4
+ble-bind -m vi_xmap --cursor 2
+ble-bind -m vi_cmap --cursor 0
+
+# 旧形式 (ble-0.2 または 0.3)
 bleopt keymap_vi_nmap_cursor:=2
 bleopt keymap_vi_imap_cursor:=5
 bleopt keymap_vi_omap_cursor:=4
@@ -170,8 +178,35 @@ bleopt keymap_vi_cmap_cursor:=0
 _ble_term_Ss=$'\e[@1 q'
 ```
 
+## 【挿入モード】 キーの Meta 修飾を有効化
 
-## 【挿入モード】`SP`:  多機能空白 vs 単純空白挿入
+以下の設定によりキー入力の Meta 修飾を有効化できます。
+例えば、<kbd>M-RET</kbd> を使ってコマンドラインに改行文字を挿入することができるようになります。
+
+```bash
+# hook:keymap_vi_load
+
+ble-decode/keymap:vi_imap/define-meta-bindings
+```
+
+追加で <kbd>C-RET</kbd> によってコマンドを強制的に実行するように設定することも可能です。
+
+```bash
+ble-bind -m vi_imap -f 'C-RET' 'accept-line'
+```
+
+<kbd>M-backspace</kbd> は既定では直前のシェル単語をキルリングにコピーします。
+代わりに以下の設定によって、直前のシェル単語を切り取る動作に変更することができます。
+複数の設定をするのは、端末およびその設定によって <kbd>M-backspace</kbd> が実際に送信するキーシーケンスに複数の可能性があるためです。
+
+```bash
+ble-bind -m vi_imap -f 'M-C-?' kill-backward-cword
+ble-bind -m vi_imap -f 'M-DEL' kill-backward-cword
+ble-bind -m vi_imap -f 'M-C-h' kill-backward-cword
+ble-bind -m vi_imap -f 'M-BS'  kill-backward-cword
+```
+
+## 【挿入モード】 `SP`:  多機能空白 vs 単純空白挿入
 
 <kbd>SP</kbd>へは既定で`magic-space`が割り当てられており、空白を挿入する前に履歴展開・静的略語展開が実行されます。
 各種展開なしに単に空白を挿入したい場合は、次の設定を追加してください。
@@ -180,8 +215,7 @@ _ble_term_Ss=$'\e[@1 q'
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
-
-## 【挿入モード】`C-k`: 前方行削除 vs ダイグラフ
+## 【挿入モード】 `C-k`: 前方行削除 vs ダイグラフ
 
 <kbd>C-k</kbd>には既定で`kill-forward-line`が割り当てられています。
 `<C-k>{文字1}{文字2}` としてダイグラフを入力したい場合は、次の設定を追加してください。
@@ -190,8 +224,7 @@ ble-bind -m vi_imap -f 'SP' 'self-insert'
 ble-bind -m vi_imap -f 'C-k' 'vi_imap/insert-digraph'
 ```
 
-
-## 【挿入モード】`C-o`: 挿入ノーマルモード vs 実行&次の履歴項目
+## 【挿入モード】 `C-o`: 挿入ノーマルモード vs 実行&次の履歴項目
 
 <kbd>C-o</kbd>は既定で`vi_imap/single-command-mode`に割り当てられています。
 <kbd>C-o</kbd>により現在の編集内容を実行した後に次の履歴項目を読み込みたい場合、次の設定を追加してください。
@@ -207,6 +240,44 @@ ble-bind -m vi_imap -f 'C-o' 'accept-and-next'
 ble-bind -m vi_imap -f 'C-@' 'accept-and-next'
 ```
 
+## 【ノーマル/挿入モード】 `C-c`: モード中断 vs コマンドライン破棄
+
+
+挿入モードでは <kbd>C-c</kbd> は既定で特殊動作なしでノーマルモードに移動します。
+ノーマルモードでは <kbd>C-c</kbd> は既定で現在入力中のコマンドを中断します。
+代わりに GNU Readline と同様に現在のコマンドラインを破棄して新しい行に移るようにしたい時は以下の設定を用います。
+
+```
+ble-bind -m vi_imap -f 'C-c' discard-line
+ble-bind -m vi_nmap -f 'C-c' discard-line
+```
+
+## `g g` & `G`: コマンド履歴移動 vs 現在のコマンド内での移動
+
+
+<kbd>g g</kbd> と <kbd>G</kbd> は既定ではコマンド履歴内の項目の間を移動します。
+現在のコマンドの内部での移動をしたい場合には <kbd>H</kbd> と <kbd>L</kbd> をお使いいただけます。
+もし <kbd>g g</kbd> と <kbd>G</kbd> でもコマンド内での移動をしたい場合は以下の設定を用いて下さい。
+
+```bash
+ble-bind -m vi_nmap -f 'g g' vi-command/first-nol
+ble-bind -m vi_omap -f 'g g' vi-command/first-nol
+ble-bind -m vi_xmap -f 'g g' vi-command/first-nol
+ble-bind -m vi_nmap -f 'G' vi-command/last-line
+ble-bind -m vi_omap -f 'G' vi-command/last-line
+ble-bind -m vi_xmap -f 'G' vi-command/last-line
+```
+
+## 【ノーマルモード】 `C-r`: やり直し vs インクリメンタル検索
+
+ノーマルモードでは <kbd>C-r</kbd> は既定でやり直しを実行します。
+GNU Readline のようにノーマルモードでもインクリメンタル検索を用いたい場合は、以下の設定を使用します。
+
+```bash
+ble-bind -m vi_nmap -f 'C-r' history-isearch-backward
+```
+
+注意: インクリメンタル検索は Vim モーションとして実装はされていないので、レジスターやオペレーターとの協調動作はしません。
 
 ## `surround.vim`
 

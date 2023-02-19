@@ -126,9 +126,18 @@ bleopt keymap_vi_mode_string_nmap=
 ```
 
 ## Cursor shape for each mode
-By bleopt variables `term_vi_?map`, control sequences to be sent on entering each mode can be specified. For example, if your terminal supports some of `DECSCUSR`, the following settings implement the cursor shape switching in each mode.
+Using `ble-bind -m KEYMAP --cursor NUM`, control sequences to be sent on entering each mode can be specified.
+For example, if your terminal supports some of `DECSCUSR`, the following settings implement the cursor shape switching in each mode.
 
 ```bash
+# ble-0.4+
+ble-bind -m vi_nmap --cursor 2
+ble-bind -m vi_imap --cursor 5
+ble-bind -m vi_omap --cursor 4
+ble-bind -m vi_xmap --cursor 2
+ble-bind -m vi_cmap --cursor 0
+
+# ble-0.2 and 0.3
 bleopt keymap_vi_nmap_cursor:=2
 bleopt keymap_vi_imap_cursor:=5
 bleopt keymap_vi_omap_cursor:=4
@@ -140,6 +149,33 @@ If your terminal actually supports `Ss` entry although it's not shown in `termin
 
 ```bash
 _ble_term_Ss=$'\e[@1 q'
+```
+
+## (Insert mode) Enable Meta key modifiers
+
+The following setting sets up the keymap settings with Meta modifiers.
+For example, with this setting, <kbd>M-RET</kbd> can be used to insert a newline in the commandline.
+
+```bash
+# hook:keymap_vi_load
+
+ble-decode/keymap:vi_imap/define-meta-bindings
+```
+
+In this case, <kbd>C-RET</kbd> can be optionally configured so that it forcibly executes the command.
+
+```bash
+ble-bind -m vi_imap -f 'C-RET' 'accept-line'
+```
+
+The default mapping of <kbd>M-backspace</kbd> (whose actual key sequence depends on your terminal) copies the previous shell word in the kill ring.
+Instead, the following settings will kill the backward word as in GNU Readline.
+
+```bash
+ble-bind -m vi_imap -f 'M-C-?' kill-backward-cword
+ble-bind -m vi_imap -f 'M-DEL' kill-backward-cword
+ble-bind -m vi_imap -f 'M-C-h' kill-backward-cword
+ble-bind -m vi_imap -f 'M-BS'  kill-backward-cword
 ```
 
 ## (Insert mode) `SP`: magic-space / insert space
@@ -169,6 +205,42 @@ Or you may like <kbd>C-@</kbd>, instead of <kbd>C-o</kbd>, bound to `accept-and-
 ```bash
 ble-bind -m vi_imap -f 'C-@' 'accept-and-next'
 ```
+
+## (Normal/insert mode) `C-c`: cancel / discard-line
+
+The default mapping of <kbd>C-c</kbd> is `vi_imap/normal-mode-without-insert-leave` (in `vi_imap`), `vi-command/cancel` (in `vi_nmap`).
+If you instead want to discard the current line and go to the next line, you can bind <kbd>C-c</kbd> to 'discard-line':
+
+```
+ble-bind -m vi_imap -f 'C-c' discard-line
+ble-bind -m vi_nmap -f 'C-c' discard-line
+```
+
+## `g g` and `G`: movements in command history / current command
+
+The default mapping of <kbd>g g</kbd> and <kbd>G</kbd> moves the current position in the command history.
+You can use <kbd>H</kbd> and <kbd>L</kbd> for the movements in the current command entry.
+If you would like to move the position in the current command also with <kbd>g g</kbd> and <kbd>G</kvd>, you can overwrite the bindings as follows.
+
+```bash
+ble-bind -m vi_nmap -f 'g g' vi-command/first-nol
+ble-bind -m vi_omap -f 'g g' vi-command/first-nol
+ble-bind -m vi_xmap -f 'g g' vi-command/first-nol
+ble-bind -m vi_nmap -f 'G' vi-command/last-line
+ble-bind -m vi_omap -f 'G' vi-command/last-line
+ble-bind -m vi_xmap -f 'G' vi-command/last-line
+```
+
+## (Normal mode) `C-r`: redo / isearch
+
+The default mapping of <kbd>C-r</kbd> in the normal mode is `vi_nmap/redo`.
+If you want to use the incremental search mode as in GNU Readline, you can use the following keybinding:
+
+```bash
+ble-bind -m vi_nmap -f 'C-r' history-isearch-backward
+```
+
+Note that the incremental searches are not implemented as a *motion*, so it might not work with *operators*, *registers*, etc. as expected.
 
 ## `surround.vim`
 

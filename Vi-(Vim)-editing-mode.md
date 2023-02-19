@@ -185,6 +185,20 @@ The default mapping of <kbd>SP</kbd> is `magic-space` which performs history and
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
+## (Normal/insert mode) `RET` and `C-m`: magic newline / always run command
+
+The default mapping of <kbd>RET</kbd> and <kbd>C-m</kbd> in the insert mode inserts newline with multiline commands or incomplete commands.
+They moves the cursor position to the next line in the normal mode.
+Instead, with the following setting, <kbd>RET</kbd> and <kbd>C-m</kbd> always causes the execution of the command as in GNU Readline,
+even in the multiline mode or when the command is not syntactically completed.
+
+```bash
+ble-bind -m vi_imap -f 'C-m' accept-line
+ble-bind -m vi_imap -f 'RET' accept-line
+ble-bind -m vi_nmap -f 'C-m' accept-line
+ble-bind -m vi_nmap -f 'RET' accept-line
+```
+
 ## (Insert mode) `C-k`: kill-forward-line / digraphs
 The default mapping of <kbd>C-k</kbd> is `kill-forward-line`. If you want to input digraphs with `<C-k>{char1}{char2}`, please add the following setting:
 

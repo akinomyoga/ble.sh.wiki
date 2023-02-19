@@ -215,6 +215,19 @@ ble-bind -m vi_imap -f 'M-BS'  kill-backward-cword
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
+## 【ノーマル/挿入モード】 `RET` & `C-m`: 多機能改行 vs コマンド強制実行
+
+挿入モードでは <kbd>RET</kbd> または <kbd>C-m</kbd> は、現在のコマンドが複数行または不完全の時に、既定でコマンド実行の代わりに改行を挿入します。
+ノーマルモードでは <kbd>RET</kbd> または <kbd>C-m</kbd> は、既定でカーソルを次の行へ移動します。
+代わりに GNU Readline と同様に (コマンドが複数行または不完全でも) 強制的にコマンドを実行したい時には以下の設定を追加してください。
+
+```bash
+ble-bind -m vi_imap -f 'C-m' accept-line
+ble-bind -m vi_imap -f 'RET' accept-line
+ble-bind -m vi_nmap -f 'C-m' accept-line
+ble-bind -m vi_nmap -f 'RET' accept-line
+```
+
 ## 【挿入モード】 `C-k`: 前方行削除 vs ダイグラフ
 
 <kbd>C-k</kbd>には既定で`kill-forward-line`が割り当てられています。

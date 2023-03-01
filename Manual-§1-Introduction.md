@@ -180,8 +180,8 @@ blehook
 | `PRECMD`     | N/A      | Called before updating prompt (immediately before execution of `PROMPT_COMMAND`)                                          |
 | `ADDHISTORY` | command  | Called when a command is added to the command history. If the handler fails the command will not be added to the history. |
 | `PREEXEC`    | command  | Called before a command is executed                                                                                       |
-| `POSTEXEC`   | N/A      | Called after a command is executed                                                                                        |
-| `ERREXEC`    | N/A      | Called after a command is executed if the command failed                                                                  |
+| `POSTEXEC`   | command  | Called after a command is executed                                                                                        |
+| `ERREXEC`    | command  | Called after a command is executed if the command failed                                                                  |
 | `CHPWD`      | N/A      | Called after a command is executed if the current directory has been changed                                              |
 | `EXIT`       | N/A      | Called before Bash exits                                                                                                  |
 | `ATTACH`     | N/A      | Before `ble.sh` attaches                                                                                                  |

@@ -66,20 +66,37 @@ OPTIONS
 
     show_menu
     enter_menu
+    insert_common
     insert_all
+    insert_braces
+    insert_unique
     context=CONTEXT
+    backward
+    no-empty
+    no-bell
 ```
 
 By default, completion can be trigger by <kbd>C-i</kbd> or <kbd>TAB</kbd>.
-When the menu of completions are already shown, it enters the menu completion mode (described later).
-The first step of the process of the completion is to generate possible completions.
+When the menu of candidates are already shown, it enters the menu completion mode (described later).
+The first step of the process of the completion is to generate possible candidates.
 Initially the programmable completion from the setting by Bash builtin `complete` are checked,
-and if it is not available the completion generator built in `ble.sh` is used instead.
-If there are no possible completions, ambiguous completion generation is performed.
-The next step is to insert the completion.
-It inserts the longest common prefix among possible completions and the existing text.
-In addition, when the possible completion is unique, suffixes and closing quotations are inserted if needed.
-When there are multiple possible completions, a menu of the possible completions is shown.
+and if it is not available the candidate generator built in `ble.sh` is used instead.
+If there are no possible candidates, ambiguous candidate generation is performed.
+The next step is to insert the candidates.
+
+- When `insert_common` is specified or no other insertion method is specified,
+  `ble.sh` inserts the longest common prefix among possible candidates and the existing text.
+  In addition, when the possible candidate is unique, the unique candidate is inserted, and the completion is finished.
+  When there are multiple possible candidates, a menu of the possible candidates is shown.
+- When `insert_all` is specified, all the candidates are inserted in the command line, and the completion is finished.
+- When `insert_braces` is specified, all the candidates are inserted with a compact form by contracting common parts by brace expansions, and the completion is finished.
+- When `enter_menu` is specified, the completion menu is shown with the first item being selected, and `ble.sh` enters the menu completion mode.
+  If `backward` is specified, the last item is selected instead of the first item.
+  If `insert_unique` is specified and the generated candidate is unique,
+  intead of entering the menu, the unique candidate is inserted, and the completion is finished.
+- When `show_menu` is specified, the completion menu is just shown.
+
+When the completion is finished, suffixes and closing quotations are inserted to each inserted candidate if needed.
 
 When <kbd>M-?</kbd> is pressed in Emacs editing mode (or when the widget `complete` receives `show_menu` as an argument),
 the menu of possible completions is shown instead of inserting a common prefix.
@@ -102,7 +119,7 @@ the menu completion is started with the corresponding completions instead of ins
 widget: menu-complete $opts
 ```
 
-This is the alias to the widget `complete enter_menu:$opts`.
+This is the alias to the widget `complete enter_menu:insert_unique:$opts`.
 Please refer to the description on the widget `complete`.
 
 ### 7.1.3 Bleopt `complete_ambiguous` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_ambiguous" href="#user-content-bleopt-complete_ambiguous">†</a></sup>

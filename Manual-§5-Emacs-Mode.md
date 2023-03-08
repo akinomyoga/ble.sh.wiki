@@ -44,12 +44,13 @@ The specific bindings in Emacs editing mode explained here.
 
 **Expansions**
 
-| Key combination  | Widget                          | Description                           |
-|:----------------:|:--------------------------------|:--------------------------------------|
-| <kbd>M-^</kbd>   | `history-expand-line`           | Perform history expansions            |
-| <kbd>SP</kbd>    | `magic-space`                   | Perform expansions and insert a space |
-| <kbd>M-C-e</kbd> | `shell-expand-line`             | Perform shell expansions              |
-| <kbd>M-&</kbd>   | `tilde-expand`                  | Perform tilde expansions              |
+| Key combination  | Widget                | Description                                                                                  |
+|:----------------:|:----------------------|:---------------------------------------------------------------------------------------------|
+| <kbd>M-^</kbd>   | `history-expand-line` | Perform history expansions                                                                   |
+| <kbd>SP</kbd>    | `magic-space`         | Perform expansions and insert a space                                                        |
+| <kbd>/</kbd>     | `magic-slash`         | Perform named directory expansions (sabbrev expansions starting with `~`) and insert a slash |
+| <kbd>M-C-e</kbd> | `shell-expand-line`   | Perform shell expansions                                                                     |
+| <kbd>M-&</kbd>   | `tilde-expand`        | Perform tilde expansions                                                                     |
 
 **Run command or cancel**
 

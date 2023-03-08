@@ -626,10 +626,11 @@ This face is used to show a range of the input text which is used for menu filte
 
 ## 7.5 Static abbreviation expansion (`sabbrev`)<sup><a id="sec-sabbrev" href="#user-content-sec-sabbrev">†</a></sup>
 
-| Key combination                                                     | Widget           | Description                                  |
-|:-------------------------------------------------------------------:|:-----------------|:---------------------------------------------|
-| <kbd>SP</kbd>                                                       | `magic-space`    | Perform various expansions including sabbrev |
-| <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs) <br/> <kbd>C-]</kbd> (Vim) | `sabbrev-expand` | Perform sabbrev expansion                    |
+| Key combination                                                     | Widget           | Description                                                                                |
+|:-------------------------------------------------------------------:|:-----------------|:-------------------------------------------------------------------------------------------|
+| <kbd>SP</kbd>                                                       | `magic-space`    | Perform various expansions including sabbrev and insert a space                            |
+| <kbd>/</kbd>                                                        | `magic-slash`    | Perform named directory expansion (sabbrev expansion starting with `~`) and insert a slash |
+| <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs) <br/> <kbd>C-]</kbd> (Vim) | `sabbrev-expand` | Perform sabbrev expansion                                                                  |
 
 The sabbrev expansion provides the feature like `zsh-abbreviations`.
 The sabbrev expansion can be performed by
@@ -661,6 +662,18 @@ or use the function `ble/complete/cand/yield` to register them.
 # Example
 ble-sabbrev L='| less'
 ble-sabbrev '\date'='date +%F'
+```
+
+The sabbrev expansion may also be used to approximate Zsh's named directories.
+Although Bash does not expands `~named_dir` (with `named_dir` not being a user name) in the tilde expansions,
+`ble.sh` expands `~named_dir` in the command line on pressing <kbd>SP</kbd> or <kbd>/</kbd> when the sabbrev expansion `~name_dir` is defined.
+
+```bash
+# hook:complete_load
+
+# Example
+ble-sabbrev "~mybin=$HOME/bin"
+ble-sabbrev "~local=$HOME/.local"
 ```
 
 ## 7.6 Dynamic abbreviation expansion (`dabbrev`)<sup><a id="sec-dabbrev" href="#user-content-sec-dabbrev">†</a></sup>

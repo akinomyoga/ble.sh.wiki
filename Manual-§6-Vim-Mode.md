@@ -242,10 +242,11 @@ The key bindings of insert mode is the same as the one described in [[§4 Edit|M
 
 **Edit**
 
-| Key combination| Widget                         | Description                        |
-|:---------------|:-------------------------------|:-----------------------------------|
-| <kbd>C-w</kbd> | `vi_imap/delete-backward-word` | Remove a word                      |
-| <kbd>SP</kbd>  | `magic-space`                  | Insert space after some expansions |
+| Key combination | Widget                         | Description                                                                                  |
+|:----------------|:-------------------------------|:---------------------------------------------------------------------------------------------|
+| <kbd>C-w</kbd>  | `vi_imap/delete-backward-word` | Remove a word                                                                                |
+| <kbd>SP</kbd>   | `magic-space`                  | Perform expansions and insert a space                                                        |
+| <kbd>/</kbd>    | `magic-slash`                  | Perform named directory expansions (sabbrev expansions starting with `~`) and insert a slash |
 
 **Shell operations**
 

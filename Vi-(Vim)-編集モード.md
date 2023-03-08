@@ -215,6 +215,15 @@ ble-bind -m vi_imap -f 'M-BS'  kill-backward-cword
 ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
+## 【挿入モード】 `/`:  多機能スラッシュ vs 単純スラッシュ挿入
+
+<kbd>/</kbd>へは既定で`magic-slash`が割り当てられており、スラッシュを挿入する前に `~` で始まる静的略語展開が実行されます。
+静的略語展開なしに単にスラッシュを挿入したい場合は、次の設定を追加してください。
+
+```bash
+ble-bind -m vi_imap -f '/' 'self-insert'
+```
+
 ## 【ノーマル/挿入モード】 `RET` & `C-m`: 多機能改行 vs コマンド強制実行
 
 挿入モードでは <kbd>RET</kbd> または <kbd>C-m</kbd> は、現在のコマンドが複数行または不完全の時に、既定でコマンド実行の代わりに改行を挿入します。

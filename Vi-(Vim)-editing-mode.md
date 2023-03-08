@@ -179,10 +179,19 @@ ble-bind -m vi_imap -f 'M-BS'  kill-backward-cword
 ```
 
 ## (Insert mode) `SP`: magic-space / insert space
-The default mapping of <kbd>SP</kbd> is `magic-space` which performs history and sabbrev expansion before inserting a space. If you want to have just a space without expansions, please add the following setting.
+The default mapping of <kbd>SP</kbd> is `magic-space` which performs history and sabbrev expansion before inserting a space.
+If you want to have just a space without expansions, please add the following setting.
 
 ```bash
 ble-bind -m vi_imap -f 'SP' 'self-insert'
+```
+
+## (Insert mode) `/`: magic-slash / insert slash
+The default mapping of <kbd>SP</kbd> is `magic-slash` which performs sabbrev expansion (starting with `~`) before inserting a slash.
+If you want to have just a slash without expansions, please add the following setting.
+
+```bash
+ble-bind -m vi_imap -f '/' 'self-insert'
 ```
 
 ## (Normal/insert mode) `RET` and `C-m`: magic newline / always run command

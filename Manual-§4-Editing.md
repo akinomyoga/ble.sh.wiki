@@ -461,7 +461,7 @@ bleopt prompt_xterm_title=
 ```
 
 When a non-empty value is specified,
-the title of the termiinal is replaced by the specified string
+the title of the terminal is replaced by the specified string
 using <kbd>OSC 0 ; ... BEL</kbd> just before showing `PS1`.
 
 ### 4.13.7 Bleopt `prompt_screen_title` (Prompt string) (v0.4)<sup><a id="bleopt-prompt_screen_title" href="#user-content-bleopt-prompt_screen_title">†</a></sup>

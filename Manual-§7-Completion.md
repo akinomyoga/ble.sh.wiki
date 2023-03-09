@@ -642,19 +642,21 @@ The sabbrev expansion can be performed by
 ```bash
 # hook:complete_load
 
-ble-sabbrev [WORD=VALUE|WORD=]...
-ble-sabbrev -m [WORD=COMMAND|WORD=]...
+ble-sabbrev [-wmil] [KEY=VALUE|KEY=]...
 ```
 
 The function `ble-sabbrev` is used to define sabbrev expansions.
-In each argument, the left hand side of the left most `=` is regarded as `WORD` and the right hand side is regarded as `VALUE`.
-This registers an expansion from `WORD` to `VALUE`.
-When `VALUE` is omitted, the sabbrev expansion assigned to `WORD` is removed.
+In each argument, the left hand side of the left most `=` is regarded as `KEY` and the right hand side is regarded as `VALUE`.
+This registers an expansion from a word `KEY` to `VALUE`.
+When `VALUE` is omitted, the sabbrev expansion assigned to `KEY` is removed.
 
-When an argument follows the option `-m`, the right hand side is regarded as `COMMAND`.
-On the expansion, `COMMAND` is executed as a shell command and the completion is started by the generated completions.
-The command `COMMAND` can store the generated completions in the array `COMPREPLY`
-or use the function `ble/complete/cand/yield` to register them.
+- When the option `-w` is specified or no other types are specified, `KEY` matches a word before the current position.
+- When the option `-m` is specified, the right hand side is regarded as `COMMAND`.
+  On the expansion, `COMMAND` is executed as a shell command and the completion is started by the generated completions.
+  The command `COMMAND` can store the generated completions in the array `COMPREPLY`
+  or use the function `ble/complete/cand/yield` to register them.
+- When the option `-i` is specified, `KEY` can match any length of substring ending at the current position.
+- When the option `-l` is specified, `KEY` matches the current line before the current position.
 
 ```bash
 # hook:complete_load

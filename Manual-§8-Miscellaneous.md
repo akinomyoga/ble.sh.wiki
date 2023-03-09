@@ -104,6 +104,27 @@ If the command fails, the call stack information together with the message `MESS
 ble-assert COMMAND [MESSAGE]
 ```
 
+### 8.2.6 Function `ble-append-line`<sup><a id="fn-ble-append-line" href="#user-content-fn-ble-append-line">†</a></sup>
+
+This function can be called from the command line to append strings to the next command line.
+This function can also be used from inside subshells.
+
+```bash
+ble-append-line STRING
+
+
+# Examples 1
+
+$ ble-append-line 'echo hello world'
+$ echo hello world # <-- the string specified above fills the next command line
+
+
+# Examples 2
+
+$ echo echo hello | ble-append-line $(cat)
+$ echo hello
+```
+
 ## 8.3 Bleopt variables for internal use
 
 ### 8.3.1 Bleopt `internal_exec_type`<sup><a id="bleopt-internal_exec_type" href="#user-content-bleopt-internal_exec_type">†</a></sup>

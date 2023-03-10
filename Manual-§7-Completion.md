@@ -339,6 +339,25 @@ the part of the directory name `dir/` is omitted by default.
 When this Readline setting is turned on,
 the directory name of filename completions are not omitted.
 
+### 7.1.21 Bleopt `complete_source_sabbrev_ignore` (Colon-separated glob) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_ignore" href="#user-content-bleopt-complete_source_sabbrev_ignore">†</a></sup>
+
+```bash
+# default
+bleopt complete_source_sabbrev_ignore=
+```
+
+This specifies a colon-separated list of glob patterns of sabbrev names ignored in generating the sabbrev completion candidates.
+
+### 7.1.22 Bleopt `complete_source_sabbrev_opts` (opts) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_opts" href="#user-content-bleopt-complete_source_sabbrev_opts">†</a></sup>
+
+```bash
+# default
+bleopt complete_source_sabbrev_opts=
+```
+
+This is a colon-separated list of options.
+When the field `no-empty-completion` is specified, the sabbrev completion candidates are not generated when the word to complete is empty.
+
 ## 7.2 Menu completion (`menu-complete`)<sup><a id="sec-menu-complete" href="#user-content-sec-menu-complete">†</a></sup>
 
 When the menu is shown, <kbd>C-i</kbd> or <kbd>TAB</kbd> leads to the menu completion mode.

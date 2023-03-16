@@ -458,19 +458,28 @@ bleopt menu_align_min=4
 This setting is used when blesh option `complete_menu_style` has the value `align` or `align-wrap`.
 This specifies the minimal unit width of the alignment.
 
-### 7.2.7 Bleopt `menu_linewise_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a></sup>
+### 7.2.7 Bleopt `menu{,_align,_desc,_linewise,_dense}_prefix` (printf format/ANSI) (v0.4)<sup><a id="bleopt-menu_prefix" href="#user-content-bleopt-menu_prefix">†</a><a id="bleopt-menu_align_prefix" href="#user-content-bleopt-menu_align_prefix">†</a><a id="bleopt-menu_desc_prefix" href="#user-content-bleopt-menu_desc_prefix">†</a><a id="bleopt-menu_linewise_prefix" href="#user-content-bleopt-menu_linewise_prefix">†</a><a id="bleopt-menu_dense_prefix" href="#user-content-bleopt-menu_dense_prefix">†</a></sup>
 
 ```bash
 # default
+bleopt menu_prefix=
+bleopt menu_align_prefix=
+bleopt menu_desc_prefix=
 bleopt menu_linewise_prefix=
+bleopt menu_dense_prefix=
 
 # Example
-bleopt menu_linewise_prefix=' \e[1;32m%d:\e[m '
+bleopt menu_align_prefix='\e[1m%d:\e[m '
+bleopt menu_desc_prefix='\e[1m%d.\e[m '
+bleopt menu_dense_prefix='\e[1;32m>\e[m '
+bleopt menu_linewise_prefix='\e[1;36m%d:\e[m '
 ```
 
-This setting is used when blesh option `complete_menu_style` has the value `linewise`.
-This specifies the format for the item number in the beginning of the line.
-The escape sequences can be used.
+These settings can be used to specify the prefix of the menu items.
+`menu_prefix` specifies the default prefix for any menu-style.
+`menu_{align,desc,linewise,dense}_prefix` specify the prefixes in the respective menu-styles.
+The value is specified by a `printf` format, where the first argument is the index of the candidate.
+The ANSI escape sequences can also be used.
 
 ### 7.2.8 Bleopt `menu_desc_multicolumn_width` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-menu_desc_multicolumn_width" href="#user-content-bleopt-menu_desc_multicolumn_width">†</a></sup>
 

@@ -212,7 +212,6 @@ and a noglob expansion is used to construct `COMP_WORDS` and `COMP_LINE`.
 The value specifies ## the timeout duration in milliseconds.
 When the value is empty, the timeout is disabled.
 
-
 ### 7.1.11 Bleopt `complete_allow_reduction` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-complete_allow_reduction" href="#user-content-bleopt-complete_allow_reduction">†</a></sup>
 
 ```bash
@@ -224,7 +223,19 @@ When the generated completion does not contain the already existing text,
 The non-empty value of this setting allows the rewrite of the existing text.
 When this setting has the empty value, it allows the rewrite only when the possible completion is unique.
 
-### 7.1.12 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
+### 7.1.12 Bleopt `complete_requote_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_requote_threshold" href="#user-content-bleopt-complete_requote_threshold">†</a></sup>
+
+```bash
+# default
+bleopt complete_requote_threshold=0
+```
+
+This option specifies the threshold to simplify the quotation type of the inserted word.
+When this option evaluates to a negative value, the simplification of the quotation is disabled.
+Otherwise, when the number of characters will be reduced by at least the specified value, the quotation is simplified.
+The default is 0, which means that the quotation is simplified unless the number of characters increases by the simplification.
+
+### 7.1.13 Shopt `no_empty_cmd_completion`<sup><a id="shopt-no_empty_cmd_completion" href="#user-content-shopt-no_empty_cmd_completion">†</a></sup>
 
 ```bash
 # bashrc
@@ -236,7 +247,7 @@ shopt -u no_empty_cmd_completion
 When this Bash setting is enabled,
 the command name generation using the empty text is disabled.
 
-### 7.1.13 Shopt `force_fignore`<sup><a id="shopt-force_fignore" href="#user-content-shopt-force_fignore">†</a></sup>
+### 7.1.14 Shopt `force_fignore`<sup><a id="shopt-force_fignore" href="#user-content-shopt-force_fignore">†</a></sup>
 
 ```bash
 # bashrc
@@ -249,7 +260,7 @@ When this Bash setting is enabled,
 all kinds of generated completions, not restricted in pathnames, are filtered by the shell variable `FIGNORE`.
 The completions that have one of the suffixes specified in the colon-separated value of `FIGNORE` will be removed.
 
-### 7.1.14 Readline variable `completion-ignore-case` (v0.3)<sup><a id="rlvar-completion-ignore-case" href="#user-content-rlvar-completion-ignore-case">†</a></sup>
+### 7.1.15 Readline variable `completion-ignore-case` (v0.3)<sup><a id="rlvar-completion-ignore-case" href="#user-content-rlvar-completion-ignore-case">†</a></sup>
 
 ```bash
 # bashrc
@@ -261,7 +272,7 @@ bind 'set completion-ignore-case off'
 When this Readline setting is enabled,
 the cases of alphabets are ignored on completion generation.
 
-### 7.1.15 Bleopt `completion_skip_matched` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-completion_skip_matched" href="#user-content-bleopt-completion_skip_matched">†</a><a id="rlvar-skip-completed-text" href="#user-content-rlvar-skip-completed-text">†</a></sup>
+### 7.1.16 Bleopt `completion_skip_matched` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-completion_skip_matched" href="#user-content-bleopt-completion_skip_matched">†</a><a id="rlvar-skip-completed-text" href="#user-content-rlvar-skip-completed-text">†</a></sup>
 
 ```bash
 # bashrc
@@ -276,7 +287,7 @@ When a non-empty value is specified,
 the matching text on the right of the cursor is removed on the insertion of the completion.
 This setting is synchronized with the readline variable `skip-completed-text`.
 
-### 7.1.16 Readline variable `visible-stats` (v0.3)<sup><a id="rlvar-visible-stats" href="#user-content-rlvar-visible-stats">†</a></sup>
+### 7.1.17 Readline variable `visible-stats` (v0.3)<sup><a id="rlvar-visible-stats" href="#user-content-rlvar-visible-stats">†</a></sup>
 
 ```bash
 # bashrc
@@ -289,7 +300,7 @@ When this Readline setting is turned on,
 suffixes are added to the filename completions in the menu.
 The characters `@`, `/` and `*` are added to symbolic links, directories and executables, respectively.
 
-### 7.1.17 Readline variable `mark-directories` (v0.3)<sup><a id="rlvar-mark-directories" href="#user-content-rlvar-mark-directories">†</a></sup>
+### 7.1.18 Readline variable `mark-directories` (v0.3)<sup><a id="rlvar-mark-directories" href="#user-content-rlvar-mark-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -301,7 +312,7 @@ bind 'set mark-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after the insertion of directory names.
 
-### 7.1.18 Readline variable `mark-symlinked-directories` (v0.3)<sup><a id="rlvar-mark-symlinked-directories" href="#user-content-rlvar-mark-symlinked-directories">†</a></sup>
+### 7.1.19 Readline variable `mark-symlinked-directories` (v0.3)<sup><a id="rlvar-mark-symlinked-directories" href="#user-content-rlvar-mark-symlinked-directories">†</a></sup>
 
 ```bash
 # bashrc
@@ -313,7 +324,7 @@ bind 'set mark-symlinked-directories on'
 When this Readline setting is turned on,
 the suffix `/` is inserted after symbolic links pointing to directories.
 
-### 7.1.19 Readline variable `match-hidden-files` (v0.3)<sup><a id="rlvar-match-hidden-files" href="#user-content-rlvar-match-hidden-files">†</a></sup>
+### 7.1.20 Readline variable `match-hidden-files` (v0.3)<sup><a id="rlvar-match-hidden-files" href="#user-content-rlvar-match-hidden-files">†</a></sup>
 
 ```bash
 # bashrc
@@ -325,7 +336,7 @@ bind 'set match-hidden-files on'
 When this Readline setting is turned on,
 the filenames starting with `.` is also generated as possible completions.
 
-### 7.1.20 Readline variable `menu-complete-display-prefix` (v0.3)<sup><a id="rlvar-menu-complete-display-prefix" href="#user-content-rlvar-menu-complete-display-prefix">†</a></sup>
+### 7.1.21 Readline variable `menu-complete-display-prefix` (v0.3)<sup><a id="rlvar-menu-complete-display-prefix" href="#user-content-rlvar-menu-complete-display-prefix">†</a></sup>
 
 ```bash
 # bashrc
@@ -339,7 +350,7 @@ the part of the directory name `dir/` is omitted by default.
 When this Readline setting is turned on,
 the directory name of filename completions are not omitted.
 
-### 7.1.21 Bleopt `complete_source_sabbrev_ignore` (Colon-separated glob) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_ignore" href="#user-content-bleopt-complete_source_sabbrev_ignore">†</a></sup>
+### 7.1.22 Bleopt `complete_source_sabbrev_ignore` (Colon-separated glob) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_ignore" href="#user-content-bleopt-complete_source_sabbrev_ignore">†</a></sup>
 
 ```bash
 # default
@@ -348,7 +359,7 @@ bleopt complete_source_sabbrev_ignore=
 
 This specifies a colon-separated list of glob patterns of sabbrev names ignored in generating the sabbrev completion candidates.
 
-### 7.1.22 Bleopt `complete_source_sabbrev_opts` (opts) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_opts" href="#user-content-bleopt-complete_source_sabbrev_opts">†</a></sup>
+### 7.1.23 Bleopt `complete_source_sabbrev_opts` (opts) (v0.4)<sup><a id="bleopt-complete_source_sabbrev_opts" href="#user-content-bleopt-complete_source_sabbrev_opts">†</a></sup>
 
 ```bash
 # default

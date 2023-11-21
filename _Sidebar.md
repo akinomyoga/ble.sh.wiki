@@ -15,6 +15,11 @@
 7. [[Completion|Manual-§7-Completion]] / [[補完|説明書-§7-補完]]
 8. [[Misc|Manual-§8-Miscellaneous]] / [[その他|説明書-§8-その他]]
 
+Appendix
+
+1. [[Installation|Manual-A1-Installation]]
+2. [[Terminal Settings|Manual-A2-Terminal-Settings]]
+
 ### Devel / 開発資料
 
 - [[Design widgets|Devel-§-Design-Widgets]] / [[編集関数の作成|編集関数の作成]]

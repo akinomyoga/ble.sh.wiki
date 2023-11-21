@@ -97,7 +97,7 @@ Information related to the key-sequence configuration is found in [\#33
 
 `eterm` has a bug that `IL` inserts a newline character at the current cursor
 position instead of inserting an empty line in the current line. `eterm` has a
-bug that `DL` performs <kdb>C-k</kbd> instead of removing the current line,
+bug that `DL` performs <kbd>C-k</kbd> instead of removing the current line,
 i.e., `DL` removes the characters in the line following the current position
 and connect to the next line.
 

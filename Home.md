@@ -26,6 +26,11 @@ This is documents for `ble.sh` version 0.4.
 7. [[Completion|Manual-§7-Completion]]
 8. [[Miscellaneous|Manual-§8-Miscellaneous]]
 
+Appendix
+
+1. [[Installation|Manual-A1-Installation]]
+2. [[Terminal Settings|Manual-A2-Terminal-Settings]]
+
 # Devel
 
 - [[Design widgets|Devel-§-Design-Widgets]]

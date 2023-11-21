@@ -150,3 +150,14 @@ You can configure ble.sh options in a manner of home-manager:
 ```
 
 See [home-manager's documentation](https://nix-community.github.io/home-manager/options.html#opt-programs.blesh.enable) for any other options available.
+
+----
+[ [[日本語|説明書-§2-描画]] | **English** ] ≫
+Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
+| [[§2 Color|Manual-§2-Graphics]]
+| [[§3 Bind|Manual-§3-Key-Binding]]
+| [[§4 Edit|Manual-§4-Editing]]
+| [[§5 Emacs|Manual-§5-Emacs-Mode]]
+| [[§6 Vim|Manual-§6-Vim-Mode]]
+| [[§7 Comp|Manual-§7-Completion]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]]

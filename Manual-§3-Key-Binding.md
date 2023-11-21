@@ -409,7 +409,7 @@ This makes the character sequence `KSPECS` be decoded to a key `KSPEC`.
 ble-bind -k 'ESC O A' up
 ```
 
-### 3.4.9 Set the cursor state for the keymap
+### 3.4.9 Set the cursor state for the keymap<sup><a id="sec-esc-reception" href="#user-content-sec-bind-cursor">†</a></sup>
 
 This provides the configuration of the cursor state (shape and blinking state) used when the keymap is active.
 
@@ -419,6 +419,46 @@ ble-bind -m KEYMAP --cursor CODE
 
 `CODE` is a <kbd>DECSCUSR</kbd> code.
 An empty value means that the cursor shape is inherited from the caller keymap.
+
+The terminal needs to support the terminal control function
+<kbd>DECSCUSR</kbd>.  `ble.sh` references the terminfo entry of `Ss`.  If your
+terminal actually supports <kbd>DECSCR</kbd> yet the terminal entry `Ss` is not
+specified in `terminfo`, you can directly override the terminal database of
+`ble.sh` as
+
+```bash
+# Example: in blerc
+
+_ble_term_Ss=$'\e[@1 q'
+```
+
+The value `0` means the default cursor style of the terminal. When a terminal
+multiplexer is used, the default cursor style of the terminal multiplexer (if
+any) and the outer terminal needs to be consistent.  For example, `tmux`
+manages its own default cursor style, which can be different from that of the
+outer terminal.  The default cursor style of `tmux` is blinking block `1` the
+same as the VT terminals.  From `tmux-3.4`, the default cursor style can be
+changed through the tmux option `cursor-style`:
+
+```sh
+# in ~/.tmux.conf (requires tmux >= 3.4)
+
+# Example
+set -g cursor-style blinking-block     # when 1 is the default of the outer terminal
+set -g cursor-style block              # when 2 is the default of the outer terminal
+set -g cursor-style blinking-underline # when 3 is the default of the outer terminal
+set -g cursor-style underline          # when 4 is the default of the outer terminal
+set -g cursor-style blinking-bar       # when 5 is the default of the outer terminal
+set -g cursor-style bar                # when 6 is the default of the outer terminal
+```
+
+Note that the option `cursor-style` is added in `tmux-3.3`, but there is a bug
+that the default cursor style is not applied to the new window.  To make it
+work, `tmux-3.4` is at least needed.  Also, `set -g cursor-style default` does
+not work to send <kbd>DECSCUSR(0)</kbd> for the default of the outer terminal.
+GNU screen does not manage its own cursor style, so there is no problem with
+GNU screen.
+
 
 ### 3.4.10 Show current bindings
 

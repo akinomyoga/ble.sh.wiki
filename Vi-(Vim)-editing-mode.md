@@ -126,7 +126,8 @@ bleopt keymap_vi_mode_string_nmap=
 ```
 
 ## Cursor shape for each mode
-Using `ble-bind -m KEYMAP --cursor NUM`, control sequences to be sent on entering each mode can be specified.
+
+Using [`ble-bind -m KEYMAP --cursor NUM`](Manual-§3-Key-Binding#user-content-sec-bind-cursor), control sequences to be sent on entering each mode can be specified.
 For example, if your terminal supports some of `DECSCUSR`, the following settings implement the cursor shape switching in each mode.
 
 ```bash
@@ -145,11 +146,13 @@ bleopt keymap_vi_xmap_cursor:=2
 bleopt keymap_vi_cmap_cursor:=0
 ```
 
-If your terminal actually supports `Ss` entry although it's not shown in `terminfo`, you can directly override the terminal information of `ble.sh` as:
+If your terminal actually supports `Ss` entry although it's not shown in `terminfo`, you can directly override the terminal database of `ble.sh` as
 
 ```bash
 _ble_term_Ss=$'\e[@1 q'
 ```
+
+For the other details, pleaase reference [`ble-bind -m KEYMAP --cursor NUM`](Manual-§3-Key-Binding#user-content-sec-bind-cursor).
 
 ## (Insert mode) Enable Meta key modifiers
 

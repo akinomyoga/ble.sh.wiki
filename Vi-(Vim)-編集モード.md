@@ -88,7 +88,7 @@ bind 'set keyseq-timeout 1'
 
 ## GNU Screen におけるタイムアウト
 
-端末多重化ソフトウェア (terminal multiplexer) を用いている場合、その端末多重化ソフトウェアにもタイムアウトがあります。
+端末マルチプレクサ (terminal multiplexer) を用いている場合、その端末マルチプレクサにもタイムアウトがあります。
 GNU Screen のタイムアウトは、`~/.screenrc` で次のように設定できます。
 指定はミリ秒単位です。
 この時、エスケープ文字で始まるキー束縛を `bindkey -t` によって定義しないようにご注意ください。
@@ -152,7 +152,7 @@ bleopt keymap_vi_mode_string_nmap=
 
 ## 各モードに対するカーソル形状
 
-各モードに移行した際に送られる制御シーケンスを `ble-bind -m KEYMAP --cursor NUM` で指定できます。
+各モードに移行した際に送られる制御シーケンスを [`ble-bind -m KEYMAP --cursor NUM`](Manual-§3-Key-Binding#user-content-sec-bind-cursor) で指定できます。
 例えば、`DECSCUSR`に幾らか対応している端末を使用している場合、次のように設定することでモード毎にカーソル形状が切り替わるようにできます。
 
 ```bash
@@ -177,6 +177,8 @@ bleopt keymap_vi_cmap_cursor:=0
 ```bash
 _ble_term_Ss=$'\e[@1 q'
 ```
+
+その他の詳細については [`ble-bind -m KEYMAP --cursor NUM`](Manual-§3-Key-Binding#user-content-sec-bind-cursor) を参照してください。
 
 ## 【挿入モード】 キーの Meta 修飾を有効化
 

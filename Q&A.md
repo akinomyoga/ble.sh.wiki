@@ -108,7 +108,15 @@ please set the following escape sequences for the key combinations that you woul
 For the detailed description, please see
 [this section](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A73-Key-Binding#36-settings-for-modifyotherkeys) in the manual.
 
-Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+The terminals supporting `modifyOtherKeys` include xterm, mintty, iTerm2, foot, and zutty.
+
+References:
+
+- [[Bash 3.2 in macOS] keymap 'emacs' is not defined. · Issue #33 · akinomyoga/ble.sh](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356)
+- [How hard would it be to turn this into one? | Hacker News](https://news.ycombinator.com/item?id=27215674)
+- [Multiline mode exec remapping · Issue #370 · akinomyoga/ble.sh](https://github.com/akinomyoga/ble.sh/issues/370#issuecomment-1841286706)
+- [Manual §3 Key Binding · akinomyoga/ble.sh Wiki](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A73-Key-Binding#36-settings-for-modifyotherkeys)
+- [Manual A2 Terminal Settings · akinomyoga/ble.sh Wiki](https://github.com/akinomyoga/ble.sh/wiki/Manual-A2-Terminal-Settings)
 </details>
 
 <!-- ###################################################################### -->
@@ -174,6 +182,28 @@ function ble/widget/my/example1 {
   ble/widget/insert-string ')'
 }
 ble-bind -f C-t my/example1
+```
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⌨ How to accept the suggestion by auto-complete by TAB?</summary>
+
+```bash
+# blerc
+
+ble-bind -m auto_complete -f C-i auto_complete/insert
+ble-bind -m auto_complete -f TAB auto_complete/insert
+```
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⌨ How to kill/copy words including the spaces preceding them?</summary>
+
+```bash
+# blerc
+
+ble-bind -f C-w 'kill-region-or kill-uword'
+ble-bind -f M-w 'copy-region-or copy-uword'
 ```
 </details>
 

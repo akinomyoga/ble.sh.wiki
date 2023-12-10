@@ -186,10 +186,10 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 `vi_omap` で実行した場合は、指定の範囲を対象として、記録されたオペレータを作用します。
 `vi_xmap` で実行した場合は、指定の範囲を含むように選択範囲を拡張します。
 
-| 操作                | *widget*                    |
-|:-------------------:|:----------------------------|
-| <kbd>i {char}</kbd> | `vi-command/text-object`    |
-| <kbd>a {char}</kbd> | `vi-command/text-object`    |
+| 操作                | *widget*                       |
+|:-------------------:|:-------------------------------|
+| <kbd>i {char}</kbd> | `vi-command/text-object-inner` |
+| <kbd>a {char}</kbd> | `vi-command/text-object-outer` |
 
 
 | `{char}`                                  | 説明                   |

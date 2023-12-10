@@ -258,7 +258,7 @@ The modifications to keymaps can be either made directly or made through load ho
 # Example 1: Bind directly
 
 ble-bind -m vi_imap -f 'C-^' 'bell'
-ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
+ble-bind -m vi_omap -f 'a' 'vi-command/text-object-outer'
 
 
 # Example 2: Bind through load hook
@@ -266,7 +266,7 @@ ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
 # Prepare a shell function to configure Vim editing mode
 function my-keymap-settings-for-vim-mode {
   ble-bind -m vi_imap -f 'C-^' 'bell'
-  ble-bind -m vi_omap -f 'a' 'vi-command/text-object'
+  ble-bind -m vi_omap -f 'a' 'vi-command/text-object-outer'
 }
 
 # Register the function to the hook "keymap_vi_load"

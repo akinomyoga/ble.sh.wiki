@@ -187,10 +187,10 @@ The text objects are available in `vi_omap` and `vi_xmap`.
 When text objects are used in `vi_omap`, the recorded operator is applied to the specified target.
 When text objects are used in `vi_xmap`, the selection is extended to include the specified target.
 
-| Key combination     | Widget                      |
-|:-------------------:|:----------------------------|
-| <kbd>i {char}</kbd> | `vi-command/text-object`    |
-| <kbd>a {char}</kbd> | `vi-command/text-object`    |
+| Key combination     | Widget                         |
+|:-------------------:|:-------------------------------|
+| <kbd>i {char}</kbd> | `vi-command/text-object-inter` |
+| <kbd>a {char}</kbd> | `vi-command/text-object-outer` |
 
 
 | `{char}`                                  | Description                               |

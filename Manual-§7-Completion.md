@@ -689,13 +689,13 @@ In each argument, the left hand side of the left most `=` is regarded as `KEY` a
 This registers an expansion from a word `KEY` to `VALUE`.
 When `VALUE` is omitted, the sabbrev expansion assigned to `KEY` is removed.
 
-- When the option `-w` is specified or no other types are specified, `KEY` matches a word before the current position.
-- When the option `-m` is specified, the right hand side is regarded as `COMMAND`.
+- **Word sabbrev**: When the option `-w` is specified or no other types are specified, `KEY` matches a word before the current position.
+- **Dynamic sabbrev**: When the option `-m` is specified, the right hand side is regarded as `COMMAND`.
   On the expansion, `COMMAND` is executed as a shell command and the completion is started by the generated completions.
   The command `COMMAND` can store the generated completions in the array `COMPREPLY`
   or use the function `ble/complete/cand/yield` to register them.
-- When the option `-i` is specified, `KEY` can match any length of substring ending at the current position.
-- When the option `-l` is specified, `KEY` matches the current line before the current position.
+- **Inline sabbrev**: When the option `-i` is specified, `KEY` can match any length of substring ending at the current position.
+- **Line sabbrev**: When the option `-l` is specified, `KEY` matches the current line before the current position.
 
 ```bash
 # hook:complete_load

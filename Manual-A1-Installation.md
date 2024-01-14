@@ -149,7 +149,7 @@ You can configure ble.sh options in a manner of home-manager:
 }
 ```
 
-See [home-manager's documentation](https://nix-community.github.io/home-manager/options.html#opt-programs.blesh.enable) for any other options available.
+See [home-manager's documentation](https://nix-community.github.io/home-manager/options.xhtml#opt-programs.blesh.enable) for any other options available.
 
 ----
 [ [[日本語|説明書-§2-描画]] | **English** ] ≫

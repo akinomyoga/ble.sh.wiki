@@ -591,7 +591,7 @@ The history entries containing the current text as a prefix are generated as a c
 bleopt complete_auto_wordbreaks=$' \t\n'
 ```
 
-This setting is used to identify the words used in <kbd>M-right</kbd> (`menu_complete/insert-word`).
+This setting is used to identify the words used in <kbd>M-right</kbd> (`auto_complete/insert-word`).
 This specifies a set of the characters that breaks the completion into words.
 
 ### 7.3.5 Bleopt `complete_auto_complete_opts` (Colon-separated list) (v0.4)<sup><a id="bleopt-complete_auto_complete_opts" href="#user-content-bleopt-complete_auto_complete_opts">†</a></sup>

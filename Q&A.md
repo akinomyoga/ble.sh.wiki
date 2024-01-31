@@ -120,22 +120,6 @@ References:
 </details>
 
 <!-- ###################################################################### -->
-<details><summary>⌨ Can I change the word delimiter for <kbd>M-right</kbd> to accept a word in auto-comlete?</summary>
-
-Ble option [`complete_auto_wordbreaks`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A77-Completion#734-bleopt-complete_auto_wordbreaks-emptynon-empty-v04) can be used to configure the word delimiter in auto-complete mode.
-
-```bash
-# Example 1: spaces (default)
-bleopt complete_auto_wordbreaks=$' \t\n'
-
-# Example 2: spaces + /
-bleopt complete_auto_wordbreaks=$' \t\n/'
-```
-
-Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339)
-</details>
-
-<!-- ###################################################################### -->
 <details><summary>⌨ How to run the command by a single <kbd>RET</kbd> in nsearch mode?</summary>
 
 You can specify `immediate-accept` option to the nsearch widget.
@@ -182,17 +166,6 @@ function ble/widget/my/example1 {
   ble/widget/insert-string ')'
 }
 ble-bind -f C-t my/example1
-```
-</details>
-
-<!-- ###################################################################### -->
-<details><summary>⌨ How to accept the suggestion by auto-complete by TAB?</summary>
-
-```bash
-# blerc
-
-ble-bind -m auto_complete -f C-i auto_complete/insert
-ble-bind -m auto_complete -f TAB auto_complete/insert
 ```
 </details>
 
@@ -259,16 +232,6 @@ bleopt complete_auto_delay=10
 </details>
 
 <!-- ###################################################################### -->
-<details><summary>⚙️ How to enable case-insensitive completion?</summary>
-
-```bash
-# blerc
-bind 'set completion-ignore-case on'
-```
-Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
-</details>
-
-<!-- ###################################################################### -->
 <details><summary>🎨 How to change the color of suggestions of auto-complete?</summary>
 
 ```bash
@@ -292,6 +255,43 @@ ble-face auto_complete='fg=242,italic'
 Links: [Q](https://superuser.com/questions/1512618/autocompletion-background-colour-in-ble-sh).
 <!-- [E](https://github.com/maxstu/Dotfiles/blob/c05ba7b816dfa359edcd5d2444b00b74c148e544/.config/blerc#L305), -->
 <!-- [E](https://github.com/MohamedElsiddig/MyDotFiles/blob/afbe74f3a9938aa862c45b3308d2365dc974a0fb/blerc#L324) -->
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⌨ How to accept the suggestion by auto-complete by <kbd>TAB</kbd>?</summary>
+
+```bash
+# blerc
+
+ble-bind -m auto_complete -f C-i auto_complete/insert
+ble-bind -m auto_complete -f TAB auto_complete/insert
+```
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⌨ Can I change the word delimiter for <kbd>M-right</kbd> to accept a word in auto-complete?</summary>
+
+Ble option [`complete_auto_wordbreaks`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A77-Completion#734-bleopt-complete_auto_wordbreaks-emptynon-empty-v04) can be used to configure the word delimiter in auto-complete mode.
+
+```bash
+# Example 1: spaces (default)
+bleopt complete_auto_wordbreaks=$' \t\n'
+
+# Example 2: spaces + /
+bleopt complete_auto_wordbreaks=$' \t\n/'
+```
+
+Links: [A](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573535339)
+</details>
+
+<!-- ###################################################################### -->
+<details><summary>⚙️ How to enable case-insensitive completion?</summary>
+
+```bash
+# blerc
+bind 'set completion-ignore-case on'
+```
+Links: [Q](https://github.com/akinomyoga/ble.sh/issues/32)
 </details>
 
 <!-- ###################################################################### -->

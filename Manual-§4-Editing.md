@@ -497,6 +497,8 @@ bleopt prompt_status_line=
 This option specifies the content of the status line which would be shown at the bottom line of the terminal.
 When the evaluated value is empty, the status line is disabled.
 
+See also the following settings, `bleopt prompt_status_align` and `ble-face promtp_status_line`, to control the text alignment and the background face of the status line.
+
 ### 4.13.10 Bleopt `prompt_status_align` (Enumerable) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
 
 ```bash

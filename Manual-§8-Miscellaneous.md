@@ -219,7 +219,19 @@ and the next value is used for the second file descriptor, and so on.
 When you want to use the default value 30 and succeeding number 31, 32, etc. for other purposes,
 please set to this settings another value which does not conflict with file descriptors of other purposes.
 
-### 8.3.8 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
+### 8.3.8 Bleopt `connect_tty` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-connect_tty" href="#user-content-bleopt-connect_tty">†</a></sup>
+
+```bash
+# default
+bleopt connect_tty=
+```
+
+When a non-empty value is specified, `ble.sh` in the child interactive Bash processes tries to connect to `/dev/tty` for its user interface
+when the initial standard streams of Bash are redirected to non-TTY streams.
+The standard streams for the user command executions are kept to be the original ones.
+This does not affect the behavior of the current session.
+
+### 8.3.9 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
 
 ```bash
 # default
@@ -229,7 +241,7 @@ bleopt_syntax_debug=
 When a non-empty value is specified to this option, displays the internal syntax analysis information and the syntax tree.
 This is only effective in devel versions.
 
-### 8.3.9 Bleopt `debug_xtrace` (Empty/Filename) (v0.4)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
+### 8.3.10 Bleopt `debug_xtrace` (Empty/Filename) (v0.4)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
 
 ```bash
 # default
@@ -238,7 +250,7 @@ bleopt_debug_xtrace=
 
 When a filename is specified, the xtrace log (internally enabled by `set -x`) for `ble.sh`'s internal processing is written to the file.
 
-### 8.3.10 Bleopt `debug_xtrace_ps4` (Prompt string) (v0.4)<sup><a id="bleopt-debug_xtrace_ps4" href="#user-content-bleopt-debug_xtrace_ps4">†</a></sup>
+### 8.3.11 Bleopt `debug_xtrace_ps4` (Prompt string) (v0.4)<sup><a id="bleopt-debug_xtrace_ps4" href="#user-content-bleopt-debug_xtrace_ps4">†</a></sup>
 
 ```bash
 # default
@@ -247,7 +259,7 @@ bleopt_debug_xtrace_ps4='+ '
 
 This option specifies the value of `PS4` for `xtrace` enabled by `bleopt debug_xtrace`.
 
-### 8.3.11 Bleopt `debug_idle` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-debug_idle" href="#user-content-bleopt-debug_idle">†</a></sup>
+### 8.3.12 Bleopt `debug_idle` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-debug_idle" href="#user-content-bleopt-debug_idle">†</a></sup>
 
 ```bash
 # default

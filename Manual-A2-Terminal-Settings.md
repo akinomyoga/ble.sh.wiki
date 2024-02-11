@@ -119,7 +119,7 @@ marker `\e[200~` inside `eterm`.
 
 ### 1. Keyboard configurations
 
-There is a nice summary of the configruation for terminal on the following page:
+There is a nice summary of the configruation for the integrated Terminal of VSCode on the following page:
 
 - [Advanced Terminal Usage in Visual Studio Code](https://code.visualstudio.com/docs/terminal/advanced)
 
@@ -147,12 +147,107 @@ To configure the special key combinations
 
 ```
 
-Key combinations and sequences can be configured as follows. Modifiers for
-<kbd>TAB</kbd>, <kbd>RET</kbd>, <kbd>ESC</kbd>, and <kbd>BS</kbd> do not seem
-to be able to configure in VSCode Terminal. In VSCode Terminal, the key
-combinations with <kbd>alt</kbd> needs to be configured separately.
+Key combinations and sequences can be configured as follows. In VSCode
+Terminal, the key combinations with <kbd>alt</kbd> needs to be configured
+separately.
 
-#### 1.1 Modified numbers (<kbd>C-\<digit\></kbd>, <kbd>C-S-\<digit\></kbd>, <kbd>C-M-\<digit\></kbd>, and <kbd>C-M-S-\<digit\></kbd>)
+#### 1.1 Modified control keys (<kbd>C-\<control\></kbd>, <kbd>C-S-\<control\></kbd>, <kbd>C-M-\<control\></kbd>, and <kbd>C-M-S-\<control\></kbd>)
+
+To use modified <kbd>BS</kbd>, <kbd>TAB</kbd>, <kbd>RET</kbd>, <kbd>SPC</kbd>,
+and <kbd>ESC</kbd>, first, **the config
+`terminal.integrated.sendKeybindingsToShell` needs to be turned off**, and more
+keys need to be manually configured.  The following settings need to be put in
+your `keybindings.json` if you would like to send them to the terminal
+application.
+
+```js
+{ "key": "ctrl+e",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0005"       }, "when": "terminalFocus" },
+{ "key": "ctrl+f",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0006"       }, "when": "terminalFocus" },
+{ "key": "ctrl+g",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0007"       }, "when": "terminalFocus" },
+{ "key": "ctrl+j",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u000a"       }, "when": "terminalFocus" },
+{ "key": "ctrl+k",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u000b"       }, "when": "terminalFocus" },
+{ "key": "ctrl+m",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u000d"       }, "when": "terminalFocus" },
+{ "key": "ctrl+p",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0010"       }, "when": "terminalFocus" },
+{ "key": "ctrl+q",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0011"       }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+a", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0001" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+b", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0002" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+c", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0003" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+d", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0004" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+e", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0005" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+f", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0006" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+g", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0007" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+h", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0008" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+i", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0009" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+j", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000a" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+k", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000b" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+l", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000c" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+m", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000d" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+n", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000e" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+o", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u000f" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+p", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0010" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+q", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0011" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+r", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0012" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+s", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0013" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+t", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0014" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+u", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0015" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+v", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0016" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+w", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0017" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+x", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0018" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+y", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0019" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+z", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u001a" }, "when": "terminalFocus" },
+```
+
+Then, the modified special keys can be configured as in the following table:
+
+| kspec              | `key`                  | `text`           | kspec              | `key`                        | `text`           |
+|:-------------------|:-----------------------|:-----------------|:-------------------|:-----------------------------|:-----------------|
+| <kbd>C-BS</kbd>    | `"ctrl+backspace"`     | Note 1           | <kbd>C-S-BS</kbd>  | `"ctrl+shift+backspace"`     | `"\u001b[8;6u"`  |
+| <kbd>C-TAB</kbd>   | `"ctrl+tab"`           | `"\u001b[9;5u"`  | <kbd>C-S-TAB</kbd> | `"ctrl+shift+tab"`           | `"\u001b[9;6u"`  |
+| <kbd>C-RET</kbd>   | `"ctrl+enter"`         | `"\u001b[13;5u"` | <kbd>C-S-RET</kbd> | `"ctrl+shift+enter"`         | `"\u001b[13;6u"` |
+| <kbd>C-ESC</kbd>   | `"ctrl+escape"`        | Note 2           | <kbd>C-S-ESC</kbd> | `"ctrl+shift+escape"`        | `"\u001b[27;6u"` |
+| <kbd>C-SP</kbd>    | `"ctrl+space"`         | Note 3           | <kbd>C-S-SP</kbd>  | `"ctrl+shift+space"`         | `"\u001b[32;6u"` |
+| <kbd>C-M-BS</kbd>  | `"ctrl+alt+backspace"` | Note 4           | <kbd>C-S-BS</kbd>  | `"ctrl+alt+shift+backspace"` | `"\u001b[8;8u"`  |
+| <kbd>C-M-TAB</kbd> | `"ctrl+alt+tab"`       | `"\u001b[9;7u"`  | <kbd>C-S-TAB</kbd> | `"ctrl+alt+shift+tab"`       | `"\u001b[9;8u"`  |
+| <kbd>C-M-RET</kbd> | `"ctrl+alt+enter"`     | `"\u001b[13;7u"` | <kbd>C-S-RET</kbd> | `"ctrl+alt+shift+enter"`     | `"\u001b[13;8u"` |
+| <kbd>C-M-ESC</kbd> | `"ctrl+alt+escape"`    | Note 2           | <kbd>C-S-ESC</kbd> | `"ctrl+alt+shift+escape"`    | `"\u001b[27;8u"` |
+| <kbd>C-M-SP</kbd>  | `"ctrl+alt+space"`     | Note 3           | <kbd>C-S-SP</kbd>  | `"ctrl+alt+shift+space"`     | `"\u001b[32;8u"` |
+
+- Note 1: VSCode Terminal sends <kbd>C-w</kbd> by default when <kbd>C-BS</kbd>
+  is pressed, which is not usual.  You can override it to send <kbd>C-h</kbd>
+  (`"\u0008"`), <kbd>C-_</kbd> (`"\u001F"`), or <kbd>C-BS</kbd>
+  (`"\u001b[8;5u"`).
+- Note 2: In Windows, <kbd>C-ESC</kbd> and <kbd>C-M-ESC</kbd> are processed by
+  the operating system by default, so they cannot be used anyway.
+- Note 3: VSCode Terminal sends <kbd>C-@</kbd> and <kbd>ESC C-@</kbd> by
+  default when <kbd>C-SP</kbd> and <kbd>C-M-SP</kbd> are pressed.  This is the
+  desired behavior for terminals, so you don't have to change it.
+- Note 4: VSCode Terminal sends <kbd>ESC C-h</kbd> for <Kbd>C-M-BS</kbd>.  This
+  is already the desired behavior, so additional setting is not needed.
+
+An example for the actual setting in `keybindings.json` would become as follows:
+
+```js
+{ "key": "ctrl+backspace",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0008"       }, "when": "terminalFocus" },
+{ "key": "ctrl+tab",                 "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[9;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+enter",               "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[13;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+escape",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[27;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+backspace",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u0008" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+tab",             "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[9;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+enter",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[13;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+escape",          "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[27;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+backspace",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[8;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+tab",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[9;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+enter",         "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[13;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+escape",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[27;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+space",         "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[32;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+backspace", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[8;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+tab",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[9;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+enter",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[13;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+escape",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[27;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+space",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[32;8u" }, "when": "terminalFocus" },
+```
+
+#### 1.2 Modified numbers (<kbd>C-\<digit\></kbd>, <kbd>C-S-\<digit\></kbd>, <kbd>C-M-\<digit\></kbd>, and <kbd>C-M-S-\<digit\></kbd>)
 
 | kspec            | `key`          | `text`           | kspec              | `key`                | `text`           |
 |:-----------------|:---------------|:-----------------|:-------------------|:---------------------|:-----------------|
@@ -220,7 +315,7 @@ combinations with <kbd>alt</kbd> needs to be configured separately.
 { "key": "ctrl+alt+shift+9", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;8u" }, "when": "terminalFocus" },
 ```
 
-#### 1.2 Modified letters (<kbd>C-S-\<letter\></kbd> and <kbd>C-M-S-\<Digits\></kbd>)
+#### 1.3 Modified letters (<kbd>C-S-\<letter\></kbd> and <kbd>C-M-S-\<Digits\></kbd>)
 
 | kspec            | `key`            | `text`            | kspec              | `key`                | `text`            |
 |:-----------------|:-----------------|:------------------|:-------------------|:---------------------|:------------------|
@@ -306,7 +401,7 @@ combinations with <kbd>alt</kbd> needs to be configured separately.
 { "key": "ctrl+alt+shift+z", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[122;8u" }, "when": "terminalFocus" },
 ```
 
-#### 1.3 Modified symbols (<kbd>C-S-\<symbol\></kbd> and <kbd>C-M-S-\<symbol\></kbd>) (Japanese/Windows)
+#### 1.4 Modified symbols (<kbd>C-\<symbol\></kbd>, <kbd>C-S-\<symbol\></kbd>, <kbd>C-M-\<symbol\></kbd>, and <kbd>C-M-S-\<symbol\></kbd>) (Japanese/Windows)
 
 The symbol keys may largely depend on the system and the keyboard. The
 following is an example for Japanese keyboard on Windows.
@@ -341,12 +436,6 @@ following is an example for Japanese keyboard on Windows.
 { "key": "ctrl+/",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;5u"  }, "when": "terminalFocus" },
 { "key": "ctrl+oem_1",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;5u"  }, "when": "terminalFocus" },
 { "key": "ctrl+oem_plus",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;5u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+,",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;7u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+-",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;7u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+.",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;7u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+/",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;7u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+oem_1",          "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;7u"  }, "when": "terminalFocus" },
-{ "key": "ctrl+alt+oem_plus",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;7u"  }, "when": "terminalFocus" },
 { "key": "ctrl+shift+,",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;6u"  }, "when": "terminalFocus" },
 { "key": "ctrl+shift+-",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;6u"  }, "when": "terminalFocus" },
 { "key": "ctrl+shift+.",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;6u"  }, "when": "terminalFocus" },
@@ -357,6 +446,12 @@ following is an example for Japanese keyboard on Windows.
 { "key": "ctrl+shift+\\",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[124;6u" }, "when": "terminalFocus" },
 { "key": "ctrl+shift+oem_6",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;6u" }, "when": "terminalFocus" },
 { "key": "ctrl+shift+oem_7",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[126;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+,",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+-",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+.",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+/",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+oem_1",          "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+oem_plus",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;7u"  }, "when": "terminalFocus" },
 { "key": "ctrl+alt+shift+,",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;8u"  }, "when": "terminalFocus" },
 { "key": "ctrl+alt+shift+-",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;8u"  }, "when": "terminalFocus" },
 { "key": "ctrl+alt+shift+.",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;8u"  }, "when": "terminalFocus" },

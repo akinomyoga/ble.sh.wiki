@@ -115,6 +115,260 @@ bracketed-paste mode fails to end and the application appears to block.  To
 avoid this situation, the terminal application needs to ignore the starting
 marker `\e[200~` inside `eterm`.
 
+## Visual Studio Code Terminal
+
+### 1. Keyboard configurations
+
+There is a nice summary of the configruation for terminal on the following page:
+
+- [Advanced Terminal Usage in Visual Studio Code](https://code.visualstudio.com/docs/terminal/advanced)
+
+More keys can be sent to the terminal applications by enabling
+`terminal.integrated.sendKeybindingsToShell`.  To disable VS Code's bindings
+for VSCode Terminal one by one, one can add items to
+`terminal.integrated.commandsToSkipShell`.
+
+To configure the special key combinations
+
+1. Open [Keyboard Shortcuts] editor by pressing <kbd>C-k C-s</kbd> or by
+   opening the menu for [File]-[Preferences]-[Keyboard Shortcuts].
+2. Open `keybindings.js` by pressing a button on the right side of the bar
+   showing the "Keyboard Shortcuts" tab.
+3. Add the following entry e.g. for <kbd>C-k</kbd>:
+
+
+```js
+{
+    "key": "ctrl+k",
+    "command": "workbench.action.terminal.sendSequence",
+    "args": { "text": "\u000b" },
+    "when": "terminalFocus"
+}
+
+```
+
+Key combinations and sequences can be configured as follows. Modifiers for
+<kbd>TAB</kbd>, <kbd>RET</kbd>, <kbd>ESC</kbd>, and <kbd>BS</kbd> do not seem
+to be able to configure in VSCode Terminal. In VSCode Terminal, the key
+combinations with <kbd>alt</kbd> needs to be configured separately.
+
+#### 1.1 Modified numbers (<kbd>C-\<digit\></kbd>, <kbd>C-S-\<digit\></kbd>, <kbd>C-M-\<digit\></kbd>, and <kbd>C-M-S-\<digit\></kbd>)
+
+| kspec            | `key`          | `text`           | kspec              | `key`                | `text`           |
+|:-----------------|:---------------|:-----------------|:-------------------|:---------------------|:-----------------|
+| <kbd>C-0</kbd>   | `"ctrl+0"`     | `"\u001b[48;5u"` | <kbd>C-S-0</kbd>   | `"ctrl+shift+0"`     | `"\u001b[48;6u"` |
+| <kbd>C-1</kbd>   | `"ctrl+1"`     | `"\u001b[49;5u"` | <kbd>C-S-1</kbd>   | `"ctrl+shift+1"`     | `"\u001b[49;6u"` |
+| <kbd>C-2</kbd>   | `"ctrl+2"`     | `"\u001b[50;5u"` | <kbd>C-S-2</kbd>   | `"ctrl+shift+2"`     | `"\u001b[50;6u"` |
+| <kbd>C-3</kbd>   | `"ctrl+3"`     | `"\u001b[51;5u"` | <kbd>C-S-3</kbd>   | `"ctrl+shift+3"`     | `"\u001b[51;6u"` |
+| <kbd>C-4</kbd>   | `"ctrl+4"`     | `"\u001b[52;5u"` | <kbd>C-S-4</kbd>   | `"ctrl+shift+4"`     | `"\u001b[52;6u"` |
+| <kbd>C-5</kbd>   | `"ctrl+5"`     | `"\u001b[53;5u"` | <kbd>C-S-5</kbd>   | `"ctrl+shift+5"`     | `"\u001b[53;6u"` |
+| <kbd>C-6</kbd>   | `"ctrl+6"`     | `"\u001b[54;5u"` | <kbd>C-S-6</kbd>   | `"ctrl+shift+6"`     | `"\u001b[54;6u"` |
+| <kbd>C-7</kbd>   | `"ctrl+7"`     | `"\u001b[55;5u"` | <kbd>C-S-7</kbd>   | `"ctrl+shift+7"`     | `"\u001b[55;6u"` |
+| <kbd>C-8</kbd>   | `"ctrl+8"`     | `"\u001b[56;5u"` | <kbd>C-S-8</kbd>   | `"ctrl+shift+8"`     | `"\u001b[56;6u"` |
+| <kbd>C-9</kbd>   | `"ctrl+9"`     | `"\u001b[57;5u"` | <kbd>C-S-9</kbd>   | `"ctrl+shift+9"`     | `"\u001b[57;6u"` |
+| <kbd>C-M-0</kbd> | `"ctrl+alt+0"` | `"\u001b[48;7u"` | <kbd>C-M-S-0</kbd> | `"ctrl+alt+shift+0"` | `"\u001b[48;8u"` |
+| <kbd>C-M-1</kbd> | `"ctrl+alt+1"` | `"\u001b[49;7u"` | <kbd>C-M-S-1</kbd> | `"ctrl+alt+shift+1"` | `"\u001b[49;8u"` |
+| <kbd>C-M-2</kbd> | `"ctrl+alt+2"` | `"\u001b[50;7u"` | <kbd>C-M-S-2</kbd> | `"ctrl+alt+shift+2"` | `"\u001b[50;8u"` |
+| <kbd>C-M-3</kbd> | `"ctrl+alt+3"` | `"\u001b[51;7u"` | <kbd>C-M-S-3</kbd> | `"ctrl+alt+shift+3"` | `"\u001b[51;8u"` |
+| <kbd>C-M-4</kbd> | `"ctrl+alt+4"` | `"\u001b[52;7u"` | <kbd>C-M-S-4</kbd> | `"ctrl+alt+shift+4"` | `"\u001b[52;8u"` |
+| <kbd>C-M-5</kbd> | `"ctrl+alt+5"` | `"\u001b[53;7u"` | <kbd>C-M-S-5</kbd> | `"ctrl+alt+shift+5"` | `"\u001b[53;8u"` |
+| <kbd>C-M-6</kbd> | `"ctrl+alt+6"` | `"\u001b[54;7u"` | <kbd>C-M-S-6</kbd> | `"ctrl+alt+shift+6"` | `"\u001b[54;8u"` |
+| <kbd>C-M-7</kbd> | `"ctrl+alt+7"` | `"\u001b[55;7u"` | <kbd>C-M-S-7</kbd> | `"ctrl+alt+shift+7"` | `"\u001b[55;8u"` |
+| <kbd>C-M-8</kbd> | `"ctrl+alt+8"` | `"\u001b[56;7u"` | <kbd>C-M-S-8</kbd> | `"ctrl+alt+shift+8"` | `"\u001b[56;8u"` |
+| <kbd>C-M-9</kbd> | `"ctrl+alt+9"` | `"\u001b[57;7u"` | <kbd>C-M-S-9</kbd> | `"ctrl+alt+shift+9"` | `"\u001b[57;8u"` |
+
+```js
+{ "key": "ctrl+0",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[48;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+1",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[49;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+2",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[50;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+3",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[51;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+4",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[52;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+5",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[53;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+6",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[54;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+7",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[55;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+8",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[56;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+9",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;5u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+0",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[48;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+1",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[49;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+2",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[50;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+3",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[51;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+4",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[52;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+5",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[53;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+6",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[54;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+7",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[55;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+8",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[56;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+9",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+0",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[48;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+1",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[49;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+2",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[50;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+3",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[51;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+4",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[52;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+5",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[53;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+6",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[54;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+7",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[55;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+8",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[56;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+9",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;7u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+0", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[48;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+1", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[49;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+2", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[50;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+3", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[51;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+4", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[52;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+5", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[53;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+6", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[54;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+7", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[55;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+8", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[56;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+9", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;8u" }, "when": "terminalFocus" },
+```
+
+#### 1.2 Modified letters (<kbd>C-S-\<letter\></kbd> and <kbd>C-M-S-\<Digits\></kbd>)
+
+| kspec            | `key`            | `text`            | kspec              | `key`                | `text`            |
+|:-----------------|:-----------------|:------------------|:-------------------|:---------------------|:------------------|
+| <kbd>C-S-a</kbd> | `"ctrl+shift+a"` | `"\u001b[97;6u"`  | <kbd>C-M-S-a</kbd> | `"ctrl+alt+shift+a"` | `"\u001b[97;8u"`  |
+| <kbd>C-S-b</kbd> | `"ctrl+shift+b"` | `"\u001b[98;6u"`  | <kbd>C-M-S-b</kbd> | `"ctrl+alt+shift+b"` | `"\u001b[98;8u"`  |
+| <kbd>C-S-c</kbd> | `"ctrl+shift+c"` | `"\u001b[99;6u"`  | <kbd>C-M-S-c</kbd> | `"ctrl+alt+shift+c"` | `"\u001b[99;8u"`  |
+| <kbd>C-S-d</kbd> | `"ctrl+shift+d"` | `"\u001b[100;6u"` | <kbd>C-M-S-d</kbd> | `"ctrl+alt+shift+d"` | `"\u001b[100;8u"` |
+| <kbd>C-S-e</kbd> | `"ctrl+shift+e"` | `"\u001b[101;6u"` | <kbd>C-M-S-e</kbd> | `"ctrl+alt+shift+e"` | `"\u001b[101;8u"` |
+| <kbd>C-S-f</kbd> | `"ctrl+shift+f"` | `"\u001b[102;6u"` | <kbd>C-M-S-f</kbd> | `"ctrl+alt+shift+f"` | `"\u001b[102;8u"` |
+| <kbd>C-S-g</kbd> | `"ctrl+shift+g"` | `"\u001b[103;6u"` | <kbd>C-M-S-g</kbd> | `"ctrl+alt+shift+g"` | `"\u001b[103;8u"` |
+| <kbd>C-S-h</kbd> | `"ctrl+shift+h"` | `"\u001b[104;6u"` | <kbd>C-M-S-h</kbd> | `"ctrl+alt+shift+h"` | `"\u001b[104;8u"` |
+| <kbd>C-S-i</kbd> | `"ctrl+shift+i"` | `"\u001b[105;6u"` | <kbd>C-M-S-i</kbd> | `"ctrl+alt+shift+i"` | `"\u001b[105;8u"` |
+| <kbd>C-S-j</kbd> | `"ctrl+shift+j"` | `"\u001b[106;6u"` | <kbd>C-M-S-j</kbd> | `"ctrl+alt+shift+j"` | `"\u001b[106;8u"` |
+| <kbd>C-S-k</kbd> | `"ctrl+shift+k"` | `"\u001b[107;6u"` | <kbd>C-M-S-k</kbd> | `"ctrl+alt+shift+k"` | `"\u001b[107;8u"` |
+| <kbd>C-S-l</kbd> | `"ctrl+shift+l"` | `"\u001b[108;6u"` | <kbd>C-M-S-l</kbd> | `"ctrl+alt+shift+l"` | `"\u001b[108;8u"` |
+| <kbd>C-S-m</kbd> | `"ctrl+shift+m"` | `"\u001b[109;6u"` | <kbd>C-M-S-m</kbd> | `"ctrl+alt+shift+m"` | `"\u001b[109;8u"` |
+| <kbd>C-S-n</kbd> | `"ctrl+shift+n"` | `"\u001b[110;6u"` | <kbd>C-M-S-n</kbd> | `"ctrl+alt+shift+n"` | `"\u001b[110;8u"` |
+| <kbd>C-S-o</kbd> | `"ctrl+shift+o"` | `"\u001b[111;6u"` | <kbd>C-M-S-o</kbd> | `"ctrl+alt+shift+o"` | `"\u001b[111;8u"` |
+| <kbd>C-S-p</kbd> | `"ctrl+shift+p"` | `"\u001b[112;6u"` | <kbd>C-M-S-p</kbd> | `"ctrl+alt+shift+p"` | `"\u001b[112;8u"` |
+| <kbd>C-S-q</kbd> | `"ctrl+shift+q"` | `"\u001b[113;6u"` | <kbd>C-M-S-q</kbd> | `"ctrl+alt+shift+q"` | `"\u001b[113;8u"` |
+| <kbd>C-S-r</kbd> | `"ctrl+shift+r"` | `"\u001b[114;6u"` | <kbd>C-M-S-r</kbd> | `"ctrl+alt+shift+r"` | `"\u001b[114;8u"` |
+| <kbd>C-S-s</kbd> | `"ctrl+shift+s"` | `"\u001b[115;6u"` | <kbd>C-M-S-s</kbd> | `"ctrl+alt+shift+s"` | `"\u001b[115;8u"` |
+| <kbd>C-S-t</kbd> | `"ctrl+shift+t"` | `"\u001b[116;6u"` | <kbd>C-M-S-t</kbd> | `"ctrl+alt+shift+t"` | `"\u001b[116;8u"` |
+| <kbd>C-S-u</kbd> | `"ctrl+shift+u"` | `"\u001b[117;6u"` | <kbd>C-M-S-u</kbd> | `"ctrl+alt+shift+u"` | `"\u001b[117;8u"` |
+| <kbd>C-S-v</kbd> | `"ctrl+shift+v"` | `"\u001b[118;6u"` | <kbd>C-M-S-v</kbd> | `"ctrl+alt+shift+v"` | `"\u001b[118;8u"` |
+| <kbd>C-S-w</kbd> | `"ctrl+shift+w"` | `"\u001b[119;6u"` | <kbd>C-M-S-w</kbd> | `"ctrl+alt+shift+w"` | `"\u001b[119;8u"` |
+| <kbd>C-S-x</kbd> | `"ctrl+shift+x"` | `"\u001b[120;6u"` | <kbd>C-M-S-x</kbd> | `"ctrl+alt+shift+x"` | `"\u001b[120;8u"` |
+| <kbd>C-S-y</kbd> | `"ctrl+shift+y"` | `"\u001b[121;6u"` | <kbd>C-M-S-y</kbd> | `"ctrl+alt+shift+y"` | `"\u001b[121;8u"` |
+| <kbd>C-S-z</kbd> | `"ctrl+shift+z"` | `"\u001b[122;6u"` | <kbd>C-M-S-z</kbd> | `"ctrl+alt+shift+z"` | `"\u001b[122;8u"` |
+
+```js
+{ "key": "ctrl+shift+a",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[97;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+b",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[98;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+c",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[99;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+d",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[100;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+e",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[101;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+f",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[102;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+g",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[103;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+h",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[104;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+i",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[105;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+j",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[106;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+k",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[107;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+l",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[108;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+m",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[109;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+n",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[110;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+o",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[111;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+p",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[112;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+q",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[113;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+r",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[114;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+s",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[115;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+t",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[116;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+u",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[117;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+v",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[118;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+w",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[119;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+x",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[120;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+y",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[121;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+z",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[122;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+a", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[97;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+b", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[98;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+c", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[99;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+d", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[100;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+e", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[101;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+f", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[102;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+g", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[103;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+h", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[104;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+i", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[105;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+j", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[106;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+k", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[107;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+l", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[108;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+m", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[109;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+n", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[110;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+o", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[111;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+p", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[112;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+q", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[113;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+r", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[114;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+s", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[115;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+t", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[116;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+u", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[117;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+v", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[118;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+w", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[119;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+x", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[120;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+y", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[121;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+z", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[122;8u" }, "when": "terminalFocus" },
+```
+
+#### 1.3 Modified symbols (<kbd>C-S-\<symbol\></kbd> and <kbd>C-M-S-\<symbol\></kbd>) (Japanese/Windows)
+
+The symbol keys may largely depend on the system and the keyboard. The
+following is an example for Japanese keyboard on Windows.
+
+| kspec            | `key`                 | `text`           | kspec               | `key`                       | `text`            |
+|:-----------------|:----------------------|:-----------------|:--------------------|:----------------------------|:------------------|
+| <kbd>C-,</kbd>   | `"ctrl+,"`            | `"\u001b[44;5u"` | <kbd>C-S-,</kbd>    | `"ctrl+shift+,"`            | `"\u001b[44;6u"`  |
+| <kbd>C--</kbd>   | `"ctrl+-"`            | `"\u001b[45;5u"` | <kbd>C-S--</kbd>    | `"ctrl+shift+-"`            | `"\u001b[45;6u"`  |
+| <kbd>C-.</kbd>   | `"ctrl+."`            | `"\u001b[46;5u"` | <kbd>C-S-.</kbd>    | `"ctrl+shift+."`            | `"\u001b[46;6u"`  |
+| <kbd>C-/</kbd>   | `"ctrl+/"`            | `"\u001b[47;5u"` | <kbd>C-S-/</kbd>    | `"ctrl+shift+/"`            | `"\u001b[47;6u"`  |
+| <kbd>C-:</kbd>   | `"ctrl+oem_1"`        | `"\u001b[58;5u"` | <kbd>C-S-:</kbd>    | `"ctrl+shift+oem_1"`        | `"\u001b[58;6u"`  |
+| <kbd>C-;</kbd>   | `"ctrl+oem_plus"`     | `"\u001b[59;5u"` | <kbd>C-S-:</kbd>    | `"ctrl+shift+oem_plus"`     | `"\u001b[59;6u"`  |
+|                  |                       |                  | <kbd>C-S-[</kbd>    | `"ctrl+shift+oem_4"`        | `"\u001b[123;6u"` |
+|                  |                       |                  | <kbd>C-S-\\</kbd>   | `"ctrl+shift+\\"`           | `"\u001b[124;6u"` |
+|                  |                       |                  | <kbd>C-S-]</kbd>    | `"ctrl+shift+oem_6"`        | `"\u001b[123;6u"` |
+|                  |                       |                  | <kbd>C-S-^</kbd>    | `"ctrl+shift+oem_7"`        | `"\u001b[126;6u"` |
+| <kbd>C-M-,</kbd> | `"ctrl+alt+,"`        | `"\u001b[44;7u"` | <kbd>C-M-S-,</kbd>  | `"ctrl+atl+shift+,"`        | `"\u001b[44;8u"`  |
+| <kbd>C-M--</kbd> | `"ctrl+alt+-"`        | `"\u001b[45;7u"` | <kbd>C-M-S--</kbd>  | `"ctrl+atl+shift+-"`        | `"\u001b[45;8u"`  |
+| <kbd>C-M-.</kbd> | `"ctrl+alt+."`        | `"\u001b[46;7u"` | <kbd>C-M-S-.</kbd>  | `"ctrl+atl+shift+."`        | `"\u001b[46;8u"`  |
+| <kbd>C-M-/</kbd> | `"ctrl+alt+/"`        | `"\u001b[47;7u"` | <kbd>C-M-S-/</kbd>  | `"ctrl+atl+shift+/"`        | `"\u001b[47;8u"`  |
+| <kbd>C-M-:</kbd> | `"ctrl+alt+oem_1"`    | `"\u001b[58;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+atl+shift+oem_1"`    | `"\u001b[58;8u"`  |
+| <kbd>C-M-;</kbd> | `"ctrl+alt+oem_plus"` | `"\u001b[59;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+atl+shift+oem_plus"` | `"\u001b[59;8u"`  |
+|                  |                       |                  | <kbd>C-M-S-[</kbd>  | `"ctrl+atl+shift+oem_4"`    | `"\u001b[123;8u"` |
+|                  |                       |                  | <kbd>C-M-S-\\</kbd> | `"ctrl+atl+shift+\\"`       | `"\u001b[124;8u"` |
+|                  |                       |                  | <kbd>C-M-S-]</kbd>  | `"ctrl+atl+shift+oem_6"`    | `"\u001b[123;8u"` |
+|                  |                       |                  | <kbd>C-M-S-^</kbd>  | `"ctrl+atl+shift+oem_7"`    | `"\u001b[126;8u"` |
+
+```js
+{ "key": "ctrl+,",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+-",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+.",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+/",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+oem_1",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+oem_plus",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;5u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+,",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+-",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+.",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+/",              "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+oem_1",          "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+oem_plus",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;7u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+,",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+-",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+.",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+/",            "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+oem_1",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+oem_plus",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;6u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+oem_4",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+\\",           "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[124;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+oem_6",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+shift+oem_7",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[126;6u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+,",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+-",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[45;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+.",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[46;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+/",        "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[47;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+oem_1",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[58;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+oem_plus", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[59;8u"  }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+oem_4",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+\\",       "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[124;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+oem_6",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;8u" }, "when": "terminalFocus" },
+{ "key": "ctrl+alt+shift+oem_7",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[126;8u" }, "when": "terminalFocus" },
+```
+
 ----
 [ [[日本語|説明書-§2-描画]] | **English** ] ≫
 Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]

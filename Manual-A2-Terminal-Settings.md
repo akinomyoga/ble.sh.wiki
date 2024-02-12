@@ -158,6 +158,12 @@ and <kbd>ESC</kbd>, first, **the config
 `terminal.integrated.sendKeybindingsToShell` needs to be turned off**, and more
 keys need to be manually configured.
 
+To turn off the config, you can press <kbd>C-,</kbd> in VSCode or select menu
+item [File]-[Preferences]-[Settings] to show the *Settings* tab.  In the text
+box, you can input `terminal.integrated.sendKeybindingsToShell` to find the
+item.  In the check box of the config item, you can remove the check if there
+is a check mark.
+
 The following settings can be put in your `keybindings.json` (see above
 description) if you would like to send them to the terminal application without
 `terminal.integrated.sendKeybindingsToShell`.  If you would like to keep some
@@ -203,7 +209,10 @@ put the remaining ones to``keybindings.json`.
 
 #### 1.2 Modified control keys (<kbd>C-\<control\></kbd>, <kbd>C-S-\<control\></kbd>, <kbd>C-M-\<control\></kbd>, and <kbd>C-M-S-\<control\></kbd>)
 
-Then, the modified special keys can be configured as in the following table:
+As mentioned in the previous section,
+`terminal.integrated.sendKeybindingsToShell` needs to be turned off to bind
+these keys.  After turning it off, the modified special keys can be configured
+as in the following table:
 
 | kspec              | `key`                  | `text`                            | kspec                | `key`                        | `text`                            |
 |:-------------------|:-----------------------|:----------------------------------|:---------------------|:-----------------------------|:----------------------------------|

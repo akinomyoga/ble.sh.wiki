@@ -151,14 +151,18 @@ Key combinations and sequences can be configured as follows. In VSCode
 Terminal, the key combinations with <kbd>alt</kbd> needs to be configured
 separately.
 
-#### 1.1 Modified control keys (<kbd>C-\<control\></kbd>, <kbd>C-S-\<control\></kbd>, <kbd>C-M-\<control\></kbd>, and <kbd>C-M-S-\<control\></kbd>)
+#### 1.1 Turning off `terminal.integrated.sendKeybindingsToShell`
 
 To use modified <kbd>BS</kbd>, <kbd>TAB</kbd>, <kbd>RET</kbd>, <kbd>SPC</kbd>,
 and <kbd>ESC</kbd>, first, **the config
 `terminal.integrated.sendKeybindingsToShell` needs to be turned off**, and more
-keys need to be manually configured.  The following settings need to be put in
-your `keybindings.json` if you would like to send them to the terminal
-application.
+keys need to be manually configured.
+
+The following settings can be put in your `keybindings.json` (see above
+description) if you would like to send them to the terminal application without
+`terminal.integrated.sendKeybindingsToShell`.  If you would like to keep some
+of the key combinations for VSCode, you can drop the corresponding lines and
+put the remaining ones to``keybindings.json`.
 
 ```js
 { "key": "ctrl+e",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u0005"       }, "when": "terminalFocus" },
@@ -197,32 +201,31 @@ application.
 { "key": "ctrl+alt+z", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b\u001a" }, "when": "terminalFocus" },
 ```
 
+#### 1.2 Modified control keys (<kbd>C-\<control\></kbd>, <kbd>C-S-\<control\></kbd>, <kbd>C-M-\<control\></kbd>, and <kbd>C-M-S-\<control\></kbd>)
+
 Then, the modified special keys can be configured as in the following table:
 
-| kspec              | `key`                  | `text`           | kspec              | `key`                        | `text`           |
-|:-------------------|:-----------------------|:-----------------|:-------------------|:-----------------------------|:-----------------|
-| <kbd>C-BS</kbd>    | `"ctrl+backspace"`     | Note 1           | <kbd>C-S-BS</kbd>  | `"ctrl+shift+backspace"`     | `"\u001b[8;6u"`  |
-| <kbd>C-TAB</kbd>   | `"ctrl+tab"`           | `"\u001b[9;5u"`  | <kbd>C-S-TAB</kbd> | `"ctrl+shift+tab"`           | `"\u001b[9;6u"`  |
-| <kbd>C-RET</kbd>   | `"ctrl+enter"`         | `"\u001b[13;5u"` | <kbd>C-S-RET</kbd> | `"ctrl+shift+enter"`         | `"\u001b[13;6u"` |
-| <kbd>C-ESC</kbd>   | `"ctrl+escape"`        | Note 2           | <kbd>C-S-ESC</kbd> | `"ctrl+shift+escape"`        | `"\u001b[27;6u"` |
-| <kbd>C-SP</kbd>    | `"ctrl+space"`         | Note 3           | <kbd>C-S-SP</kbd>  | `"ctrl+shift+space"`         | `"\u001b[32;6u"` |
-| <kbd>C-M-BS</kbd>  | `"ctrl+alt+backspace"` | Note 4           | <kbd>C-S-BS</kbd>  | `"ctrl+alt+shift+backspace"` | `"\u001b[8;8u"`  |
-| <kbd>C-M-TAB</kbd> | `"ctrl+alt+tab"`       | `"\u001b[9;7u"`  | <kbd>C-S-TAB</kbd> | `"ctrl+alt+shift+tab"`       | `"\u001b[9;8u"`  |
-| <kbd>C-M-RET</kbd> | `"ctrl+alt+enter"`     | `"\u001b[13;7u"` | <kbd>C-S-RET</kbd> | `"ctrl+alt+shift+enter"`     | `"\u001b[13;8u"` |
-| <kbd>C-M-ESC</kbd> | `"ctrl+alt+escape"`    | Note 2           | <kbd>C-S-ESC</kbd> | `"ctrl+alt+shift+escape"`    | `"\u001b[27;8u"` |
-| <kbd>C-M-SP</kbd>  | `"ctrl+alt+space"`     | Note 3           | <kbd>C-S-SP</kbd>  | `"ctrl+alt+shift+space"`     | `"\u001b[32;8u"` |
+| kspec              | `key`                  | `text`                            | kspec                | `key`                        | `text`                            |
+|:-------------------|:-----------------------|:----------------------------------|:---------------------|:-----------------------------|:----------------------------------|
+| <kbd>C-BS</kbd>    | `"ctrl+backspace"`     | `"\u0008"`<sup>Note 1</sup>       | <kbd>C-S-BS</kbd>    | `"ctrl+shift+backspace"`     | `"\u001b[8;6u"`                   |
+| <kbd>C-TAB</kbd>   | `"ctrl+tab"`           | `"\u001b[9;5u"`                   | <kbd>C-S-TAB</kbd>   | `"ctrl+shift+tab"`           | `"\u001b[9;6u"`                   |
+| <kbd>C-RET</kbd>   | `"ctrl+enter"`         | `"\u001b[13;5u"`                  | <kbd>C-S-RET</kbd>   | `"ctrl+shift+enter"`         | `"\u001b[13;6u"`                  |
+| <kbd>C-ESC</kbd>   | `"ctrl+escape"`        | `"\u001b[27;5u"`<sup>Note 2</sup> | <kbd>C-S-ESC</kbd>   | `"ctrl+shift+escape"`        | `"\u001b[27;6u"`<sup>Note 2</sup> |
+| <kbd>C-SP</kbd>    | `"ctrl+space"`         | <sup>Note 3</sup>                 | <kbd>C-S-SP</kbd>    | `"ctrl+shift+space"`         | `"\u001b[32;6u"`                  |
+| <kbd>C-M-BS</kbd>  | `"ctrl+alt+backspace"` | <sup>Note 3</sup>                 | <kbd>C-M-S-BS</kbd>  | `"ctrl+alt+shift+backspace"` | `"\u001b[8;8u"`                   |
+| <kbd>C-M-TAB</kbd> | `"ctrl+alt+tab"`       | `"\u001b[9;7u"`                   | <kbd>C-M-S-TAB</kbd> | `"ctrl+alt+shift+tab"`       | `"\u001b[9;8u"`                   |
+| <kbd>C-M-RET</kbd> | `"ctrl+alt+enter"`     | `"\u001b[13;7u"`                  | <kbd>C-M-S-RET</kbd> | `"ctrl+alt+shift+enter"`     | `"\u001b[13;8u"`                  |
+| <kbd>C-M-ESC</kbd> | `"ctrl+alt+escape"`    | `"\u001b[27;5u"`<sup>Note 2</sup> | <kbd>C-M-S-ESC</kbd> | `"ctrl+alt+shift+escape"`    | `"\u001b[27;8u"`<sup>Note 2</sup> |
+| <kbd>C-M-SP</kbd>  | `"ctrl+alt+space"`     | <kbd>Note 3</kbd>                 | <kbd>C-M-S-SP</kbd>  | `"ctrl+alt+shift+space"`     | `"\u001b[32;8u"`                  |
 
 - Note 1: VSCode Terminal sends <kbd>C-w</kbd> by default when <kbd>C-BS</kbd>
   is pressed, which is not usual.  You can override it to send <kbd>C-h</kbd>
   (`"\u0008"`), <kbd>C-_</kbd> (`"\u001F"`), or <kbd>C-BS</kbd>
   (`"\u001b[8;5u"`).
-- Note 2: In Windows, <kbd>C-ESC</kbd> and <kbd>C-M-ESC</kbd> are processed by
-  the operating system by default, so they cannot be used anyway.
-- Note 3: VSCode Terminal sends <kbd>C-@</kbd> and <kbd>ESC C-@</kbd> by
-  default when <kbd>C-SP</kbd> and <kbd>C-M-SP</kbd> are pressed.  This is the
-  desired behavior for terminals, so you don't have to change it.
-- Note 4: VSCode Terminal sends <kbd>ESC C-h</kbd> for <Kbd>C-M-BS</kbd>.  This
-  is already the desired behavior, so additional setting is not needed.
+- Note 2: In Windows, these keys are processed by the operating system by
+  default, so they cannot be used anyway.
+- Note 3: VSCode Terminal already sends desired sequences with these key
+  combinations, so we don't have to change them.
 
 An example for the actual setting in `keybindings.json` would become as follows:
 
@@ -247,7 +250,7 @@ An example for the actual setting in `keybindings.json` would become as follows:
 { "key": "ctrl+alt+shift+space",     "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[32;8u" }, "when": "terminalFocus" },
 ```
 
-#### 1.2 Modified numbers (<kbd>C-\<digit\></kbd>, <kbd>C-S-\<digit\></kbd>, <kbd>C-M-\<digit\></kbd>, and <kbd>C-M-S-\<digit\></kbd>)
+#### 1.3 Modified numbers (<kbd>C-\<digit\></kbd>, <kbd>C-S-\<digit\></kbd>, <kbd>C-M-\<digit\></kbd>, and <kbd>C-M-S-\<digit\></kbd>)
 
 | kspec            | `key`          | `text`           | kspec              | `key`                | `text`           |
 |:-----------------|:---------------|:-----------------|:-------------------|:---------------------|:-----------------|
@@ -315,7 +318,7 @@ An example for the actual setting in `keybindings.json` would become as follows:
 { "key": "ctrl+alt+shift+9", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[57;8u" }, "when": "terminalFocus" },
 ```
 
-#### 1.3 Modified letters (<kbd>C-S-\<letter\></kbd> and <kbd>C-M-S-\<Digits\></kbd>)
+#### 1.4 Modified letters (<kbd>C-S-\<letter\></kbd> and <kbd>C-M-S-\<Digits\></kbd>)
 
 | kspec            | `key`            | `text`            | kspec              | `key`                | `text`            |
 |:-----------------|:-----------------|:------------------|:-------------------|:---------------------|:------------------|
@@ -401,7 +404,7 @@ An example for the actual setting in `keybindings.json` would become as follows:
 { "key": "ctrl+alt+shift+z", "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[122;8u" }, "when": "terminalFocus" },
 ```
 
-#### 1.4 Modified symbols (<kbd>C-\<symbol\></kbd>, <kbd>C-S-\<symbol\></kbd>, <kbd>C-M-\<symbol\></kbd>, and <kbd>C-M-S-\<symbol\></kbd>) (Japanese/Windows)
+#### 1.5 Modified symbols (<kbd>C-\<symbol\></kbd>, <kbd>C-S-\<symbol\></kbd>, <kbd>C-M-\<symbol\></kbd>, and <kbd>C-M-S-\<symbol\></kbd>) (Japanese/Windows)
 
 The symbol keys may largely depend on the system and the keyboard. The
 following is an example for Japanese keyboard on Windows.

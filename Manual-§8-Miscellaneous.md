@@ -219,17 +219,20 @@ and the next value is used for the second file descriptor, and so on.
 When you want to use the default value 30 and succeeding number 31, 32, etc. for other purposes,
 please set to this settings another value which does not conflict with file descriptors of other purposes.
 
-### 8.3.8 Bleopt `connect_tty` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-connect_tty" href="#user-content-bleopt-connect_tty">†</a></sup>
+### 8.3.8 Bleopt `connect_tty` (Empty/Non-Empty/Enumerate) (v0.4)<sup><a id="bleopt-connect_tty" href="#user-content-bleopt-connect_tty">†</a></sup>
 
 ```bash
 # default
-bleopt connect_tty=
+bleopt connect_tty=1
 ```
 
 When a non-empty value is specified, `ble.sh` in the child interactive Bash processes tries to connect to `/dev/tty` for its user interface
 when the initial standard streams of Bash are redirected to non-TTY streams.
-The standard streams for the user command executions are kept to be the original ones.
+The standard streams for the user-command executions are kept to be the original ones.
+If this is set to the value `inherit`, `ble.sh` tries to export the TTY for the child `ble.sh` sessions in case the child fails to find the TTY.
+This might cause an issue in non-closing terminal window when a background process starts in the session.
 This does not affect the behavior of the current session.
+
 
 ### 8.3.9 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
 

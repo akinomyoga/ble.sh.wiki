@@ -144,3 +144,92 @@ but uses some mechanisms of concurrency similar to *coroutines* or *fibers*.
 
 There are two major framework of concurrency in `ble.sh`.
 One is `ble/util/idle` and the other is 
+
+# 3. Internal and external states<sup><a id="get-from-source" href="#internal-and-external">†</a></sup>
+
+The shell settings and the terminal settings for the line editor and the
+command executation is in general different.  For example, the "echo" of the
+user input is desired for the command exectution, while we don't want the
+"echo" of the user input when the line editor is in foreground.  In `ble.sh`,
+the setup for the line editor is called the *internal state*, and the setup for
+the command execution is called the *external state*.  `ble.sh` switches many
+settings when it goes under transition from the line editor mode to the command
+execution mode and vice versa.
+
+`ble.sh` adjusts the necessary part of the settings in its internal state,
+while it tries to preserve the external state for the command execution as much
+as possible.  In principle, `ble.sh` tries to save the external settings when
+it switches to the internal state, and restores the external settings when it
+switches to the external state.  However, for variaous reasons, some settings
+cannot be preserved or intentionally changed.
+
+## The states of TTY handler
+
+`ble.sh` uses the POSIX utility `stty` to adjust the state of the TTY handler.
+However, the available options depend on the system, and the detailed interface
+of `stty` also depend on the system.  For this reason, it is impossible to
+fully specify the TTY options for the internal state.  Assuming that the
+external TTY state is not too strange, `ble.sh` copies the external TTY state
+and changes the parts that typically need the adjustments.  If the external TTY
+state is totally broken, `ble.sh` may not work as expected.
+
+`ble.sh` by default does not save and restore the external TTY state.  There
+are two reasons.  One is that the external TTY state can be broken by a crash
+of the executed command, where the necessary cleanup is missed.  If the
+external TTY state would be fully restored, it will affect the behavior of the
+succeeding commands.  We assume that a broken external state is not an intended
+one by default.  Another reason is that saving and restoring the TTY state
+requires additional overhead of fork/exec, which is normally negligibly small
+but can be noticeable in systems like Cygwin, WSL, and Termux or when the
+system has a high load average.  To make `ble.sh` fully save and restore the
+external TTY state, please use the option `bleopt term_tty_restore`.
+
+## Shell settings
+
+Since `ble.sh` itself is written in Bash script, some strange shell settings
+can break the line editor.
+
+For example, if there is any shell functions or aliases that changes the
+behavior of the builtin commands, those shell functions and aliases will be
+removed in the internal state. `ble.sh` still tries to restore the shell
+functions and aliases for the external state, but some commands such as
+`builtin` will not be restored.
+
+Some builtin commands (`trap`, `readonly`, `bind`, `history`, `read`, and
+`exit`) are replaced by `ble.sh`'s wrapper functions.
+
+To distinguish <kbd>ESC</kbd> and the Meta modifier from each other, `ble.sh`
+sets the Readline setting `keymap-timeout`.
+
+Other shell settings that are changed in the internal states include shell
+options (`set -ekuvxBT`), Bash options (`extdebug`, `nocasematch`,
+`expand_aliases`), a Readline setting (`convert-meta`), and the locale
+variables (`LANG`, `LC_ALL`, `LC_COLLATE`, and others affected by `LC_ALL`),
+and the variable `IFS`, `POSIXLY_CORRECT`, `IGNOREEOF`, `FUNCNEST`, `PS1`,
+`PROMPT_COMMAND`, and `TIME_FORMAT`.  It also saves and restores
+`BASH_REMATCH`.  Those are supposed to be restored in the external state.
+
+## Terminal settings
+
+`ble.sh` also adjusts the terminal colors specified by SGR.  If no SGR is
+specified in `PS1` in plain Bash (without `ble.sh`), the graphic settings
+specified by a command using the control function SGR can affect all the
+rendering and the output of the subsequent commands.  However, `ble.sh` also
+needs to change the setting for its syntax highlighting and other UIs.  We do
+not restore the SGR state for the external state because there is no general
+way to get the current state so we cannot reliably save the setting in the
+first place.  Some terminals have a mechanism to request the current SGR state,
+but this is not supported by many terminals and it has a delay because it
+requires a roundtrip communication.  Also, some terminals support
+pushing/popping the SGR states, but this is supported by only a small number of
+terminals.  Another reason not to restore it that this again can be broken by a
+crash of an execute command, and thus perfectly restoring the external state is
+not useful in general.
+
+Similarly, `ble.sh` changes the advanced keyboard protocols such as
+`modifyOtherKeys` and kitty's protocol, but it is difficult to obtain the
+current setting, so it is impossible to perfectly restore it for the external
+state. `ble.sh` also changes the bracketed paste mode and the cursor styles.
+The are all set to the typical (sane) state in the external state regardless of
+the previous external state.  If the user sets them to some insane states for
+the command execution, it will not be preserved.

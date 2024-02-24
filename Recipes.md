@@ -161,9 +161,18 @@ bleopt prompt_rps1='\X'
 
 ## R5.  Expand sabbev via automatic magic-space on Enter 
 
-The sabbrev feature is nice compared to aliases or functions for setting up default command line options for programs, because it prevents the aggravation of forgetting what you've done and allows completion that's sensitive to context earlier in the command to work without additional effort.  Unfortunately in the case where the abbreviation comes at the end of the line it doesn't get expanded.  Assuming you have the default `bleopt edit_magic_expand=history:sabbrev` setting this can be fixed by making Enter do an implicit magic-space:
+The sabbrev feature is nice compared to aliases or functions for setting up
+default command line options for programs, because it prevents the aggravation
+of forgetting what you've done and allows completion that's sensitive to
+context earlier in the command to work without additional effort.
+Unfortunately in the case where the abbreviation comes at the end of the line
+it doesn't get expanded.  Assuming you have the default `bleopt
+edit_magic_expand=history:sabbrev` setting this can be fixed by making Enter do
+an implicit magic-space:
 
-FIXME: this leaves the space on the line and probably ignores some option about where the cursor is supposed to end up in the history, it could certainly be done better by looking into what magic-space does rather than wrapping it.
+FIXME: this leaves the space on the line and probably ignores some option about
+where the cursor is supposed to end up in the history, it could certainly be
+done better by looking into what magic-space does rather than wrapping it.
 
 ```bash
 # blerc
@@ -180,7 +189,6 @@ function ble/widget/my/magic-space-auto-appender {
 ble-bind -m 'vi_imap' -f 'C-m' 'my/magic-space-auto-appender accept-single-line-or-newline'
 ble-bind -m 'vi_nmap' -f 'C-m' 'my/magic-space-auto-appender accept-single-line-or vi-command/forward-first-non-space'
 ```
-
 
 ---
 [ [[日本語|逆引きレシピ]] | **English** ]

@@ -167,7 +167,7 @@ Here is the summary of the escape codes for <kbd>Backspace</kbd> and <kbd>C-Back
 | <kbd>C-?</kbd>       | <kbd>C-?</kbd>         | FreeBSD console, lxterminal, termit                                                                                               |
 | <kbd>C-?</kbd>       | <kbd>C-w</kbd>         | VSCode Terminal                                                                                                                   |
 | <kbd>C-?</kbd>       | <kbd>C-_</kbd>         | contra                                                                                                                            |
-| <kbd>C-h</kbd>       | <kbd>C-h</kbd>         | Solaris console, terminator, RLogin                                                                                               |
+| <kbd>C-h</kbd>       | <kbd>C-h</kbd>         | Solaris console, terminology, RLogin                                                                                              |
 | <kbd>C-h</kbd>       | <kbd>C-?</kbd>         | Minix console, Poderosa                                                                                                           |
 
 For these keys, it is recommended to bind widgets to both representations.

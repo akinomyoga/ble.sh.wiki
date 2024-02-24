@@ -676,7 +676,20 @@ please add the following setting to `~/.blerc`.
 _ble_term_Ss=$'\e[@1 q'
 ```
 
-### 4.15.11 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-allow_exit_with_jobs" href="#user-content-bleopt-allow_exit_with_jobs">†</a></sup>
+### 4.15.11 Bleopt `term_stty_restore` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-term_stty_restore" href="#user-content-bleopt-term_stty_restore">†</a></sup>
+
+```bash
+# default
+bleopt term_stty_restore=
+```
+
+When this setting is set to a non-empty value, `ble.sh` saves the TTY state at
+the end of the command executation and restores it before the next command
+execution.  This adds a slight overload of running an extra call of `stty`.  If
+this is enabled, when a command breaks the TTY state, the effect remains in
+later commands.
+
+### 4.15.12 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-allow_exit_with_jobs" href="#user-content-bleopt-allow_exit_with_jobs">†</a></sup>
 
 ```bash
 # default
@@ -688,7 +701,7 @@ the shell will not exit with `delete-forward-char-or-exit` (defaultly to which <
 when there are remaining jobs.
 If a non-empty value is specified, the shell exits even if there are remaining jobs.
 
-### 4.15.12 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)<sup><a id="bleopt-prompt_eol_mark" href="#user-content-bleopt-prompt_eol_mark">†</a></sup>
+### 4.15.13 Bleopt `prompt_eol_mark` (ANSI escape sequences) (v0.3)<sup><a id="bleopt-prompt_eol_mark" href="#user-content-bleopt-prompt_eol_mark">†</a></sup>
 
 ```bash
 # default
@@ -697,7 +710,7 @@ bleopt prompt_eol_mark=$'\e[94m[ble: EOF]\e[m'
 
 This option specifies the string when the command did not end at the beginning of line in the terminal.
 
-### 4.15.13 Bleopt `prompt_ruler` (Empty/Enumerate/ANSI escape sequences) (v0.4)<sup><a id="bleopt-prompt_ruler" href="#user-content-bleopt-prompt_ruler">†</a></sup>
+### 4.15.14 Bleopt `prompt_ruler` (Empty/Enumerate/ANSI escape sequences) (v0.4)<sup><a id="bleopt-prompt_ruler" href="#user-content-bleopt-prompt_ruler">†</a></sup>
 
 ```bash
 # default
@@ -709,7 +722,7 @@ When the empty value is specified, the ruler is disabled.  This is the default.
 When the value `empty-line` is specified, an empty line is inserted between the command and the prompt.
 When the other values are specified, the value is interpreted as an ANSI sequences, and the result is repeated to fill a line.
 
-### 4.15.14 Bleopt `prompt_command_changes_layout` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-prompt_command_changes_layout" href="#user-content-bleopt-prompt_command_changes_layout">†</a></sup>
+### 4.15.15 Bleopt `prompt_command_changes_layout` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-prompt_command_changes_layout" href="#user-content-bleopt-prompt_command_changes_layout">†</a></sup>
 
 ```bash
 # default
@@ -720,7 +733,7 @@ This option specifies whether the commands called from the blehook `PRECMD` or t
 When a non-empty value is specified, `ble.sh` resets the layout before running the hooks `PRECMD` and `PROMPT_COMMAND` and restores the layout after running the hooks.
 When a empty value is specified, ble.sh assumes that these hooks do not output texts to the terminal and do not changes the cursor positions and skip the special treatment.
 
-### 4.15.15 Bleopt `exec_restore_pipestatus` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-exec_restore_pipestatus" href="#user-content-bleopt-exec_restore_pipestatus">†</a></sup>
+### 4.15.16 Bleopt `exec_restore_pipestatus` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-exec_restore_pipestatus" href="#user-content-bleopt-exec_restore_pipestatus">†</a></sup>
 
 ```bash
 # default
@@ -735,7 +748,7 @@ If this option is set to a non-empty value,
 By default, this is turned off because it adds extra execution costs.
 The values of `PIPESTATUS` of the previous command are always available with the array `BLE_PIPESTATUS` regardless of this setting.
 
-### 4.15.16 Bleopt `edit_marker` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-edit_marker" href="#user-content-bleopt-edit_marker">†</a></sup>
+### 4.15.17 Bleopt `edit_marker` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-edit_marker" href="#user-content-bleopt-edit_marker">†</a></sup>
 
 ```bash
 # default
@@ -746,7 +759,7 @@ This setting defines the default style of the markers (such as `[ble: ...]`) use
 When it is set to an empty string, the marker is disabled (unless additional information other than the marker needs to be output after the marker).
 This default style can be overridden by specific mark settings, such as `exec_elapsed_mark` and `exec_exit_mark`. 
 
-### 4.15.17 Bleopt `edit_marker_error` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-edit_marker_error" href="#user-content-bleopt-edit_marker_error">†</a></sup>
+### 4.15.18 Bleopt `edit_marker_error` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-edit_marker_error" href="#user-content-bleopt-edit_marker_error">†</a></sup>
 
 ```bash
 # default
@@ -757,7 +770,7 @@ This setting defines the default style of the markers (such as `[ble: ...]`) use
 When it is set to an empty string, the marker is disabled (unless additional information other than the marker needs to be output after the marker).
 This default style can be overridden by specific mark settings, such as `exec_errexit_mark`.
 
-### 4.15.18 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_errexit_mark" href="#user-content-bleopt-exec_errexit_mark">†</a></sup>
+### 4.15.19 Bleopt `exec_errexit_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_errexit_mark" href="#user-content-bleopt-exec_errexit_mark">†</a></sup>
 
 ```bash
 # default
@@ -767,7 +780,7 @@ bleopt exec_errexit_mark=$'\e[91m[ble: exit %d]\e[m'
 This option specifies the string printed when the command exited with non-zero exit status.
 When the value is empty, the exit status line will not be shown.
 
-### 4.15.19 Bleopt `exec_elapsed_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_elapsed_mark" href="#user-content-bleopt-exec_elapsed_mark">†</a></sup>
+### 4.15.20 Bleopt `exec_elapsed_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_elapsed_mark" href="#user-content-bleopt-exec_elapsed_mark">†</a></sup>
 
 ```bash
 # default
@@ -777,7 +790,7 @@ bleopt exec_elapsed_mark=$'\e[94m[ble: elapsed %s (CPU %s%%)]\e[m'
 This option specifies the format of the command execution time report.
 The format takes two arguments: the first is the string that explains the elapsed time, and the second is a number that represents the percentage of CPU core usage.
 
-### 4.15.20 Bleopt `exec_elapsed_enabled` (Arithmetic) (v0.4)<sup><a id="bleopt-exec_elapsed_enabled" href="#user-content-bleopt-exec_elapsed_enabled">†</a></sup>
+### 4.15.21 Bleopt `exec_elapsed_enabled` (Arithmetic) (v0.4)<sup><a id="bleopt-exec_elapsed_enabled" href="#user-content-bleopt-exec_elapsed_enabled">†</a></sup>
 
 ```bash
 # default
@@ -793,7 +806,7 @@ The suffixes `_self` and `_child` represent the part consumed in the main shell 
 `cpu` represents the percentage of the CPU core usage in integer, which can be calculated by `(usr+sys)*100/real`.
 The other time values are all in unit of milliseconds.
 
-### 4.15.21 Bleopt `exec_exit_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_exit_mark" href="#user-content-bleopt-exec_exit_mark">†</a></sup>
+### 4.15.22 Bleopt `exec_exit_mark` (ANSI escape sequences) (v0.4)<sup><a id="bleopt-exec_exit_mark" href="#user-content-bleopt-exec_exit_mark">†</a></sup>
 
 ```bash
 # default
@@ -803,7 +816,7 @@ bleopt exec_exit_mark=$'\e[94m[ble: exit]\e[m'
 This setting specifies the marker printed when the bash session ends.
 When an empty string is specified, the marker is disabled.
 
-### 4.15.22 Bleopt `history_share` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-history_share" href="#user-content-bleopt-history_share">†</a></sup>
+### 4.15.23 Bleopt `history_share` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-history_share" href="#user-content-bleopt-history_share">†</a></sup>
 
 ```bash
 # default
@@ -813,7 +826,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.15.23 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
+### 4.15.24 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
 
 ```bash
 # default
@@ -824,7 +837,7 @@ This option controls the position of the info pane where completion menu, mode n
 When the value `top` is specified, the info pane is shown just below the command line.
 When the value `bottom` is specified, the info pane is shown at the bottom of the terminal.
 
-### 4.15.24 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
+### 4.15.25 Bleopt `accept_line_threshold` (Arithmetic) (v0.4)<sup><a id="bleopt-accept_line_threshold" href="#user-content-bleopt-accept_line_threshold">†</a></sup>
 
 ```bash
 # default
@@ -837,7 +850,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.15.25 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
+### 4.15.26 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
 
 ```bash
 # default
@@ -850,7 +863,7 @@ The value `discard` means that the characters cannot be inserted when the number
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
 
-### 4.15.26 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>
+### 4.15.27 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>
 
 ```bash
 # default
@@ -860,7 +873,7 @@ bleopt line_limit_length=10000
 This option specifies the capacity of the command line in the number of characters.
 The number 0 or negative numbers means the unlimited capacity.
 
-### 4.15.27 Bleopt `history_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-history_limit_length" href="#user-content-bleopt-history_limit_length">†</a></sup>
+### 4.15.28 Bleopt `history_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-history_limit_length" href="#user-content-bleopt-history_limit_length">†</a></sup>
 
 ```bash
 # default
@@ -871,7 +884,7 @@ This option specifies the maximal number of characters which can be appended int
 When this option has a positive value, commands with the length longer than the value is not appended to the history.
 When this option has a non-positive value, commands are always appended to the history regardless of their length.
 
-### 4.15.28 Bleopt `history_erasedups_limit` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-history_erasedups_limit" href="#user-content-bleopt-history_erasedups_limit">†</a></sup>
+### 4.15.29 Bleopt `history_erasedups_limit` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-history_erasedups_limit" href="#user-content-bleopt-history_erasedups_limit">†</a></sup>
 
 ```bash
 # default

@@ -140,7 +140,18 @@ The value `gexec` specifies that the user command is evaluated in global context
 The value `exec` (ble-0.3 and before) specified that the user command is evaluated in a function,
 but the support is removed in ble-0.4 because this is only remained for a debugging purpose and not tested well.
 
-### 8.3.2 Bleopt `internal_ignoreeof_trap` (Text)<sup><a id="bleopt-internal_ignoreeof_trap" href="#user-content-bleopt-internal_ignoreeof_trap">†</a></sup>
+### 8.3.2 Bleopt `internal_exec_int_trace` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-internal_exec_int_trace" href="#user-content-bleopt-internal_exec_int_trace">†</a></sup>
+
+```bash
+# default
+bleopt internal_exec_int_trace=
+```
+
+If this option has a non-empty value, when the execution of a shell function is
+interrupted by `SIGINT`, the processing of `SIGINT` by the `DEBUG` trap is
+printed to `stderr`.
+
+### 8.3.3 Bleopt `internal_ignoreeof_trap` (Text)<sup><a id="bleopt-internal_ignoreeof_trap" href="#user-content-bleopt-internal_ignoreeof_trap">†</a></sup>
 
 ```bash
 # default
@@ -151,7 +162,7 @@ bleopt ignoreeof_message='Use "exit" to leave the shell.'       # ble-0.2 and be
 This option sets the message that Bash outputs when <kbd>C-d</kbd> is input by user.
 This value is used to detect that the user inputs <kbd>C-d</kbd> in Bash 3.
 
-### 8.3.3 Bleopt `internal_suppress_bash_output` (Empty/Non-empty)<sup><a id="bleopt-internal_suppress_bash_output" href="#user-content-bleopt-internal_suppress_bash_output">†</a></sup>
+### 8.3.4 Bleopt `internal_suppress_bash_output` (Empty/Non-empty)<sup><a id="bleopt-internal_suppress_bash_output" href="#user-content-bleopt-internal_suppress_bash_output">†</a></sup>
 
 ```bash
 # default
@@ -168,7 +179,7 @@ When the value is empty, `ble.sh` tries to realize the line editing allowing Bas
 This setting has a flickering problem and only left for debugging purpose, so it is not tested.
 Normally a non-empty value should be specified so as to suppress the standard output and error from Bash.
 
-### 8.3.4 Bleopt `internal_stackdump_enabled` (Arithmetic) (v0.2)<sup><a id="bleopt-internal_stackdump_enabled" href="#user-content-bleopt-internal_stackdump_enabled">†</a></sup>
+### 8.3.5 Bleopt `internal_stackdump_enabled` (Arithmetic) (v0.2)<sup><a id="bleopt-internal_stackdump_enabled" href="#user-content-bleopt-internal_stackdump_enabled">†</a></sup>
 
 ```bash
 # default
@@ -179,7 +190,7 @@ bleopt stackdump_enabled=0            # ble-0.2
 This option controls the output of stack dump when assertion is failed in `ble.sh`.
 When the value is evaluated to be non-zero, the stack dump is printed for assertion failures.
 
-### 8.3.5 Bleopt `history_lazyload` (Empty/Non-empty)<sup><a id="bleopt-history_lazyload" href="#user-content-bleopt-history_lazyload">†</a></sup>
+### 8.3.6 Bleopt `history_lazyload` (Empty/Non-empty)<sup><a id="bleopt-history_lazyload" href="#user-content-bleopt-history_lazyload">†</a></sup>
 
 ```bash
 # default
@@ -189,7 +200,7 @@ bleopt history_lazyload=1
 When this option has a non-empty value, delayed loading of history is enabled. This is enabled by default.
 When the value is empty, the user input is processed after completing the history loading on `ble-attach`.
 
-### 8.3.6 Bleopt `idle_interval` (Arithmetic) (v0.3)<sup><a id="bleopt-idle_interval" href="#user-content-bleopt-idle_interval">†</a></sup>
+### 8.3.7 Bleopt `idle_interval` (Arithmetic) (v0.3)<sup><a id="bleopt-idle_interval" href="#user-content-bleopt-idle_interval">†</a></sup>
 
 ```bash
 # default
@@ -201,7 +212,7 @@ The value is evaluated as an arithmetic expression.
 On the evaluation, a shell variable `ble_util_idle_elapsed` is provided for the time since the last user input in millisecond.
 This option is used for the polling for the background execution when there is no user inputs.
 
-### 8.3.7 Bleopt `openat_base` (Integer)<sup><a id="bleopt-openat_base" href="#user-content-bleopt-openat_base">†</a></sup>
+### 8.3.8 Bleopt `openat_base` (Integer)<sup><a id="bleopt-openat_base" href="#user-content-bleopt-openat_base">†</a></sup>
 
 ```bash
 # default
@@ -219,7 +230,7 @@ and the next value is used for the second file descriptor, and so on.
 When you want to use the default value 30 and succeeding number 31, 32, etc. for other purposes,
 please set to this settings another value which does not conflict with file descriptors of other purposes.
 
-### 8.3.8 Bleopt `connect_tty` (Empty/Non-Empty/Enumerate) (v0.4)<sup><a id="bleopt-connect_tty" href="#user-content-bleopt-connect_tty">†</a></sup>
+### 8.3.9 Bleopt `connect_tty` (Empty/Non-Empty/Enumerate) (v0.4)<sup><a id="bleopt-connect_tty" href="#user-content-bleopt-connect_tty">†</a></sup>
 
 ```bash
 # default
@@ -234,7 +245,7 @@ This might cause an issue in non-closing terminal window when a background proce
 This does not affect the behavior of the current session.
 
 
-### 8.3.9 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
+### 8.3.10 Bleopt `syntax_debug` (Empty/Non-empty)<sup><a id="bleopt-syntax_debug" href="#user-content-bleopt-syntax_debug">†</a></sup>
 
 ```bash
 # default
@@ -244,7 +255,7 @@ bleopt_syntax_debug=
 When a non-empty value is specified to this option, displays the internal syntax analysis information and the syntax tree.
 This is only effective in devel versions.
 
-### 8.3.10 Bleopt `debug_xtrace` (Empty/Filename) (v0.4)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
+### 8.3.11 Bleopt `debug_xtrace` (Empty/Filename) (v0.4)<sup><a id="bleopt-debug_xtrace" href="#user-content-bleopt-debug_xtrace">†</a></sup>
 
 ```bash
 # default
@@ -253,7 +264,7 @@ bleopt_debug_xtrace=
 
 When a filename is specified, the xtrace log (internally enabled by `set -x`) for `ble.sh`'s internal processing is written to the file.
 
-### 8.3.11 Bleopt `debug_xtrace_ps4` (Prompt string) (v0.4)<sup><a id="bleopt-debug_xtrace_ps4" href="#user-content-bleopt-debug_xtrace_ps4">†</a></sup>
+### 8.3.12 Bleopt `debug_xtrace_ps4` (Prompt string) (v0.4)<sup><a id="bleopt-debug_xtrace_ps4" href="#user-content-bleopt-debug_xtrace_ps4">†</a></sup>
 
 ```bash
 # default
@@ -262,7 +273,7 @@ bleopt_debug_xtrace_ps4='+ '
 
 This option specifies the value of `PS4` for `xtrace` enabled by `bleopt debug_xtrace`.
 
-### 8.3.12 Bleopt `debug_idle` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-debug_idle" href="#user-content-bleopt-debug_idle">†</a></sup>
+### 8.3.13 Bleopt `debug_idle` (Empty/Non-Empty) (v0.4)<sup><a id="bleopt-debug_idle" href="#user-content-bleopt-debug_idle">†</a></sup>
 
 ```bash
 # default

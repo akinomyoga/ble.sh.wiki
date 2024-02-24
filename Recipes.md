@@ -166,28 +166,23 @@ default command line options for programs, because it prevents the aggravation
 of forgetting what you've done and allows completion that's sensitive to
 context earlier in the command to work without additional effort.
 Unfortunately in the case where the abbreviation comes at the end of the line
-it doesn't get expanded.  Assuming you have the default `bleopt
-edit_magic_expand=history:sabbrev` setting this can be fixed by making Enter do
-an implicit magic-space:
-
-FIXME: this leaves the space on the line and probably ignores some option about
-where the cursor is supposed to end up in the history, it could certainly be
-done better by looking into what magic-space does rather than wrapping it.
+it doesn't get expanded.  This can be fixed by making Enter do an implicit
+magic-space:
 
 ```bash
 # blerc
 
 function ble/widget/my/magic-space-auto-appender {
-  local my_oei=${_ble_edit_ind}   # Old Edit Index
-  _ble_edit_ind=${#_ble_edit_str}
-  ble/widget/magic-space
-  _ble_edit_ind=$my_oei
-  "${@/#/ble/widget/}"
+  _ble_edit_ind=${#_ble_edit_str} ble/widget/sabbrev-expand; local ext=$?
+  ((_ble_edit_ind>${#_ble_edit_str})) && _ble_edit_ind=${#_ble_edit_str}
+  ((ext==0)) && ble/widget/"$@"
 }
 
-# Assuming you were using the default bindings for C-m at the start:
+# Assuming you were using the default bindings for C-m or RET at the start:
 ble-bind -m 'vi_imap' -f 'C-m' 'my/magic-space-auto-appender accept-single-line-or-newline'
+ble-bind -m 'vi_imap' -f 'RET' 'my/magic-space-auto-appender accept-single-line-or-newline'
 ble-bind -m 'vi_nmap' -f 'C-m' 'my/magic-space-auto-appender accept-single-line-or vi-command/forward-first-non-space'
+ble-bind -m 'vi_nmap' -f 'RET' 'my/magic-space-auto-appender accept-single-line-or vi-command/forward-first-non-space'
 ```
 
 ---

@@ -24,26 +24,31 @@ The major version, minor version and patch level are contained from `${BLE_VERSI
 `${BLE_VERSINFO[4]}` contains the release status such as `devel`, `alpha`, `beta` or `release`.
 `${BLE_VERSINFO[5]}` always contains the value `noarch`, i.e., `ble.sh` does not depend on a specific system.
 
-### 8.1.3 Shell variable `BLE_ONLOAD` (Array) (v0.4)<sup><a id="shvar-BLE_ONLOAD" href="#user-content-shvar-BLE_ONLOAD">†</a></sup>
+### 8.1.3 Shell variable `BLE_VER`<sup><a id="shvar-BLE_VER" href="#user-content-shvar-BLE_VER">†</a></sup>
+
+This variable represents the version of `ble.sh`in a signle integer.
+The value is calculated by `((BLE_VERSINFO[0] * 10000 + BLE_VERSINFO[1] * 100 + BLE_VERSINFO[2]))`.
+
+### 8.1.4 Shell variable `BLE_ONLOAD` (Array) (v0.4)<sup><a id="shvar-BLE_ONLOAD" href="#user-content-shvar-BLE_ONLOAD">†</a></sup>
 
 To this array, other Bash plugins can specify initialization codes to be executed on the loading of `ble.sh`.
 This is useful when the Bash plugin does not know whether `ble.sh` will be loaded later or not, and want to do additional initialization when `ble.sh` is loaded.
 
-### 8.1.4 Shell variable `BLE_ATTACHED` (v0.4)<sup><a id="shvar-BLE_ATTACHED" href="#user-content-shvar-BLE_ATTACHED">†</a></sup>
+### 8.1.5 Shell variable `BLE_ATTACHED` (v0.4)<sup><a id="shvar-BLE_ATTACHED" href="#user-content-shvar-BLE_ATTACHED">†</a></sup>
 
 This variable indicates the attached state of `ble.sh`.
 When `ble.sh` is attched, this variable contains a non-empty string.
 When `ble.sh` is not attached, this variable contains an empty string.
 
-### 8.1.5 Shell variable `BLE_SESSION_ID` (v0.4)<sup><a id="shvar-BLE_SESSION_ID" href="#user-content-shvar-BLE_SESSION_ID">†</a></sup>
+### 8.1.6 Shell variable `BLE_SESSION_ID` (v0.4)<sup><a id="shvar-BLE_SESSION_ID" href="#user-content-shvar-BLE_SESSION_ID">†</a></sup>
 
 This variable contains the ID string of the current session, which has the form of the `(Session Start Time in Unix Epoch)/(Bash Process ID)`.
 
-### 8.1.6 Shell variable `BLE_COMMAND_ID` (v0.4)<sup><a id="shvar-BLE_COMMAND_ID" href="#user-content-shvar-BLE_COMMAND_ID">†</a></sup>
+### 8.1.7 Shell variable `BLE_COMMAND_ID` (v0.4)<sup><a id="shvar-BLE_COMMAND_ID" href="#user-content-shvar-BLE_COMMAND_ID">†</a></sup>
 
 This variable contains the command ID of the current user command, which is sequential number.
 
-### 8.1.7 Shell variable `BLE_PIPESTATUS` (v0.4)<sup><a id="shvar-BLE_PIPESTATUS" href="#user-content-shvar-BLE_PIPESTATUS">†</a></sup>
+### 8.1.8 Shell variable `BLE_PIPESTATUS` (v0.4)<sup><a id="shvar-BLE_PIPESTATUS" href="#user-content-shvar-BLE_PIPESTATUS">†</a></sup>
 
 This variable contains the values of `PIPESTATUS` after the previous user command.
 

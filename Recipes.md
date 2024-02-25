@@ -166,8 +166,17 @@ default command line options for programs, because it prevents the aggravation
 of forgetting what you've done and allows completion that's sensitive to
 context earlier in the command to work without additional effort.
 Unfortunately in the case where the abbreviation comes at the end of the line
-it doesn't get expanded.  This can be fixed by making Enter do an implicit
-magic-space:
+it doesn't get expanded.  This can be fixed by setting the option [`bleopt
+edit_magic_accept`](Manual-§4-Editing#user-content-bleopt-edit_magic_accept):
+
+```bash
+# blerc
+
+bleopt edit_magic_accept=sabbrev
+```
+
+Or one can instead design a widget to make <kbd>Enter</kbd> do an implicit
+sabbrev expansion:
 
 ```bash
 # blerc

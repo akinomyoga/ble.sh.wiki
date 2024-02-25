@@ -172,7 +172,7 @@ edit_magic_accept`](Manual-§4-Editing#user-content-bleopt-edit_magic_accept):
 ```bash
 # blerc
 
-bleopt edit_magic_accept=sabbrev
+bleopt edit_magic_accept=sabbrev:verify-syntax
 ```
 
 Or one can instead design a widget to make <kbd>Enter</kbd> do an implicit

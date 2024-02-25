@@ -625,7 +625,7 @@ If the field `inline-sabbrev-no-insert` is specified, the insertion of `SP` is s
 
 ```bash
 # default
-bleopt edit_magic_accept=
+bleopt edit_magic_accept=verify-syntax
 ```
 
 This option specifies the expansions performed on accept-line by a
@@ -636,7 +636,12 @@ performed by `history` is identical to the one enabled by the shell option
 `set -H`.  When `verify` is specified, if sabbrev or alias expansions changed
 the command line, the execution of the command line is canceled so the user can
 examine or continue to edit the expanded line.  The history expansion can be
-controlled by `shopt -s histverify` in a similar manner.
+controlled by `shopt -s histverify` in a similar manner.  When `verify-syntax`
+is specified and any expansions change the command string, a syntax check is
+performed.  The command execution is canceled when the command string is not
+syntactically complete.  When `history-line` is specified, the history
+expansion replaces the command line instead of just printing the expansion
+result.
 
 ### 4.15.8 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-delete_selection_mode" href="#user-content-bleopt-delete_selection_mode">†</a></sup>
 

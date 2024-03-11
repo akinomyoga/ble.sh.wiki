@@ -609,7 +609,7 @@ bleopt edit_magic_expand=history:sabbrev
 ```
 
 This option specifies the set of expansions performed by `magic-space` with a colon-separated list of expansion types.
-The values `history`, `sabbrev`, and `alias` can be specified.
+The values `history`, `sabbrev`, `alias`, and `autocd` can be specified.
 
 ### 4.15.6 Bleopt `edit_magic_opts` (Colon-separated list) (v0.4)<sup><a id="bleopt-edit_magic_opts" href="#user-content-bleopt-edit_magic_opts">†</a></sup>
 
@@ -630,18 +630,18 @@ bleopt edit_magic_accept=verify-syntax
 
 This option specifies the expansions performed on accept-line by a
 colon-separated list.  The expansion is performed in a similar way as Bash's
-history expansion.  When `sabbrev`, `alias`, and `history` is specified, the
-respective expansions are attempted on the command line.  The history expansion
-performed by `history` is identical to the one enabled by the shell option
-`set -H`.  When `verify` is specified, if sabbrev or alias expansions changed
-the command line, the execution of the command line is canceled so the user can
-examine or continue to edit the expanded line.  The history expansion can be
-controlled by `shopt -s histverify` in a similar manner.  When `verify-syntax`
-is specified and any expansions change the command string, a syntax check is
-performed.  The command execution is canceled when the command string is not
-syntactically complete.  When `history-line` is specified, the history
-expansion replaces the command line instead of just printing the expansion
-result.
+history expansion.  When `sabbrev`, `alias`, `autocd`, and `history` is
+specified, the respective expansions are attempted on the command line.  The
+history expansion performed by `history` is identical to the one enabled by the
+shell option `set -H`.  When `verify` is specified, if sabbrev, alias, or
+autocd expansions changed the command line, the execution of the command line
+is canceled so the user can examine or continue to edit the expanded line.  The
+history expansion can be controlled by `shopt -s histverify` in a similar
+manner.  When `verify-syntax` is specified and any expansions change the
+command string, a syntax check is performed.  The command execution is canceled
+when the command string is not syntactically complete.  When `history-line` is
+specified, the history expansion replaces the command line instead of just
+printing the expansion result.
 
 ### 4.15.8 Bleopt `delete_selection_mode` (Empty/Non-empty) (v0.2)<sup><a id="bleopt-delete_selection_mode" href="#user-content-bleopt-delete_selection_mode">†</a></sup>
 

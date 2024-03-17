@@ -94,8 +94,6 @@ sudo aura -A blesh
 
 #### Install manually
 
-**[ToDo: Fix blesh-share]**
-
 Use either `nix-env` or `nix profile` to install blesh.
 
 ```bash

@@ -40,7 +40,7 @@ This variable indicates the attached state of `ble.sh`.
 When `ble.sh` is attched, this variable contains a non-empty string.
 When `ble.sh` is not attached, this variable contains an empty string.
 
-### 8.1.6 Shell variable `BLE_SESSION_ID` (v0.4)<sup><a id="shvar-BLE_SESSION_ID" href="#user-content-shvar-BLE_SESSION_ID">†</a></sup>
+### 8.1.6 Shell variable `BLE_SESSION_ID` (Export) (v0.4)<sup><a id="shvar-BLE_SESSION_ID" href="#user-content-shvar-BLE_SESSION_ID">†</a></sup>
 
 This variable contains the ID string of the current session, which has the form of the `(Session Start Time in Unix Epoch)/(Bash Process ID)`.
 

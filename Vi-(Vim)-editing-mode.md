@@ -4,6 +4,33 @@
 
 Vi/vim editing mode will be enabled by **one** of the following settings.
 
+## With `set -o vi` in `~/.bashrc`
+Another way is to use `set -o vi` in `~/.bashrc`.
+
+```bash
+# bashrc
+
+if [[ $- == *i* ]]; then # in interactive session
+  set -o vi
+fi
+```
+
+Or if you want to enable the vim mode only when `ble.sh` is loaded, you can put
+`set -o vi` in `~/.blerc` (or in `~/.config/blesh/init.sh`):
+
+```bash
+# blerc
+
+set -o vi
+```
+
+## With `ble.sh` setting in `~/.blerc`
+The following setting in `~/.blerc` also enables the vi/vim mode. This setting overwrites all the other settings presented so far, i.e., settings like `set -o emacs`, etc. will be overwritten.
+
+```bash
+bleopt default_keymap=vi
+```
+
 ## With a `inputrc` setting
 
 In `~/.inputrc`
@@ -14,15 +41,6 @@ $if Bash
 $endif
 ```
 
-## With `set -o vi` in `~/.bashrc`
-Another way is to use `set -o vi` in `~/.bashrc`.
-
-```bash
-if [[ $- == *i* ]]; then # in interactive session
-  set -o vi
-fi
-```
-
 ## With `bind` in `~/.bashrc`
 Or, the following setting also enables the vi/vim mode.
 
@@ -30,13 +48,6 @@ Or, the following setting also enables the vi/vim mode.
 if [[ $- == *i* ]]; then # in interactive session
   bind 'set editing-mode vi'
 fi
-```
-
-## With `ble.sh` setting in `~/.blerc`
-The following setting in `~/.blerc` also enables the vi/vim mode. This setting overwrites all the other settings presented so far, i.e., settings like `set -o emacs`, etc. will be overwritten.
-
-```bash
-bleopt default_keymap=vi
 ```
 
 # 2. Setting timeout for `ESC`

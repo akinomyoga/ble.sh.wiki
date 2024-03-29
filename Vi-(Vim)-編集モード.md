@@ -4,38 +4,26 @@
 
 次に挙げる方法の内、何れか一つを用いて Vi/Vim 編集モードを有効にしていただくことができます。
 
-## `inputrc`設定
-
-`~/.inputrc` 内に以下を記述します。
-
-```inputrc
-$if Bash
-  set editing-mode vi
-$endif
-```
-
-
 ## `~/.bashrc` 内で `set -o vi` を用いる
 
 或いは、`set -o vi` を `~/.bashrc` 内に記述することもできます。
 
 ```bash
+# bashrc
+
 if [[ $- == *i* ]]; then # 対話セッション内か判定
   set -o vi
 fi
 ```
 
-
-## `~/.bashrc` 内で `bind` を用いる
-
-又は、次の設定でも Vi/Vim 編集モードを有効にできます。
+`ble.sh` セッションのみで Vim 編集モードを有効にしたい場合は、`~/.blerc` (また
+は `~/.config/blesh/init.sh`) の中に `set -o vi` を記述できます。
 
 ```bash
-if [[ $- == *i* ]]; then # 対話セッション内か判定
-  bind 'set editing-mode vi'
-fi
-```
+# blerc
 
+set -o vi
+```
 
 ## `~/.blerc` 内で `ble.sh` 設定を用いる
 
@@ -47,6 +35,25 @@ fi
 bleopt default_keymap=vi
 ```
 
+## `inputrc`設定
+
+`~/.inputrc` 内に以下を記述します。
+
+```inputrc
+$if Bash
+  set editing-mode vi
+$endif
+```
+
+## `~/.bashrc` 内で `bind` を用いる
+
+又は、次の設定でも Vi/Vim 編集モードを有効にできます。
+
+```bash
+if [[ $- == *i* ]]; then # 対話セッション内か判定
+  bind 'set editing-mode vi'
+fi
+```
 
 # 2. `ESC` に対するタイムアウトの設定
 

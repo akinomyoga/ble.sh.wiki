@@ -50,11 +50,11 @@ When `ble.sh` is in the selection state, the text between the current position a
 ## 4.4 Wordwise movement and operation
 
 There are five types of words in `ble.sh`.
-`eword` is an English word consists of alphabets and digits.
-`cword` is a C word consists of alphabets, digits and underscores.
-`uword` is a Unix word consists of non-space characters which are not in the shell variable `IFS`.
-`sword` is a shell word consists of characters which are not spaces or special characters of the shell.
-`fword` is a filename consists of characters which are not spaces or slashes.
+`eword` is an English word consisting of alphabets and digits.
+`cword` is a C word consisting of alphabets, digits and underscores.
+`uword` is a Unix word consisting of non-space characters that are not in the shell variable `IFS`.
+`sword` is a shell word consisting of characters that are not spaces or special characters of the shell.
+`fword` is a filename consisting of characters that are not spaces or slashes.
 
 The following table shows the operations related to `cword` which have default bindings.
 

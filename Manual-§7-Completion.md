@@ -531,7 +531,34 @@ bind 'set colored-completion-prefix on'
 When a non-empty value is specified, the part of the menu items matching with the already input text is highlighted.
 This setting is synchronized with the readline variable `colored-completion-prefix`.
 
-### 7.2.11 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.11 Face `menu_desc_default` (v0.4)<sup><a id="face-menu_desc_default" href="#user-content-face-menu_desc_default">†</a></sup>
+
+```bash
+# default
+ble-face menu_desc_default=none
+```
+
+This face specifies the default graphic style of texts in the menu descriptions.
+
+### 7.2.12 Face `menu_desc_type` (v0.4)<sup><a id="face-menu_desc_type" href="#user-content-face-menu_desc_type">†</a></sup>
+
+```bash
+# default
+ble-face menu_desc_type=ref:syntax_delimiter
+```
+
+This face specifies the graphic style of type indicators of the form `(type)` in the menu descriptions, which represents the type of the menu item.
+
+### 7.2.13 Face `menu_desc_quote` (v0.4)<sup><a id="face-menu_desc_quote" href="#user-content-face-menu_desc_quote">†</a></sup>
+
+```bash
+# default
+ble-face menu_desc_quote=ref:syntax_quoted
+```
+
+This face specifies the graphic style of quoted strings in the menu descriptions.
+
+### 7.2.14 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 

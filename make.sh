@@ -4,7 +4,7 @@ function ble/array#push {
   eval "$1+=(\"\${@:2}\")"
 }
 function ble/is-function {
-  declare -F "$1" &>/dev/null
+  declare -F -- "$1" &>/dev/null
 }
 
 #------------------------------------------------------------------------------

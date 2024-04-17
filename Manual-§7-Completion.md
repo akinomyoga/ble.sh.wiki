@@ -434,9 +434,9 @@ When the value `align` is specified, completions are aligned in rows
 by inserting proper amount of spaces.
 The value `align-nowrap` is the version with word wrapping.
 When the value `linewise` is specified, each line show one completion.
-When the value `desc` is specified, each line show one completion with a description.
+When the value `desc-text` is specified, each line show one completion with a description.
 Control characters in descriptions are replaced with some visible representation.
-When the value `desc-raw` is specified, each line show one completion
+When the value `desc` is specified, each line show one completion
 with a description that contains control characters and escape sequences.
 
 ### 7.2.4 Bleopt `complete_menu_maxlines` (Arithmetic) (v0.4)<sup><a id="bleopt-complete_menu_maxlines" href="#user-content-bleopt-complete_menu_maxlines">†</a></sup>
@@ -696,6 +696,11 @@ When `VALUE` is omitted, the sabbrev expansion assigned to `KEY` is removed.
   or use the function `ble/complete/cand/yield` to register them.
 - **Inline sabbrev**: When the option `-i` is specified, `KEY` can match any length of substring ending at the current position.
 - **Line sabbrev**: When the option `-l` is specified, `KEY` matches the current line before the current position.
+- **Suffix sabrev**: When the option `-s` is specified, `KEY` matches a
+  filename extension of the command name that does not match any existing
+  command names.  `KEY` does not include the dot `.` that separates the
+  extension in the filename.  `VALUE ` is inserted before the command name
+  during the expansion.  This emulates the behavior of Zsh's suffix aliases.
 
 ```bash
 # hook:complete_load

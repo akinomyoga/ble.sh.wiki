@@ -393,22 +393,28 @@ The dedicated key bindings (such as <kbd>C-TAB</kbd>, and
 can also be used to enter the menu completion mode.
 In the menu completion mode, the following bindings are available.
 
-| Key combination                    | Widget                       | Description                                 |
-|:----------------------------------:|:-----------------------------|:--------------------------------------------|
-| <kbd>C-m</kbd>, <kbd>RET</kbd>     | `menu_complete/accept`       | Accept                                      |
-| <kbd>C-g</kbd>                     | `menu_complete/cancel`       | Cancel                                      |
-| <kbd>\_\_default\_\_</kbd>         | `menu_complete/exit-default` | Exit menu-complete and do default operation |
-| <kbd>C-f</kbd>, <kbd>right</kbd>   | `menu/forward`               | Next completion                             |
-| <kbd>C-i</kbd>, <kbd>TAB</kbd>     | `menu/forward cyclic`        | Next completion (cyclic)                    |
-| <kbd>C-b</kbd>, <kbd>left</kbd>    | `menu/backward`              | Previous completion                         |
-| <kbd>C-S-i</kbd>, <kbd>S-TAB</kbd> | `menu/backward cyclic`       | Previous completion (cyclic)                |
-| <kbd>C-n</kbd>, <kbd>down</kbd>    | `menu/forward-line`          | Go to completion at next line               |
-| <kbd>C-p</kbd>, <kbd>up</kbd>      | `menu/backward-line`         | Go to completion at previous line           |
-| <kbd>prior</kbd>                   | `menu/backward-page`         | Go to the previous page                     |
-| <kbd>next</kbd>                    | `menu/forward-page`          | Go to the next page                         |
-| <kbd>home</kbd>                    | `menu/beginning-of-page`     | Go to the beginning of the page             |
-| <kbd>end</kbd>                     | `menu/end-of-page-page`      | Go to the end of the page                   |
-
+| Key combination                          | Widget                                    | Description                                 |
+|:----------------------------------------:|:------------------------------------------|:--------------------------------------------|
+| <kbd>C-m</kbd>, <kbd>RET</kbd>           | `menu_complete/accept`                    | Accept                                      |
+| <kbd>C-g</kbd>                           | `menu_complete/cancel`                    | Cancel                                      |
+| <kbd>\_\_default\_\_</kbd>               | `menu_complete/exit-default`              | Exit menu-complete and do default operation |
+| <kbd>C-f</kbd>, <kbd>right</kbd>         | `menu/forward`                            | Next completion                             |
+| <kbd>C-i</kbd>, <kbd>TAB</kbd>           | `menu/forward cyclic`                     | Next completion (cyclic)                    |
+| <kbd>C-b</kbd>, <kbd>left</kbd>          | `menu/backward`                           | Previous completion                         |
+| <kbd>C-S-i</kbd>, <kbd>S-TAB</kbd>       | `menu/backward cyclic`                    | Previous completion (cyclic)                |
+| <kbd>C-n</kbd>, <kbd>down</kbd>          | `menu/forward-line`                       | Go to completion at next line               |
+| <kbd>C-p</kbd>, <kbd>up</kbd>            | `menu/backward-line`                      | Go to completion at previous line           |
+| <kbd>prior</kbd>                         | `menu/backward-page`                      | Go to the previous page                     |
+| <kbd>next</kbd>                          | `menu/forward-page`                       | Go to the next page                         |
+| <kbd>home</kbd>                          | `menu/beginning-of-page`                  | Go to the beginning of the page             |
+| <kbd>end</kbd>                           | `menu/end-of-page-page`                   | Go to the end of the page                   |
+| <kbd>C-x SP</kbd>                        | `menu_complete/toggle-hidden`             | Toggle visibility of the completion menu    |
+| <kbd>C-x right</kbd>, <kbd>C-x C-n</kbd> | `menu_complete/switch-style +`            | Use the next menu style                     |
+| <kbd>C-x left</kbd>, <kbd>C-x C-p</kbd>  | `menu_complete/switch-style -`            | Use the previous menu style                 |
+| <kbd>C-x a</kbd>                         | `menu_complete/switch-style align-nowrap` | Use the menu style `align-nowrap`           |
+| <kbd>C-x c</kbd>                         | `menu_complete/switch-style dense-nowrap` | Use the menu style `dense-nowrap`           |
+| <kbd>C-x d</kbd>                         | `menu_complete/switch-style desc`         | Use the menu style `desc`                   |
+| <kbd>C-x l</kbd>                         | `menu_complete/switch-style linewise`     | Use the menu style `linewise`               |
 
 ### 7.2.1 Bleopt `complete_menu_complete` (Empty/Non-empty)<sup><a id="bleopt-complete_menu_complete" href="#user-content-bleopt-complete_menu_complete">†</a></sup>
 

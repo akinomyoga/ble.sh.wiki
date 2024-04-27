@@ -415,8 +415,9 @@ bleopt complete_menu_complete_opts=insert-selection
 ```
 
 This setting controls the detailed behavior of `menu-complete` with a colon-separated list of options:
-
-- When the option `insert-selection` is specified, the currently selected menu item is temporarily inserted in the command line.
+When the option `insert-selection` is specified, the currently selected menu item is temporarily inserted in the command line.
+When `hidden` is specified, `insert-selection` is automatically enabled.
+In addition, the completion menu is by default hidden in the menu-complete mode so that only the temporary insertion in the command line is shown.
 
 ### 7.2.3 Bleopt `complete_menu_style` (v0.3)<sup><a id="bleopt-complete_menu_style" href="#user-content-bleopt-complete_menu_style">†</a></sup>
 

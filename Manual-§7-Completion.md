@@ -10,10 +10,13 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 # 7. Completion
 
-The settings for completion need to be performed through the hook `complete_load`.
+The settings for completion need to be performed through the hook
+`complete_load` or the callback for `ble-import core-complete`.  The following
+is an example to use the `complete_load` hook to configure `bleopt
+complete_auto_delay`:
 
 ```bash
-# blerc (Example)
+# blerc
 
 function my/complete-load-hook {
   bleopt complete_auto_delay=300
@@ -24,6 +27,17 @@ blehook/eval-after-load complete my/complete-load-hook
 # ble/array#push _ble_complete_load_hook my/complete-load-hook
 ```
 
+The following is an example to use the `ble-import` callback (ble >= 0.4):
+
+```bash
+# blerc
+
+function my/set-up-completion {
+  bleopt complete_auto_delay=300
+}
+
+ble-import core-complete -C 'my/set-up-completion'
+```
 
 ## 7.1 Starting completion (`complete`)
 
@@ -64,12 +78,13 @@ OPTIONS
 
   $opts   a colon separated list of fields
 
-    show_menu
-    enter_menu
     insert_common
     insert_all
     insert_braces
     insert_unique
+    toggle_menu
+    enter_menu
+    show_menu
     context=CONTEXT
     backward
     no-empty
@@ -90,6 +105,7 @@ The next step is to insert the candidates.
   When there are multiple possible candidates, a menu of the possible candidates is shown.
 - When `insert_all` is specified, all the candidates are inserted in the command line, and the completion is finished.
 - When `insert_braces` is specified, all the candidates are inserted with a compact form by contracting common parts by brace expansions, and the completion is finished.
+- When `toggle_menu` is specified, the completion menu is shown if it is not shown.  The completion menu is hidden if it is shown.
 - When `enter_menu` is specified, the completion menu is shown with the first item being selected, and `ble.sh` enters the menu completion mode.
   If `backward` is specified, the last item is selected instead of the first item.
   If `insert_unique` is specified and the generated candidate is unique,

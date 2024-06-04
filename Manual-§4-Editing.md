@@ -194,14 +194,14 @@ In the incremental search mode, the following key bindings are available:
 
 The non-incremental search can be started by the following commands.
 
-| Key combination                         | Widget                              | Description                                                                                                       |
-|:---------------------------------------:|:------------------------------------|:------------------------------------------------------------------------------------------------------------------|
-| <kbd>C-x C-p</kbd>, <kbd>C-x up</kbd>   | `history-search-backward`           | Start non-incremental prefix-search in forward direction with the string before the current position              |
-| <kbd>C-x C-n</kbd>, <kbd>C-x down</kbd> | `history-search-forward`            | Start non-incremental prefix-search in backward direction backward with the string before the current position    |
-| <kbd>C-x p</kbd>                        | `history-substring-search-backward` | Start non-incremental substring-search in forward direction with the string before the current position           |
-| <kbd>C-x n</kbd>                        | `history-substring-search-forward`  | Start non-incremental substring-search in backward direction backward with the string before the current position |
-| <kbd>C-x <</kbd>                        | `history-nsearch-backward`          | Start non-incremental prefix-search in forward direction with a user-provided string                              |
-| <kbd>C-x ></kbd>                        | `history-nsearch-forward`           | Start non-incremental prefix-search in backward direction backward with a user-provided string                    |
+| Key combination                                          | Widget                              | Description                                                                                                       |
+|:--------------------------------------------------------:|:------------------------------------|:------------------------------------------------------------------------------------------------------------------|
+| <kbd>prior</kbd>, <kbd>C-x C-p</kbd>, <kbd>C-x up</kbd>  | `history-search-backward`           | Start non-incremental prefix-search in forward direction with the string before the current position              |
+| <kbd>next</kbd>, <kbd>C-x C-n</kbd>, <kbd>C-x down</kbd> | `history-search-forward`            | Start non-incremental prefix-search in backward direction backward with the string before the current position    |
+| <kbd>C-x p</kbd>                                         | `history-substring-search-backward` | Start non-incremental substring-search in forward direction with the string before the current position           |
+| <kbd>C-x n</kbd>                                         | `history-substring-search-forward`  | Start non-incremental substring-search in backward direction backward with the string before the current position |
+| <kbd>C-x <</kbd>                                         | `history-nsearch-backward`          | Start non-incremental prefix-search in forward direction with a user-provided string                              |
+| <kbd>C-x ></kbd>                                         | `history-nsearch-forward`           | Start non-incremental prefix-search in backward direction backward with a user-provided string                    |
 
 In the non-incremental search mode, the following key bindings are available:
 

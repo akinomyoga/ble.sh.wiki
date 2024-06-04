@@ -393,28 +393,30 @@ The dedicated key bindings (such as <kbd>C-TAB</kbd>, and
 can also be used to enter the menu completion mode.
 In the menu completion mode, the following bindings are available.
 
-| Key combination                          | Widget                                    | Description                                 |
-|:----------------------------------------:|:------------------------------------------|:--------------------------------------------|
-| <kbd>C-m</kbd>, <kbd>RET</kbd>           | `menu_complete/accept`                    | Accept                                      |
-| <kbd>C-g</kbd>                           | `menu_complete/cancel`                    | Cancel                                      |
-| <kbd>\_\_default\_\_</kbd>               | `menu_complete/exit-default`              | Exit menu-complete and do default operation |
-| <kbd>C-f</kbd>, <kbd>right</kbd>         | `menu/forward`                            | Next completion                             |
-| <kbd>C-i</kbd>, <kbd>TAB</kbd>           | `menu/forward cyclic`                     | Next completion (cyclic)                    |
-| <kbd>C-b</kbd>, <kbd>left</kbd>          | `menu/backward`                           | Previous completion                         |
-| <kbd>C-S-i</kbd>, <kbd>S-TAB</kbd>       | `menu/backward cyclic`                    | Previous completion (cyclic)                |
-| <kbd>C-n</kbd>, <kbd>down</kbd>          | `menu/forward-line`                       | Go to completion at next line               |
-| <kbd>C-p</kbd>, <kbd>up</kbd>            | `menu/backward-line`                      | Go to completion at previous line           |
-| <kbd>prior</kbd>                         | `menu/backward-page`                      | Go to the previous page                     |
-| <kbd>next</kbd>                          | `menu/forward-page`                       | Go to the next page                         |
-| <kbd>home</kbd>                          | `menu/beginning-of-page`                  | Go to the beginning of the page             |
-| <kbd>end</kbd>                           | `menu/end-of-page-page`                   | Go to the end of the page                   |
-| <kbd>C-x SP</kbd>                        | `menu_complete/toggle-hidden`             | Toggle visibility of the completion menu    |
-| <kbd>C-x right</kbd>, <kbd>C-x C-n</kbd> | `menu_complete/switch-style +`            | Use the next menu style                     |
-| <kbd>C-x left</kbd>, <kbd>C-x C-p</kbd>  | `menu_complete/switch-style -`            | Use the previous menu style                 |
-| <kbd>C-x a</kbd>                         | `menu_complete/switch-style align-nowrap` | Use the menu style `align-nowrap`           |
-| <kbd>C-x c</kbd>                         | `menu_complete/switch-style dense-nowrap` | Use the menu style `dense-nowrap`           |
-| <kbd>C-x d</kbd>                         | `menu_complete/switch-style desc`         | Use the menu style `desc`                   |
-| <kbd>C-x l</kbd>                         | `menu_complete/switch-style linewise`     | Use the menu style `linewise`               |
+| Key combination                                       | Widget                                    | Description                                 |
+|:-----------------------------------------------------:|:------------------------------------------|:--------------------------------------------|
+| <kbd>C-m</kbd>, <kbd>RET</kbd>                        | `menu_complete/accept`                    | Accept                                      |
+| <kbd>C-g</kbd>, <kbd>C-x C-g</kbd>, <kbd>C-M-g</kbd>  | `menu_complete/cancel`                    | Cancel                                      |
+| <kbd>\_\_default\_\_</kbd>                            | `menu_complete/exit-default`              | Exit menu-complete and do default operation |
+| <kbd>C-f</kbd>, <kbd>right</kbd>                      | `menu/forward-column`                     | Next completion                             |
+| <kbd>C-i</kbd>, <kbd>TAB</kbd>                        | `menu/forward cyclic`                     | Next completion (cyclic)                    |
+| <kbd>C-b</kbd>, <kbd>left</kbd>                       | `menu/backward-column`                    | Previous completion                         |
+| <kbd>C-S-i</kbd>, <kbd>S-TAB</kbd>                    | `menu/backward cyclic`                    | Previous completion (cyclic)                |
+| <kbd>C-n</kbd>, <kbd>down</kbd>                       | `menu/forward-line`                       | Go to completion at next line               |
+| <kbd>C-p</kbd>, <kbd>up</kbd>                         | `menu/backward-line`                      | Go to completion at previous line           |
+| <kbd>prior</kbd>                                      | `menu/backward-page`                      | Go to the previous page                     |
+| <kbd>next</kbd>                                       | `menu/forward-page`                       | Go to the next page                         |
+| <kbd>home</kbd>                                       | `menu/beginning-of-page`                  | Go to the beginning of the page             |
+| <kbd>end</kbd>                                        | `menu/end-of-page-page`                   | Go to the end of the page                   |
+| <kbd>C-x SP</kbd>                                     | `menu_complete/toggle-hidden`             | Toggle visibility of the completion menu    |
+| <kbd>C-x right</kbd>, <kbd>C-x C-n</kbd>              | `menu_complete/switch-style +`            | Use the next menu style                     |
+| <kbd>C-x left</kbd>, <kbd>C-x C-p</kbd>               | `menu_complete/switch-style -`            | Use the previous menu style                 |
+| <kbd>C-x a</kbd>                                      | `menu_complete/switch-style align-nowrap` | Use the menu style `align-nowrap`           |
+| <kbd>C-x c</kbd>                                      | `menu_complete/switch-style dense-nowrap` | Use the menu style `dense-nowrap`           |
+| <kbd>C-x d</kbd>                                      | `menu_complete/switch-style desc`         | Use the menu style `desc`                   |
+| <kbd>C-x l</kbd>                                      | `menu_complete/switch-style linewise`     | Use the menu style `linewise`               |
+| <kbd>C-0..9</kbd>, <kbd>M-0..9</kbd>                  | `menu/append-arg`                         | Start inputting numeric argument            |
+| <kbd>C-0..9</kbd>, <kbd>M-0..9</kbd>, <kbd>0..9</kbd> | `menu/append-arg`                         | Continue inputting numeric argument         |
 
 ### 7.2.1 Bleopt `complete_menu_complete` (Empty/Non-empty)<sup><a id="bleopt-complete_menu_complete" href="#user-content-bleopt-complete_menu_complete">†</a></sup>
 
@@ -594,15 +596,16 @@ ble-face cmdinfo_cd_cdpath='fg=26,bg=155'
 
 In Bash 4.0 and later, auto completion is enabled to suggest a possible completion automatically.
 
-| Key combination                                                  | Widget                         | Description                                                       |
-|:----------------------------------------------------------------:|:-------------------------------|:------------------------------------------------------------------|
-| <kbd>C-g</kbd>                                                   | `auto_complete/cancel`         | Cancel auto completion                                            |
-| <kbd>S-RET</kbd>, <kbd>S-C-m</kbd>                               | `auto_complete/insert`         | Insert the current completion                                     |
-| <kbd>C-f</kbd>, <kbd>right</kbd>, <kbd>C-e</kbd>, <kbd>end</kbd> | `auto_complete/insert-on-end`  | Insert on the end of line or otherwise cancel and do the default  |
-| <kbd>M-f</kbd>, <kbd>M-right</kbd> (Emacs)                       | `auto_complete/insert-word`    | Insert the first word in completion                               |
-| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                                 | `auto_complete/accept-line`    | Insert the current completion and execute the command line        |
-| <kbd>\_\_defchar\_\_</kbd>                                       | `auto_complete/self-insert`    | Insert a character                                                |
-| <kbd>\_\_default\_\_</kbd>                                       | `auto_complete/cancel-default` | Cancel auto completion and do the default                         |
+| Key combination                                                  | Widget                            | Description                                                      |
+|:----------------------------------------------------------------:|:----------------------------------|:-----------------------------------------------------------------|
+| <kbd>C-g</kbd>                                                   | `auto_complete/cancel`            | Cancel auto completion                                           |
+| <kbd>S-RET</kbd>, <kbd>S-C-m</kbd>                               | `auto_complete/insert`            | Insert the current completion                                    |
+| <kbd>C-f</kbd>, <kbd>right</kbd>, <kbd>C-e</kbd>, <kbd>end</kbd> | `auto_complete/@end insert`       | Insert on the end of line or otherwise cancel and do the default |
+| <kbd>M-f</kbd>, <kbd>C-right</kbd>                               | `auto_complete/@end insert-cword` | Insert the first C word in completion                            |
+| <kbd>M-right</kbd>                                               | `auto_complete/@end insert-word`  | Insert the first word in completion                              |
+| <kbd>C-j</kbd>, <kbd>C-RET</kbd>                                 | `auto_complete/accept-line`       | Insert the current completion and execute the command line       |
+| <kbd>\_\_defchar\_\_</kbd>                                       | `auto_complete/self-insert`       | Insert a character                                               |
+| <kbd>\_\_default\_\_</kbd>                                       | `auto_complete/cancel-default`    | Cancel auto completion and do the default                        |
 
 ### 7.3.1 Bleopt `complete_auto_complete` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-complete_auto_complete" href="#user-content-bleopt-complete_auto_complete">†</a></sup>
 

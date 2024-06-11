@@ -41,7 +41,7 @@ Here are the list of the uses of external commands in `ble.sh` (last updated 202
 - (init) def.sh (blehook/.compatibility-ble-0.3/check): `cat`
 - (init) util.sh (ble/util/declare-print-definitions): `awk` for fixing buggy output of `declare -p` of various versions of Bash.
 - (init, perf) decode.sh (ble/decode/cmap/initialize): `awk`
-- (init, perf) decode.sh (ble/decode/bind/.generate-source-to-unbind-default): `awk`
+- (init, perf) decode.sh (ble/decode/readline/.generate-source-to-unbind-default): `awk`
 - (init, perf) decode.sh (ble/builtin/bind/read-user-settings): `sed`, `mv`, `awk`
 - (compat <= 4.3) util.sh (ble/util/msleep): `rm`, `mkfifo`, `sleep`, `sleepenh`, `usleep`, etc.
 - (compat <= 4.3, init) edit.sh: `tty` to obtain TTY name for PS1 `\l`

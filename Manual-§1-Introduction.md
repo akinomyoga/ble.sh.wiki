@@ -127,8 +127,7 @@ so common commands and control statements such as `if`, `while`, `function`, etc
 
 bleopt char_width_mode=east
 bleopt input_encoding=UTF-8
-bleopt edit_abell=1
-bleopt edit_vbell= vbell_default_message=' Wuff, -- Wuff!! ' vbell_duration=2000
+bleopt edit_bell=vbell vbell_{default_message=' BEL ',duration=3000,align=right}
 ```
 
 ### 1.2.1 Function `bleopt [name[=value|:=value]...]` ―Set bleopt variables―<sup><a id="fn-bleopt" href="#user-content-fn-bleopt">†</a></sup>

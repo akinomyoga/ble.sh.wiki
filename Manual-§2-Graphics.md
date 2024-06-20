@@ -940,38 +940,32 @@ When the value is empty, the interval `100` is used.
 
 ## 2.5 Settings related to notifications
 
-### 2.5.1 Bleopt `edit_abell` (Empty/Non-empty)<sup><a id="bleopt-edit_abell" href="#user-content-bleopt-edit_abell">†</a></sup>
+### 2.5.1 Bleopt `edit_bell` (Colon-separated list)<sup><a id="bleopt-edit_bell" href="#user-content-bleopt-edit_bell">†</a></sup>
 
-The options `edit_abell` and `edit_vbell` control the behavior of the widget `bell`.
-When `edit_abell` has a non-empty value, the audible bell is enabled,
-i.e., the control character <kbd>BEL</kbd> (0x07) is sent to standard error.
-Defaultly the audible bell is enabled.
-The audible bell can be disabled by the following example.
+The option `edit_bell` controls the behavior of the `bell` in the line editing
+by a colon-separated list of values. When `abell`, `vbell`, and `visual` are
+contained, the audible bells, the visible bells, and the visual bells are
+enabled.  The audible bell sends <kbd>BEL</kbd> (0x07) to the terminal.  The
+visible bell is the GNU-Screen style bell and shows the message on the terminal
+display.  The visual bell flashes the terminal screen by turning on
+<kbd>DECSCNM</kbd> in a short moment.
 
-```bash
-# default
-bleopt edit_abell=1
-
-# Example (disable audible bell)
-bleopt edit_abell=
-```
-
-### 2.5.2 Bleopt `edit_vbell` (Empty/Non-empty)<sup><a id="bleopt-edit_vbell" href="#user-content-bleopt-edit_vbell">†</a></sup>
-
-When this option has a non-empty value, the visual bell is enabled.
-Defaultly the visual bell is disabled.
+The old settings `edit_vbell` and `edit_abell` for ble-0.3 should be updated to
+use `edit_bell`.
 
 ```bash
 # default
-bleopt edit_vbell=
+bleopt edit_bell=abell # ble >= 0.4
+bleopt edit_abell=1    # ble < 0.3
+bleopt edit_vbell=     # ble < 0.3
 
-# Example (enable visual bell)
-bleopt edit_vbell=1
+# Example (disable audible bell and enable visible bell)
+bleopt edit_bell=vbell
 ```
 
-### 2.5.3 Bleopt `vbell_default_message`<sup><a id="bleopt-vbell_default_message" href="#user-content-bleopt-vbell_default_message">†</a></sup>
+### 2.5.2 Bleopt `vbell_default_message`<sup><a id="bleopt-vbell_default_message" href="#user-content-bleopt-vbell_default_message">†</a></sup>
 
-This option specifies the default message of the visual bell.
+This option specifies the default message of the visible bell.
 
 ```bash
 # default
@@ -981,9 +975,9 @@ bleopt vbell_default_message=' Wuff, -- Wuff!! '
 bleopt vbell_default_message=' BEL '
 ```
 
-### 2.5.4 Bleopt `vbell_duration` (Arithmetic)<sup><a id="bleopt-vbell_duration" href="#user-content-bleopt-vbell_duration">†</a></sup>
+### 2.5.3 Bleopt `vbell_duration` (Arithmetic)<sup><a id="bleopt-vbell_duration" href="#user-content-bleopt-vbell_duration">†</a></sup>
 
-This option specifies the time duration of showing the visual bell. The unit is millisecond.
+This option specifies the time duration of showing the visible bell. The unit is millisecond.
 
 ```bash
 # default
@@ -993,39 +987,44 @@ bleopt vbell_duration=2000
 bleopt vbell_duration=3000
 ```
 
-### 2.5.5 Bleopt `vbell_align` (v0.3)<sup><a id="bleopt-vbell_align" href="#user-content-bleopt-vbell_align">†</a></sup>
+### 2.5.4 Bleopt `vbell_align` (Colon-separated list) (v0.3)<sup><a id="bleopt-vbell_align" href="#user-content-bleopt-vbell_align">†</a></sup>
 
-This option controls the position of the visual bell. The value is one of `left`, `center` and `right`.
+This option controls the position of the visible bell with a colon-separated
+list of values.  The values `left`, `center`, and `right` control the
+horizontal position, where the default is `right`.  When the value `panel` (>=
+v0.4) is specified, the visible bell is shown below the command line within the
+line-editor interface as far as the line editor is active in the current
+context.
 
 ```bash
 # default
-bleopt vbell_duration=right
+bleopt vbell_align=right
 
 # Example
-bleopt vbell_duration=left
+bleopt vbell_align=left
 ```
 
-### 2.5.6 Face `vbell`<sup><a id="face-vbell" href="#user-content-face-vbell">†</a></sup>
+### 2.5.5 Face `vbell`<sup><a id="face-vbell" href="#user-content-face-vbell">†</a></sup>
 
-This face specifies the graphics setting for the visual bell.
+This face specifies the graphics setting for the visible bell.
 
 ```bash
 # default
 ble-face vbell=reverse
 ```
 
-### 2.5.7 Face `vbell_flash`<sup><a id="face-vbell_flash" href="#user-content-face-vbell_flash">†</a></sup>
+### 2.5.6 Face `vbell_flash`<sup><a id="face-vbell_flash" href="#user-content-face-vbell_flash">†</a></sup>
 
-This face specifies the initial graphics setting for the visual bell.
+This face specifies the initial graphics setting for the visible bell.
 
 ```bash
 # default
 ble-face vbell_flash='reverse,fg=green'
 ```
 
-### 2.5.8 Face `vbell_erase`<sup><a id="face-vbell_erase" href="#user-content-face-vbell_erase">†</a></sup>
+### 2.5.7 Face `vbell_erase`<sup><a id="face-vbell_erase" href="#user-content-face-vbell_erase">†</a></sup>
 
-This face specifies the graphics setting to erase the visual bell.
+This face specifies the graphics setting to erase the visible bell.
 
 ```bash
 # default

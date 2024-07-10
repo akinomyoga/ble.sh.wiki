@@ -6,7 +6,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
 # 2. Graphics settings
 
@@ -138,7 +139,7 @@ ble-face [-u | --color[=WHEN]]... [FACEPAT...]
 ```
 
 This command prints the current state of the specified faces.
-When no faces are specified, the state of all the faces are printed.
+When no faces are specified, the state of all the currently-defined faces are printed.
 When `-u` option is specified, only the faces that have different values from the default are shown.
 The `--color[=WHEN]` option can be used to control the highlighting of output.
 When `--color` or `--color=always` is used, the output is always highlighted.
@@ -158,7 +159,7 @@ When no faces are specified, all the faces will be reset.
 ## 2.3 Basic faces
 
 In this section, basic faces are explained.
-There are also other faces defined by modules, which are not listed here.
+Other faces are defined by modules, which are described in the corresponding sections.
 
 ### 2.3.1 Face `region`<sup><a id="face-region" href="#user-content-face-region">†</a></sup>
 
@@ -711,7 +712,7 @@ bleopt tab_width=
 This option sets the displayed width of tabs on the screen.
 When the empty value is specified, the default value from terminfo `tput it` is used.
 
-### 2.4.2 Bleopt `char_width_version` (Version) (v0.4)<sup><a id="bleopt-emoji_width" href="#user-content-bleopt-char_width_version">†</a></sup>
+### 2.4.2 Bleopt `char_width_version` (Version) (v0.4)<sup><a id="bleopt-char_width_version" href="#user-content-bleopt-char_width_version">†</a></sup>
 
 ```bash
 # default
@@ -1040,4 +1041,5 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

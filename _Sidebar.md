@@ -20,6 +20,8 @@ Appendix
 1. [[Installation|Manual-A1-Installation]]
 2. [[Terminal Settings|Manual-A2-Terminal-Settings]]
 
+[[Index|Manual-Index]] / [[索引|説明書-索引]]
+
 ### Devel / 開発資料
 
 - [[Design widgets|Devel-§-Design-Widgets]] / [[編集関数の作成|編集関数の作成]]

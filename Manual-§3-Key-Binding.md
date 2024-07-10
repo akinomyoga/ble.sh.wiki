@@ -6,7 +6,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
 # 3. Key Binding
 
@@ -409,7 +410,7 @@ This makes the character sequence `KSPECS` be decoded to a key `KSPEC`.
 ble-bind -k 'ESC O A' up
 ```
 
-### 3.4.9 Set the cursor state for the keymap<sup><a id="sec-esc-reception" href="#user-content-sec-bind-cursor">†</a></sup>
+### 3.4.9 Set the cursor state for the keymap<sup><a id="sec-bind-cursor" href="#user-content-sec-bind-cursor">†</a></sup>
 
 This provides the configuration of the cursor state (shape and blinking state) used when the keymap is active.
 
@@ -538,7 +539,7 @@ To configure in `~/.bashrc`, the builtin command `bind` can be used as follows. 
 bind 'set keyseq-timeout 1'
 ```
 
-### 3.5.3 Time out of the terminal multiplexer GNU Screen (`~/.screenrc`)
+### 3.5.3 Timeout of the terminal multiplexer GNU Screen (`~/.screenrc`)<sup><a id="sec-timeout-screen" href="#user-content-sec-timeout-screen">†</a></sup>
 
 When the terminal multiplexer GNU Screen (`screen`) is in use,
 the timeout of `screen` should also be configured properly.
@@ -558,7 +559,7 @@ so `ble.sh` receives <kbd>ESC</kbd> always accompanied by the next byte.
 If you want to distinguish "isolated <kbd>ESC</kbd>" from "modifier <kbd>ESC</kbd>",
 please avoid to use Screen's command `bindkey -t` for the key sequences starting from <kbd>ESC</kbd>.
 
-### 3.5.4 Timeout of the terminal multiplexer `tmux` (`~/.tmux.conf`)
+### 3.5.4 Timeout of the terminal multiplexer `tmux` (`~/.tmux.conf`)<sup><a id="sec-timeout-tmux" href="#user-content-sec-timeout-tmux">†</a></sup>
 
 When the terminal multiplexer `tmax` is in use,
 the timeout should be configured as well.
@@ -592,7 +593,7 @@ you want to input Meta modifier by pressing <kbd>ESC</kbd> by hand, the setting 
 If you want to distinguish the Meta modifier by the Meta key and directly input <kbd>ESC</kbd> or <kbd>C-[</kbd>,
 the setting `esc` or `auto` is useful.
 
-## 3.6 Settings for `modifyOtherKeys`
+## 3.6 Settings for `modifyOtherKeys`<sup><a id="sec-modifyOtherKeys" href="#user-content-sec-modifyOtherKeys">†</a></sup>
 
 `ble.sh` uses the terminal feature `modifyOtherKeys`
 to distinguish various key board inputs by users.
@@ -887,4 +888,5 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

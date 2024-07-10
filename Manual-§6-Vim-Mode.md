@@ -6,7 +6,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | **§6 Vim**
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
 # 6. Vim editing mode
 
@@ -820,7 +821,7 @@ bleopt keymap_vi_imap_undo=
 bleopt keymap_vi_imap_undo=more
 ```
 
-## 6.4 Module `lib/vim-surround`
+## 6.4 Module `lib/vim-surround`<sup><a id="module-vim-surround" href="#user-content-module-vim-surround">†</a></sup>
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -870,7 +871,7 @@ bleopt vim_surround_Q:=\"
 bleopt vim_surround_q:=\'
 ```
 
-## 6.5 Module `lib/vim-arpeggio`
+## 6.5 Module `lib/vim-arpeggio`<sup><a id="module-vim-arpeggio" href="#user-content-module-vim-arpeggio">†</a></sup>
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -911,7 +912,7 @@ ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 For example, when `jk` is specified for `KEYS`, it sets up the binding for the keys <kbd>j</kbd> and <kbd>k</kbd> pressed simultaneously.
 For another example, when `C-df` is specified for `KEYS`, it sets up the binding for the keys <kbd>C-d</kbd> and <kbd>C-f</kbd> pressed simultaneously.
 
-## 6.6 Module `lib/vim-airline` (v0.4)
+## 6.6 Module `lib/vim-airline` (v0.4)<sup><a id="module-vim-airline" href="#user-content-module-vim-airline">†</a></sup>
 
 [ Note: Please specify the following settings through the hook `keymap_vi_load`.
 See [the code example at the section beginning](#user-content-sec-vim-mode-settings). ]
@@ -1031,4 +1032,5 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | **§6 Vim**
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

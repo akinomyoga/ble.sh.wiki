@@ -6,7 +6,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
 # A2. Terminal Settings
 
@@ -485,4 +486,5 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

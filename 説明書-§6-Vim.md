@@ -6,7 +6,8 @@
 | [[§5 Emacs|説明書-§5-Emacs]]
 | **§6 Vim**
 | [[§7 補完|説明書-§7-補完]]
-| [[§8 他|説明書-§8-その他]]]
+| [[§8 他|説明書-§8-その他]]
+| [[索引|説明書-索引]]]
 
 # 6. Vim 編集モード
 
@@ -817,7 +818,7 @@ bleopt keymap_vi_imap_undo=
 bleopt keymap_vi_imap_undo=more
 ```
 
-## 6.4 モジュール `lib/vim-surround`
+## 6.4 モジュール `lib/vim-surround`<sup><a id="module-vim-surround" href="#user-content-module-vim-surround">†</a></sup>
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -867,7 +868,7 @@ bleopt vim_surround_Q:=\"
 bleopt vim_surround_q:=\'
 ```
 
-## 6.5 モジュール `lib/vim-arpeggio`
+## 6.5 モジュール `lib/vim-arpeggio`<sup><a id="module-vim-arpeggio" href="#user-content-module-vim-arpeggio">†</a></sup>
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -908,7 +909,7 @@ ble/lib/vim-arpeggio.sh/bind [-m KEYMAP] -[fxcs@] KEYS COMMAND
 例えば `KEYS` に `jk` を指定した場合は <kbd>j</kbd> と <kbd>k</kbd> の二つのキーを同時に押した時の束縛を設定します。
 また `KEYS` に `C-df` を指定した場合は <kbd>C-d</kbd> と <kbd>C-f</kbd> を同時に入力した時の束縛を設定します。
 
-## 6.6 モジュール `lib/vim-airline` (v0.4)
+## 6.6 モジュール `lib/vim-airline` (v0.4)<sup><a id="module-vim-airline" href="#user-content-module-vim-airline">†</a></sup>
 
 [ 注意: 以下の設定は `keymap_vi_load` フックを通して設定する必要があります。
 [この節の初めのコード例](#user-content-sec-vim-mode-settings) を御覧ください。 ]
@@ -1028,4 +1029,5 @@ ble-face -s vim_airline_warning fg=16,bg=166
 | [[§5 Emacs|説明書-§5-Emacs]]
 | **§6 Vim**
 | [[§7 補完|説明書-§7-補完]]
-| [[§8 他|説明書-§8-その他]]]
+| [[§8 他|説明書-§8-その他]]
+| [[索引|説明書-索引]]]

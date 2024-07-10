@@ -6,7 +6,8 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | **§7 Comp**
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
 # 7. Completion
 
@@ -69,7 +70,7 @@ ble-import core-complete -C 'my/set-up-completion'
 | <kbd>C-x g</kbd>                   | `complete context=glob:show_menu`      | Show list of the result of pathname expansion               |
 | <kbd>C-M-i</kbd>, <kbd>M-TAB</kbd> | `complete context=dynamic-history`     | Complete by words in history                                |
 
-### 7.1.1 Widget `complete`
+### 7.1.1 Widget `complete`<sup><a id="widget-complete" href="#user-content-widget-complete">†</a></sup>
 
 ```
 widget: complete $opts
@@ -129,7 +130,7 @@ When <kbd>C-x /</kbd>, <kbd>C-x ~</kbd>, <kbd>C-x $</kbd>, <kbd>C-x @</kbd>, <kb
 (or when the widget receives `enter_menu` as an additional argument to the context argument),
 the menu completion is started with the corresponding completions instead of inserting a common prefix.
 
-### 7.1.2 Widget `menu-complete`
+### 7.1.2 Widget `menu-complete` (v0.3)<sup><a id="widget-menu-complete" href="#user-content-widget-menu-complete">†</a></sup>
 
 ```
 widget: menu-complete $opts
@@ -805,4 +806,5 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | **§7 Comp**
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

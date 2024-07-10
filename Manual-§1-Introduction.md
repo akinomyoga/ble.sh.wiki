@@ -6,9 +6,10 @@ Manual [<span></span>**§1 Intro**
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]
 
-# 1. Introduction to `ble.sh`
+# 1. Introduction to `ble.sh`<sup><a id="sec-intro" href="#user-content-sec-intro">†</a></sup>
 
 ble.sh - Bash Line Editor (version 0.4)
 
@@ -97,7 +98,7 @@ make
 make INSDIR="$HOME/.local/share/blesh" install
 ```
 
-## 1.2 Set up `ble.sh` in `~/.bashrc`
+## 1.2 Set up `ble.sh` in `~/.bashrc`<sup><a id="sec-bashrc" href="#user-content-sec-bashrc">†</a></sup>
 
 This is an example of settings. Add the settings lines in `~/.bashrc`.
 
@@ -303,4 +304,5 @@ Manual [<span></span>**§1 Intro**
 | [[§5 Emacs|Manual-§5-Emacs-Mode]]
 | [[§6 Vim|Manual-§6-Vim-Mode]]
 | [[§7 Comp|Manual-§7-Completion]]
-| [[§8 Misc|Manual-§8-Miscellaneous]]]
+| [[§8 Misc|Manual-§8-Miscellaneous]]
+| [[Index|Manual-Index]]]

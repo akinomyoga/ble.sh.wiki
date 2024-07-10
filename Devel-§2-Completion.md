@@ -13,7 +13,7 @@ ble/complete/cand/yield ACTION CAND DATA
 - `CAND` specifies the generated candidate.
 - `DATA` specifies additional information on the candidate that will be used by the action.  The interpretation depends on the action.
 
-## 2.1.2 Bleopt `complete_menu_style`
+## 2.1.2 Bleopt `complete_menu_style`<sup><a id="bleopt-complete_menu_style" href="#user-content-bleopt-complete_menu_style">†</a></sup>
 
 When this option is changed inside the completion sources, this takes an effect only for the current completion.
 The meaning is the same as the global setting of [`complete_menu_style`](Manual-%C2%A77-Completion#user-content-bleopt-complete_menu_style).
@@ -31,7 +31,7 @@ bleopt complete_menu_style=desc
 This section describes the APIs that can be used inside the progcomp functions specified by `complete -F func COMMAND` or defined as `ble/cmdinfo/complete:COMMAND`.
 All the APIs for the completion sources can also be used by the progcomp functions since the progcomp functions are called inside `source:argument`.
 
-## 2.2.1 Function `compopt`
+## 2.2.1 Function `compopt`<sup><a id="fn-compopt" href="#user-content-fn-compopt">†</a></sup>
 
 Inside the progcomp functions, the builtin command `compopt` is replaced with a function by `ble.sh`.
 Here the options supported by the function `compopt` are explained.

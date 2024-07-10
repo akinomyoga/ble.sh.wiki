@@ -160,6 +160,8 @@ function sub:update-heading-link {
         close(fn_header);
       }
 
+      { sub(/\.md#/, "#"); }
+
       /(Manual|説明書)-/ && match($0, /^- \[`(bleopt|face|fn|rlvar|shvar|shopt|widget|backslash)-/, m) {
         if (/説明書/) {
           lang = "ja";

@@ -31,7 +31,7 @@ blehook/eval-after-load complete blerc/define-sabbrev-branch
 # blerc
 
 function blerc/define-sabbrev-commit {
-  ble/color/defface blerc_git_commit_id fg=navy
+  ble/color/defface blerc_git_commit_id fg=63
   ble/complete/action#inherit-from blerc_git_commit_id word
   function ble/complete/action:blerc_git_commit_id/init-menu-item {
     local ret

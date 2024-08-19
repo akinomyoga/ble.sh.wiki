@@ -266,7 +266,7 @@ The face for the arithmetic expressions.
 
 ```bash
 # default
-ble-face syntax_expr='fg=26'
+ble-face syntax_expr='fg=33'
 ```
 
 ### 2.3.13 Face `syntax_error`<sup><a id="face-syntax_error" href="#user-content-face-syntax_error">†</a></sup>
@@ -302,7 +302,7 @@ The face for the parameter expansions.
 
 ```bash
 # default
-ble-face syntax_param_expansion='fg=purple'
+ble-face syntax_param_expansion='fg=133'
 ```
 
 ### 2.3.17 Face `syntax_history_expansion`<sup><a id="face-syntax_history_expansion" href="#user-content-face-syntax_history_expansion">†</a></sup>
@@ -320,7 +320,7 @@ The face for the function names in the function definition.
 
 ```bash
 # default
-ble-face syntax_function_name='fg=92,bold'
+ble-face syntax_function_name='fg=99,bold'
 ```
 
 ### 2.3.19 Face `syntax_comment`<sup><a id="face-syntax_comment" href="#user-content-face-syntax_comment">†</a></sup>
@@ -356,7 +356,7 @@ The face for the tilde expansions.
 
 ```bash
 # default
-ble-face syntax_tilde='fg=navy,bold'
+ble-face syntax_tilde='fg=63,bold'
 ```
 
 ### 2.3.23 Face `syntax_document` (v0.2)<sup><a id="face-syntax_document" href="#user-content-face-syntax_document">†</a></sup>
@@ -365,7 +365,7 @@ The face for the contents of the here documents.
 
 ```bash
 # default
-ble-face syntax_document='fg=94'
+ble-face syntax_document='fg=100'
 ```
 
 ### 2.3.24 Face `syntax_document_begin` (v0.2)<sup><a id="face-syntax_document_begin" href="#user-content-face-syntax_document_begin">†</a></sup>
@@ -374,7 +374,7 @@ The face for the ending words of the here documents.
 
 ```bash
 # default
-ble-face syntax_document_begin='fg=94,bold'
+ble-face syntax_document_begin='fg=100,bold'
 ```
 
 ### 2.3.25 Face `command_builtin_dot`<sup><a id="face-command_builtin_dot" href="#user-content-face-command_builtin_dot">†</a></sup>
@@ -410,7 +410,7 @@ The face for the function names in command highlighting.
 
 ```bash
 # default
-ble-face command_function='fg=92'
+ble-face command_function='fg=99'
 ```
 
 ### 2.3.29 Face `command_file`<sup><a id="face-command_file" href="#user-content-face-command_file">†</a></sup>
@@ -446,7 +446,7 @@ The face for the directory names in command highlighting.
 
 ```bash
 # default
-ble-face command_directory='fg=26,underline'
+ble-face command_directory='fg=33,underline'
 ```
 
 ### 2.3.33 Face `command_suffix` (v0.4)<sup><a id="face-command_suffix" href="#user-content-face-command_suffix">†</a></sup>
@@ -491,7 +491,7 @@ The face for the directory names in filename highlighting.
 
 ```bash
 # default
-ble-face filename_directory='underline,fg=26'
+ble-face filename_directory='underline,fg=33'
 ```
 
 ### 2.3.38 Face `filename_directory_sticky` (v0.3)<sup><a id="face-filename_directory_sticky" href="#user-content-face-filename_directory_sticky">†</a></sup>
@@ -626,7 +626,7 @@ The face for the unset variable names in variable name highlighting.
 
 ```bash
 # default
-ble-face varname_unset='fg=124'
+ble-face varname_unset='fg=166'
 ```
 
 ### 2.3.53 Face `varname_export` (v0.4)<sup><a id="face-varname_export" href="#user-content-face-varname_export">†</a></sup>
@@ -697,7 +697,7 @@ The face for the variables names in arithmetic expressions whose contents are ar
 
 ```bash
 # default
-ble-face varname_expr='fg=92,bold'
+ble-face varname_expr='fg=99,bold'
 ```
 
 ## 2.4 Settings related to layout and rendering

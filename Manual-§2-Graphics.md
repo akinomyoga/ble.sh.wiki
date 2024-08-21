@@ -939,6 +939,17 @@ This setting controls the interval of the user-input checking for the user-input
 The value specifies the interval in milliseconds.
 When the value is empty, the interval `100` is used.
 
+### 2.4.17 Bleopt `color_scheme` (Enumerate) (v0.4)<sup><a id="bleopt-color_scheme" href="#user-content-bleopt-color_scheme">†</a></sup>
+
+```bash
+# default
+bleopt color_scheme=default
+```
+
+If this option is set to a non-empty value, it specifies a preset graphic
+styles for basic faces.  The supported schemes are found in the subdirectory
+[`contrib/scheme`](https://github.com/akinomyoga/blesh-contrib/tree/master/scheme).
+
 ## 2.5 Settings related to notifications
 
 ### 2.5.1 Bleopt `edit_bell` (Colon-separated list)<sup><a id="bleopt-edit_bell" href="#user-content-bleopt-edit_bell">†</a></sup>

@@ -939,7 +939,18 @@ This setting controls the interval of the user-input checking for the user-input
 The value specifies the interval in milliseconds.
 When the value is empty, the interval `100` is used.
 
-### 2.4.17 Bleopt `color_scheme` (Enumerate) (v0.4)<sup><a id="bleopt-color_scheme" href="#user-content-bleopt-color_scheme">†</a></sup>
+### 2.4.17 Bleopt `highlight_eval_word_limit` (Arithmetic/Empty) (v0.4)<sup><a id="bleopt-highlight_eval_word_limit" href="#user-content-bleopt-highlight_eval_word_limit">†</a></sup>
+
+```bash
+# default
+bleopt highlight_eval_word_limit=200
+```
+
+This setting limits the number of expanded words to process in highlighting a
+single grammatical word.  When this setting is set to an empty string, the
+number of expanded words to process is unlimited.
+
+### 2.4.18 Bleopt `color_scheme` (Enumerate) (v0.4)<sup><a id="bleopt-color_scheme" href="#user-content-bleopt-color_scheme">†</a></sup>
 
 ```bash
 # default

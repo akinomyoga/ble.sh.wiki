@@ -117,7 +117,7 @@ The prefix `TYPE`, which is available in ble-0.4 or later, can be used to select
 ```bash
 # Example
 
-ble-face region='bg=60,fg=white'
+ble-face region='bg=60,fg=231'
 ```
 #### 2.2.1.2 Define new faces (v0.4)
 
@@ -167,7 +167,7 @@ The face for the selection.
 
 ```bash
 # default
-ble-face region='bg=60,fg=white'
+ble-face region='bg=60,fg=231'
 ```
 
 ### 2.3.2 Face `region_target` (v0.2)<sup><a id="face-region_target" href="#user-content-face-region_target">†</a></sup>
@@ -185,7 +185,7 @@ The face for the matched range of searches.
 
 ```bash
 # default
-ble-face region_match='bg=55,fg=white'
+ble-face region_match='bg=55,fg=231'
 ```
 
 ### 2.3.4 Face `region_insert` (v0.4)<sup><a id="face-region_insert" href="#user-content-face-region_insert">†</a></sup>
@@ -194,7 +194,7 @@ The face for the temporarily inserted texts for dabbrev and menu-completion.
 
 ```bash
 # default
-ble-face region_insert='fg=12,bg=252'
+ble-face region_insert='fg=27,bg=254'
 ```
 
 ### 2.3.5 Face `disabled`<sup><a id="face-disabled" href="#user-content-face-disabled">†</a></sup>
@@ -455,7 +455,7 @@ The face for the filenames matching suffix sabbrevs in command highlighting.
 
 ```bash
 # default
-ble-face command_suffix='fg=white,bg=green'
+ble-face command_suffix='fg=231,bg=28'
 ```
 
 ### 2.3.34 Face `command_suffix_new` (v0.4)<sup><a id="face-command_suffix_new" href="#user-content-face-command_suffix_new">†</a></sup>
@@ -464,7 +464,7 @@ The face for the non-existent filenames matching suffix sabbrevs in command high
 
 ```bash
 # default
-ble-face command_suffix_new='fg=white,bg=green'
+ble-face command_suffix_new='fg=231,bg=124'
 ```
 
 ### 2.3.35 Face `argument_option` (v0.4)<sup><a id="face-argument_option" href="#user-content-face-argument_option">†</a></sup>
@@ -500,7 +500,7 @@ The face for the directory with sticky bits in filename highlighting.
 
 ```bash
 # default
-ble-face filename_directory_sticky='underline,fg=white,bg=26'
+ble-face filename_directory_sticky='underline,fg=231,bg=26'
 ```
 
 ### 2.3.39 Face `filename_link`<sup><a id="face-filename_link" href="#user-content-face-filename_link">†</a></sup>
@@ -518,7 +518,7 @@ The face for the dangling symbolic links in filename highlighting.
 
 ```bash
 # default
-ble-face filename_orphan='underline,fg=teal,bg=224'
+ble-face filename_orphan='underline,fg=16,bg=224'
 ```
 
 ### 2.3.41 Face `filename_setuid` (v0.3)<sup><a id="face-filename_setuid" href="#user-content-face-filename_setuid">†</a></sup>
@@ -581,7 +581,7 @@ The face for the character devices in filename highlighting.
 
 ```bash
 # default
-ble-face filename_character='underline,fg=white,bg=black'
+ble-face filename_character='underline,fg=231,bg=black'
 ```
 
 ### 2.3.48 Face `filename_block` (v0.2)<sup><a id="face-filename_block" href="#user-content-face-filename_block">†</a></sup>
@@ -626,7 +626,7 @@ The face for the unset variable names in variable name highlighting.
 
 ```bash
 # default
-ble-face varname_unset='fg=166'
+ble-face varname_unset='fg=245'
 ```
 
 ### 2.3.53 Face `varname_export` (v0.4)<sup><a id="face-varname_export" href="#user-content-face-varname_export">†</a></sup>

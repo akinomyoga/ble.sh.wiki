@@ -241,7 +241,7 @@ bleopt complete_auto_delay=10
 ble-face auto_complete='fg=242,bg=235'
 
 # Example 2
-ble-face auto_complete='fg=white,bg=69'
+ble-face auto_complete='fg=231,bg=69'
 
 # Example 3
 ble-face auto_complete='fg=240,underline,italic'

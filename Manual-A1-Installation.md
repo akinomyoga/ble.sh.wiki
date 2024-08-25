@@ -109,7 +109,7 @@ You can use it to configure ble.sh in your `~/.bashrc`.
 # ~/.bashrc
 source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 ...
-[[ ${BLE_VERSION-} ]] && ble-attach
+[[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
 
 #### Install with [home-manager](https://github.com/nix-community/home-manager)

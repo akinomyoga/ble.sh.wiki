@@ -112,7 +112,7 @@ This is an example of settings. Add the settings lines in `~/.bashrc`.
 # Normal settings can be placed in between.
 
 # Write the following line at the bottom of .bashrc
-[[ ${BLE_VERSION-} ]] && ble-attach
+[[ ! ${BLE_VERSION-} ]] || ble-attach
 
 # Note: In ble-0.2 or before, use the following instead:
 #((_ble_bash)) && ble-attach

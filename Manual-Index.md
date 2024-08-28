@@ -268,6 +268,7 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 - [`ble-face varname_export`](Manual-§2-Graphics#user-content-face-varname_export)
 - [`ble-face varname_expr`](Manual-§2-Graphics#user-content-face-varname_expr)
 - [`ble-face varname_hash`](Manual-§2-Graphics#user-content-face-varname_hash)
+- [`ble-face varname_new`](Manual-§2-Graphics#user-content-face-varname_new)
 - [`ble-face varname_number`](Manual-§2-Graphics#user-content-face-varname_number)
 - [`ble-face varname_readonly`](Manual-§2-Graphics#user-content-face-varname_readonly)
 - [`ble-face varname_transform`](Manual-§2-Graphics#user-content-face-varname_transform)

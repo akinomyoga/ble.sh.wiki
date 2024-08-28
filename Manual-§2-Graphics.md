@@ -693,11 +693,20 @@ ble-face varname_empty='fg=31'
 
 ### 2.3.60 Face `varname_expr` (v0.4)<sup><a id="face-varname_expr" href="#user-content-face-varname_expr">†</a></sup>
 
-The face for the variables names in arithmetic expressions whose contents are arithmetic expressions.
+The face for the variable names in arithmetic expressions whose contents are arithmetic expressions.
 
 ```bash
 # default
 ble-face varname_expr='fg=99,bold'
+```
+
+### 2.3.60 Face `varname_new` (v0.4)<sup><a id="face-varname_new" href="#user-content-face-varname_new">†</a></sup>
+
+The face for the unset variable name on the left-hand side of an assignment.
+
+```bash
+# default
+ble-face varname_new='fg=34'
 ```
 
 ## 2.4 Settings related to layout and rendering

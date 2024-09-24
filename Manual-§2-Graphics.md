@@ -700,7 +700,7 @@ The face for the variable names in arithmetic expressions whose contents are ari
 ble-face varname_expr='fg=99,bold'
 ```
 
-### 2.3.60 Face `varname_new` (v0.4)<sup><a id="face-varname_new" href="#user-content-face-varname_new">†</a></sup>
+### 2.3.61 Face `varname_new` (v0.4)<sup><a id="face-varname_new" href="#user-content-face-varname_new">†</a></sup>
 
 The face for the unset variable name on the left-hand side of an assignment.
 

@@ -237,7 +237,7 @@ OPTS is a colon-separated list of
 
 ACTION
 
-  goto, load
+  goto, load, load-line, load-command, insert, insert-line
 
 POINT
 
@@ -276,6 +276,10 @@ The history entries that contain the target string may be searched using OPTS `s
 - `action=ACTION` ... Specify the type of action taken when the search string is matched to a history entry. ACTION is one of the following values:
   - `goto` (default) ... Go to the history entry.
   - `load` ... Load the text of the history entry without moving the current history position. This is Bash's default behavior.
+  - `load-line` ... Replace the current line with the text content of the history entry
+  - `load-command` ... Replace the current command with the text content of the history entry
+  - `insert` ... Insert the text content of the history entry in the current position
+  - `insert-line` ... Insert the text content of the history entry as a new line in the current position
 - `point=POINT` ... Specify the cursor position after the action. POINT is one of the following values:
   - `begin` ... the beginning of the command line
   - `end` ... the end of the command line

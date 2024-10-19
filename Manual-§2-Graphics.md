@@ -853,13 +853,17 @@ bleopt filename_ls_colors=
 With this option, the filename highlighting can be configured with `LS_COLORS` format.
 
 ```bash
-# Example
+# Example - import settings from LS_COLORS
 bleopt filename_ls_colors="$LS_COLORS"
+
+# Example - set special colors for specific extensions
+bleopt filename_ls_colors='*.tar=91:*.gz=91:*.bz2=91:*.lzma=91:*.xz=91:*.zst=91'
 ```
 
 The value is a colon-separated list of specifiers of the form `key=value`.
 SGR parameters can be specified to *value*.
 The following table summarizes the supported *key*, and corresponding faces overwritten by this setting.
+When the value `target` is specified to the key `ln`, the graphic attributes of a symbolic link is determined by the target file.
 When `filename_ls_colors` contains these settings, the setting of the corresponding face is overridden and ignored.
 Only the pattern of the form `*.ext` is supported for filename patterns.
 If the filename matches with several patterns, such as `*.tar.gz` and `*.gz`, the longer specification is selected.
@@ -879,7 +883,8 @@ Unrecognized *key* is just ignored.
 | `pi`  | `filename_pipe`             |
 | `so`  | `filename_socket`           |
 | `bd`  | `filename_block`            |
-| `*.`*ext* | `filename_other` (files which have the extension *ext*) |
+| `*`*suffix* <br/> `*.`*ext* <br/> `.`*ext* (deprecate form)                                          | `filename_other` (files with the suffix *suffix* or the extension *ext*) |
+| `*.readline-colored-completion-prefix` <br/> `.readline-colored-completion-prefix` (deprecated form) | `menu_complete_match`                                                    |
 
 ### 2.4.11 Bleopt `highlight_syntax` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_syntax" href="#user-content-bleopt-highlight_syntax">†</a></sup>
 

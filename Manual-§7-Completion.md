@@ -584,7 +584,26 @@ ble-face menu_desc_quote=ref:syntax_quoted
 
 This face specifies the graphic style of quoted strings in the menu descriptions.
 
-### 7.2.14 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
+### 7.2.14 Face `menu_complete_match` (v0.4)<sup><a id="face-menu_complete_match" href="#user-content-face-menu_complete_match">†</a></sup>
+
+```bash
+# default
+ble-face menu_complete_match=bold
+```
+
+This face specifies the additional graphic style for the candidate parts
+matching the filtering text.
+
+### 7.2.15 Face `menu_complete_selected` (v0.4)<sup><a id="face-menu_complete_selected" href="#user-content-face-menu_complete_selected">†</a></sup>
+
+```bash
+# default
+ble-face menu_complete_selected=reverse
+```
+
+This face specifies the additional graphic style for the selected candidate.
+
+### 7.2.16 Face `cmdinfo_cd_cdpath` (v0.4)<sup><a id="face-cmdinfo_cd_cdpath" href="#user-content-face-cmdinfo_cd_cdpath">†</a></sup>
 
 The face for the menu items generated based on `CDPATH`.
 

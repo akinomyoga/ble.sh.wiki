@@ -56,4 +56,6 @@ renumber Manual-§6-Vim-Mode.md      6
 renumber Manual-§7-Completion.md    7
 renumber Manual-§8-Miscellaneous.md 8
 
+renumber Performance.md 1
+
 rm -f *.part

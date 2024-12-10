@@ -899,7 +899,7 @@ The value `none` means that the number of characters will not be checked.
 The value `discard` means that the characters cannot be inserted when the number of characters exceeds the capacity.
 The value `truncate` means that the command line is truncated from its end to fit into the capacity.
 The value `editor` means that the widget `edit-and-execute` will be invoked to open an editor to edit the command line contents.
-When the value `editor` is specified, it is recommended to adjust `history_limit_length` as well as `line_limit_length` so that `history_limit_length` is less than or equal to `line_limit_length`.
+When the value `editor` is specified, `bleopt history_limit_length` is recommended to be less than or equal to `bleopt line_limit_length`.
 Otherwise, the text editor may be unexpectedly executed in navigating through the history.
 
 ### 4.15.28 Bleopt `line_limit_length` (Arithmetic) (v0.4)<sup><a id="bleopt-line_limit_length" href="#user-content-bleopt-line_limit_length">†</a></sup>

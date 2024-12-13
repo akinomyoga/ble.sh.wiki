@@ -50,7 +50,7 @@ if [[ $- == *i* ]]; then # in interactive session
 fi
 ```
 
-# 2. Setting timeout for `ESC`
+# 2. Setting timeout for `ESC`<sup><a id="keyseq-timeout" href="#user-content-keyseq-timeout">†</a></sup>
 
 The total timeout for <kbd>ESC</kbd> is the sum of all the timeouts on the route from your terminal to Bash. Each timeout can be configured as shown here:
 

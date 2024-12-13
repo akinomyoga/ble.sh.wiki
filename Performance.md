@@ -9,7 +9,7 @@ Related discussions are also found in [Issues - label:`performance`](https://git
 ## 1.1 Bash version: Use release version >= 4.0
 
 **Bash 3**: We recommend using `ble.sh` with Bash \>= 4.0 although `ble.sh`
-supports Bash \>= 3.0.  Bash < 3.0 lacks the feature necessary to run
+supports Bash \>= 3.0.  Bash < 4.0 lacks the feature necessary to run
 additional processing in background, so `ble.sh` blocks the user's inputs until
 it completes all the processing for every byte in the input stream.  For the
 same reason, `ble.sh` cannot provide the support for `auto-complete` and
@@ -29,7 +29,7 @@ instruction on [the homepage of Homebrew](https://brew.sh/).  After Homebrew is
 set up, you can **install the latest version of Bash** by the following
 command:
 
-```bash
+```console
 # brew install bash
 ```
 
@@ -40,14 +40,14 @@ terminals, you also need to ***change the login shell of your account** to
 `/opt/homebrew/bin/bash` is included in `/etc/shells`.  If it is not included,
 please add a newline `/opt/homebrew/bin/bash` in `/etc/shells`.
 
-```bash
+```console
 # edit /etc/shells     # <-- please replace "edit" with a text editor (such as vi, nano, etc)
 ```
 
 Then, run the following command to change the login shell of your account
 (which is typically recorded in `/etc/passwd`):
 
-```bash
+```console
 # chsh -s /opt/homebrew/bin/bash
 ```
 
@@ -63,7 +63,7 @@ After rebooting, you can confirm the Bash version of the current session by
 presing <kbd>C-x</kbd><kbd>C-v</kbd>.  Another way to check the Bash version is
 to use the following command:
 
-```bash
+```console
 $ "$BASH" --version
 
 
@@ -80,7 +80,7 @@ interactive shell, but it is not ensured actually.  Even if it is the case,
 when a different shell is started inside the terminal, the shell of the current
 session can be different from the login shell.
 
-$ "$SHELL" --version    # WRONG WAY TO CHECK THE CURRENT SHELL
+$ echo "$SHELL"     # WRONG WAY TO CHECK THE CURRENT SHELL
 ```
 
 **MSYS1 Bash**: Until recently, MSYS1 provided by the MinGW project was shipped
@@ -119,8 +119,8 @@ source /path/to/ble.sh --bash-debug-version=once
 source /path/to/ble.sh --bash-debug-version=ignore
 ```
 
-**4.2 \<= Bash \< 5.3**: If you also care the memory footprint, one should
-avoid the version range 4.2 \<= Bash \< 5.3, which has [a bug of storing
+**4.2 \<= Bash \< 5.3**: If you also care about the memory footprint, one
+should avoid the version range 4.2 \<= Bash \< 5.3, which has [a bug of storing
 duplicate data of shell
 functions](https://lists.gnu.org/archive/html/bug-bash/2024-06/msg00000.html).
 The bug is fixed in Bash \>= 5.3 (which has not yet been released as of
@@ -455,14 +455,14 @@ bleopt history_erasedups_limit=100
 
 ## 1.7 keyseq timeout
 
-For the delay of <kbd>ESC</kbd> in the vi/vim editing mode, please check [hello
-world](#aaaaa).
+For the delay of <kbd>ESC</kbd> in the vi/vim editing mode, please check [Vi
+(Vim) editing mode](Vi-(Vim)-editing-mode#user-content-keyseq-timeout).
 
 ## 1.8 DEBUG trap
 
-Other Bash configuration might set the DEBUG trap, which makes the entire shell
-execution slow.  Although `ble.sh` temporarily removes the user's `DEBUG` trap
-for its internal processing, it may still impact the performance when
+Other Bash configurations might set the DEBUG trap, which makes the entire
+shell execution slow.  Although `ble.sh` temporarily removes the user's `DEBUG`
+trap for its internal processing, it may still impact the performance when
 `ble.sh`'s utility is called outside [the `ble.sh` internal
 state](Internals#user-content-internal-and-external).
 

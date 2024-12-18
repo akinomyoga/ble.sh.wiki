@@ -30,7 +30,13 @@ $ ble summary
 ```
 
 The same information can also be obtained by pressing
-<kbd>Ctrl-x</kbd><kbd>Ctrl-v</kbd> in the ble.sh session.
+<kbd>Ctrl-x</kbd><kbd>Ctrl-v</kbd> in the ble.sh session.  If you use an older
+version of `ble.sh`, `ble summary` may not be available.  In that case, you can
+instead use the following command:
+
+```bash
+$ ble/widget/display-shell-version
+```
 
 If you cannot copy and paste the result of the above command because the
 terminal does not allow it, please at least manually copy the Bash version (on

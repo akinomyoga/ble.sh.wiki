@@ -534,7 +534,7 @@ When the evaluated value is empty, the status line is disabled.
 
 See also the following settings, `bleopt prompt_status_align` and `ble-face promtp_status_line`, to control the text alignment and the background face of the status line.
 
-### 4.14.10 Bleopt `prompt_status_align` (Enumerable) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
+### 4.14.10 Bleopt `prompt_status_align` (Enumerate) (v0.4)<sup><a id="bleopt-prompt_status_align" href="#user-content-bleopt-prompt_status_align">†</a></sup>
 
 ```bash
 # default
@@ -593,7 +593,7 @@ the layout information is used only when it is up to date.
 Otherwise, when the layout information is out of date,
 it is updated to be used for the operations.
 
-### 4.15.4 Bleopt `edit_line_type` (Enumerable) (v0.4)<sup><a id="bleopt-edit_line_type" href="#user-content-bleopt-edit_line_type">†</a></sup>
+### 4.15.4 Bleopt `edit_line_type` (Enumerate) (v0.4)<sup><a id="bleopt-edit_line_type" href="#user-content-bleopt-edit_line_type">†</a></sup>
 
 ```bash
 # default
@@ -673,18 +673,49 @@ If the value is `end`, the cursor is moved to the end of the dirty section.
 If the value is `beg`, the cursor is moved to the beginning of the dirty section.
 Otherwise, the cursor position is restored to the original position when the state is recorded.
 
-### 4.15.10 Bleopt `history_preserve_point` (Empty/Non-empty)<sup><a id="bleopt-history_preserve_point" href="#user-content-bleopt-history_preserve_point">†</a></sup>
+### 4.15.10 Bleopt `history_default_point` (Enumerate)<sup><a id="bleopt-history_default_point" href="#user-content-bleopt-history_default_point">†</a></sup><sup><a id="bleopt-history_preserve_point" href="#user-content-bleopt-history_preserve_point">†</a></sup>
 
 ```bash
 # default
-bleopt history_preserve_point=
+bleopt history_default_point=end # ble >= 0.4
+
+bleopt history_preserve_point= # ble <= 0.3 (obsolete)
 ```
 
-This option specifies the cursor position after the move between the history entries.
-If a non-empty value is specified, `ble.sh` tries to preserve the position.
-When the string after the move is shorter than the original position, the cursor position is moved to the end of text.
-If the value is empty, the cursor position is moved to the end of text when it moved to the older history entry,
-or the beginning of text when it moved to the recent history entry.
+This option specifies the cursor position after movement between the history
+entries.  The cursor position after moving to another history entry is
+summarized below:
+
+| Value                         | After moving to an older entry                      | After moving to a newer entry                        |
+|-------------------------------|-----------------------------------------------------|------------------------------------------------------|
+| `preserve`                    | the same position as before moving                  | the same position as before moving                   |
+| `begin`                       | the beginning of the text                           | the beginning of the text                            |
+| `end` (default)               | the end of the text                                 | the end of the text                                  |
+| `near`                        | the end of the text                                 | the beginning of the text                            |
+| `far`                         | the beginning of the text                           | the end of the text                                  |
+| `end-of-line`                 | the end of the last line                            | the end of the first line                            |
+| `end-of-logical-line`         | the end of the last logical line                    | the end of the first logical line                    |
+| `end-of-graphical-line`       | the end of the last graphical line                  | the end of the first graphical line                  |
+| `beginning-of-line`           | the beginning of the last line                      | the beginning of the first line                      |
+| `beginning-of-logical-line`   | the beginning of the last logical line              | the beginning of the first logical line              |
+| `beginning-of-graphical-line` | the beginning of the last graphical line            | the beginning of the first graphical line            |
+| `preserve-column`             | the same column position in the last line           | the same column position in the first line           |
+| `preserve-logical-column`     | the same column position in the last logical line   | the same column position in the first logical line   |
+| `preserve-graphical-column`   | the same column position in the last graphical line | the same column position in the first graphical line |
+
+When `preserve` is specified, `ble.sh` tries to preserve the position.  When
+the string after the move is shorter than the original position, the cursor
+position is moved to the end of text.  `logical-line` determines the line based
+on the newline character included in the text.  `graphical-line` determines the
+line based on the text layout in the terminal display.  When `line` without
+prefix is used, a logical or graphical line is used based on `bleopt
+edit_line_type`.  The default is `end-of-line`.
+
+> [!NOTE]
+> This setting defines the default behavior, but the actual behavior may depend
+> on the widget.  For example, when the history movement is caused as a part of
+> linewise movement, the actual cursor position after the history movement can
+> be performed linewise.
 
 ### 4.15.11 Bleopt `term_cursor_external` (Arithmetic) (v0.2)<sup><a id="bleopt-term_cursor_external" href="#user-content-bleopt-term_cursor_external">†</a></sup>
 
@@ -863,7 +894,7 @@ bleopt history_share=
 When this option has a non-empty value,
 the history is synchronized to `$HISTFILE` every time a command is executed.
 
-### 4.15.25 Bleopt `info_display` (Enumerable) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
+### 4.15.25 Bleopt `info_display` (Enumerate) (v0.4)<sup><a id="bleopt-info_display" href="#user-content-bleopt-info_display">†</a></sup>
 
 ```bash
 # default
@@ -887,7 +918,7 @@ If this option is evaluated to `0`, the widget inserts a newline when there is u
 If this option is evaluated to a positive integer *n*,
 the widget inserts a newline when there is *n* or more user inputs.
 
-### 4.15.27 Bleopt `line_limit_type` (Enumerable) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
+### 4.15.27 Bleopt `line_limit_type` (Enumerate) (v0.4)<sup><a id="bleopt-line_limit_type" href="#user-content-bleopt-line_limit_type">†</a></sup>
 
 ```bash
 # default

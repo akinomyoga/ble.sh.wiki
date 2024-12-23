@@ -661,17 +661,21 @@ the contents of the selection is deleted before characters are inserted.
 If this option is empty,
 the selection is cleared before characters are inserted.
 
-### 4.15.9 Bleopt `undo_point` (v0.2)<sup><a id="bleopt-undo_point" href="#user-content-bleopt-undo_point">†</a></sup>
+### 4.15.9 Bleopt `undo_point` (Enumerate) (v0.2)<sup><a id="bleopt-undo_point" href="#user-content-bleopt-undo_point">†</a></sup>
 
 ```bash
 # default
-bleopt undo_point=end
+bleopt undo_point=auto # ble >= 0.4
+bleopt undo_point=end  # ble <= 0.3
 ```
 
-This option specifies the cursor position after `undo`.
-If the value is `end`, the cursor is moved to the end of the dirty section.
-If the value is `beg`, the cursor is moved to the beginning of the dirty section.
-Otherwise, the cursor position is restored to the original position when the state is recorded.
+This option specifies the cursor position after `undo`.  When `beg` and `end`
+are specified, the cursor will be moved to the beginning and the end,
+respectively, of the dirty section.  When `first` and `last` are specified, the
+cursor position will be the first and last positions, respectively, for which
+the resulting line content is recorded.  When `near` is specified, it behaves
+like `last` for undo and `first` for redo.  Otherwise, it behaves like `beg`
+for the vi command modes and `near` for the other modes.
 
 ### 4.15.10 Bleopt `history_default_point` (Enumerate)<sup><a id="bleopt-history_default_point" href="#user-content-bleopt-history_default_point">†</a></sup><sup><a id="bleopt-history_preserve_point" href="#user-content-bleopt-history_preserve_point">†</a></sup>
 

@@ -18,7 +18,7 @@ blehook/eval-after-load complete blerc/define-sabbrev-date
 
 function blerc/define-sabbrev-branch {
   function blerc/sabbrev-git-branch {
-    ble/util/assign-array COMPREPLY "git branch | sed 's/^\*\{0,1\}[[:space:]]*//'" 2>/dev/null
+    ble/util/assign-array COMPREPLY "git branch | sed 's/^\*\{0,1\}[[:blank:]]*//'" 2>/dev/null
   }
   ble-sabbrev -m '\branch'=blerc/sabbrev-git-branch
 }

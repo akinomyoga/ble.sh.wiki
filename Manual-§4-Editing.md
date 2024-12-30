@@ -706,6 +706,7 @@ summarized below:
 | `preserve-column`             | the same column position in the last line           | the same column position in the first line           |
 | `preserve-logical-column`     | the same column position in the last logical line   | the same column position in the first logical line   |
 | `preserve-graphical-column`   | the same column position in the last graphical line | the same column position in the first graphical line |
+| `auto`                        | the same as `end`                                   | the same as `end`                                    |
 
 When `preserve` is specified, `ble.sh` tries to preserve the position.  When
 the string after the move is shorter than the original position, the cursor
@@ -719,7 +720,8 @@ edit_line_type`.  The default is `end-of-line`.
 > This setting defines the default behavior, but the actual behavior may depend
 > on the widget.  For example, when the history movement is caused as a part of
 > linewise movement, the actual cursor position after the history movement can
-> be performed linewise.
+> be performed linewise.  For another example, when the history movement is
+> performed by vi motion, the value `auto` is treated similarly to `near`.
 
 ### 4.15.11 Bleopt `term_cursor_external` (Arithmetic) (v0.2)<sup><a id="bleopt-term_cursor_external" href="#user-content-bleopt-term_cursor_external">†</a></sup>
 

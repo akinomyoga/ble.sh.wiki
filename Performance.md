@@ -529,7 +529,34 @@ format, you can adjust the option
 You can also check the option
 [`bleopt debug_profiler_tree_threshold`](https://github.com/akinomyoga/ble.sh/wiki/Manual-%C2%A78-Miscellaneous#user-content-bleopt-debug_profiler_tree_threshold).
 
-## 2.2 General hints for responsive shell implementation
+## 2.2 Initialization time
+
+If you want to get a hint on the initialization time, you can also enable the
+measurement of `ble.sh`'s loading time using a modified version of `ble.sh`.
+You can first rewrite the macro variable `measure_load_time` at the beginning
+of `ble.pp`:
+
+```diff
+diff --git a/ble.pp b/ble.pp
+index a8703e2b..82fb3362 100644
+--- a/ble.pp
++++ b/ble.pp
+@@ -1,7 +1,7 @@
+ #!/bin/bash
+ #%$> out/ble.sh
+ #%[release = 0]
+-#%[measure_load_time = 0]
++#%[measure_load_time = 1]
+ #%[debug_keylogger = 1]
+ #%[leakvar = ""]
+ #%#----------------------------------------------------------------------------
+```
+
+Then, you can rebuild `ble.sh` by running `make` (and install it if necessary).
+The initialiation times will be measured and printed when the modified `ble.sh`
+is loaded.
+
+## 2.3 General hints for responsive shell implementation
 
 If you want to add new features in Bash or modify existing parts of `ble.sh`,
 you will probably want to care about the performance because Bash is in general

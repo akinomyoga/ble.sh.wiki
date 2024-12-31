@@ -129,7 +129,7 @@ inside the `auto-complete` feature.  If the problem persists, the
 ### Errors in TAB completions
 
 Even when the external completion is used by `ble.sh`'s TAB completion,
-compatibility a problem may arise due to the difference between Readline and
+a compatibility problem may arise due to the difference between Readline and
 `ble.sh`.  Most of the problems are due to issues in the external completion
 settings, which does cause an undesirable result even in plain Bash but is
 broken more terribly when combined with `ble.sh`.  Some problems are to the

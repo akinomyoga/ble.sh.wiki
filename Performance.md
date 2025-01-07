@@ -224,6 +224,11 @@ security check for the processes started inside the terminal.
 > the terminal, so the user needs to be careful not to run random scripts and
 > programs obtained from the internet.
 
+> [!NOTE]
+>
+> You may add other terminals to the list, but it doesn't seem to be effective.
+> This workaround can only be used with Terminal.app.
+
 ### Filename highlighting
 
 Highlighting of the words based on the filenames can be turned off by the

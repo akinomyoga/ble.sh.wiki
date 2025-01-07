@@ -12,10 +12,10 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 # A2. Terminal Settings
 
 - [Ghostty](#ghostty)
-- [iTerm2](#iTerm2)
+- [iTerm2](#iterm2)
 - [kitty](#kitty)
 - [Konsole](#konsole)
-- [Terminal.app (macOS)](#Terminal-app)
+- [Terminal.app (macOS)](#terminalapp)
 - Terminal multiplexers: [Tmux](#tmux), [GNU Screen](#screen)
 - Integrated terminals: [Emacs Terminal (eterm)](#eterm), [VSCode Terminal](#visual-studio-code-terminal)
 
@@ -109,7 +109,7 @@ maptimeout 1
 
 The file-system security check introduced in macOS 10.15 (Sequoia) may cause a
 serious delay.  This could be worked around by turning off the security check
-inside the terminal. See the article [Performance](Performance#macOS-10-15).
+inside the terminal. See the article [Performance](Performance#macos--1015).
 
 ## tmux
 

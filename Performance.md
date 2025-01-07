@@ -60,7 +60,7 @@ your terminal.
 
 
 After rebooting, you can confirm the Bash version of the current session by
-presing <kbd>C-x</kbd><kbd>C-v</kbd>.  Another way to check the Bash version is
+pressing <kbd>C-x</kbd><kbd>C-v</kbd>.  Another way to check the Bash version is
 to use the following command:
 
 ```console
@@ -144,24 +144,24 @@ limitation on the computational power, so there is no simple solution.  If you
 want to use `ble.sh` with such systems, you will need to adjust various
 `ble.sh` settings to see if the situation is improved.  See the later sections.
 
-## 1.3 Slow filesystems
+## 1.3 Slow file systems
 
-Filesystems can also be slow.  For example, WSL2's `/mnt` contains bridges to
-the filesystems in the Windows subsystem, which internally seems to cause a
-roundtrip communication for every single syscall and thus extremely slow when a
+File systems can also be slow.  For example, WSL2's `/mnt` contains bridges to
+the file systems in the Windows subsystem, which internally seems to cause a
+round-trip communication for every single syscall and thus extremely slow when a
 directory contains many file entries.  This affects the executable file search
 since `PATH` contains the bridges in WSL2 by default
 ([GitHub\#96](https://github.com/akinomyoga/ble.sh/issues/96)).  A similar
-problem may happen with network-based filesystems such as NFS, FUSE-SSHFS,
+problem may happen with network-based file systems such as NFS, FUSE-SSHFS,
 SMBFS, CIFS, etc.
 
 For another example, macOS 10.15 (Sequoia) seems to have introduced the
 security check for every attempt of opening file, which may cause a serious
 delay in every part of `ble.sh`.
 
-The slow filesystems cause the performance problem when a TAB completion or
+The slow file systems cause the performance problem when a TAB completion or
 `auto-complete` is attempted or when the highlighting of filenames are
-attempted.  In this case, one can either remove the filesystems from the
+attempted.  In this case, one can either remove the file systems from the
 related search paths (such as `PATH` or the ones referenced in completion
 settings), or turn off the affected feature.
 
@@ -195,11 +195,11 @@ macOS started to check the file contents on every attempt to open an
 (executable) file by sending and receiving some information to an Apple server.
 Although the communication with the Apple server seems to be cached in the
 system, it still seems to perform the check for every new file.  The discussion
-also suggests that an attept to open an existing file after chaning the file
+also suggests that an attempt to open an existing file after changing the file
 contents would also cause the server access.
 
 `ble.sh` uses Bash 5.3's `${ funsub; }` or an equivalent feature in lower Bash
-version, but `${ funsub; }` involves a new temporary file for every evalaution.
+version, but `${ funsub; }` involves a new temporary file for every evaluation.
 This causes a serious delay in `ble.sh`.  According to the report, the shell
 startup may take up to 30 seconds with macOS's check enabled.  Even after the
 starting the session, `ble.sh` seems to be affected by the delay.
@@ -208,7 +208,7 @@ If you use Terminal.app, in the macOS system settings, you may turn off the
 security check for the processes started inside the terminal.
 
 1. [Open System Settings of macOS](https://support.apple.com/guide/mac-help/find-system-settings-mchl8d10839d/mac)
-2. Input "security" on the top left texbox to find "Privacy & Security".
+2. Input "security" on the top left text box to find "Privacy & Security".
 3. Go to the category "Developer Tool".  If the category is not found, you can
    enable it by running the following command in a terminal:
 
@@ -235,7 +235,7 @@ following setting:
 bleopt highlight_filename=
 ```
 
-Instead of completly turning off the highlighting of the words, one may set
+Instead of completely turning off the highlighting of the words, one may set
 timeouts and limits for the highlighting.  One can basically try to reduce the
 numbers:
 
@@ -350,7 +350,7 @@ $ type -p <cmd>
 Based on the file location, you may try to identify the package that provides
 the file and to improve the implementation in the upstream.
 
-#### Modify the completion setting dynamcially
+#### Modify the completion setting dynamically
 
 Another possibility is to adjust the behavior of the existing completion
 setting using `ble/function#advice`.
@@ -376,7 +376,7 @@ _comp_load <command_name2> && ble/function#advice around <cmd2>  blerc/disable-p
 where `<command_name1>`, `<command_name2>`, ... are the command names for which
 the programmable completion settings are provided, `<func1>`, `<cmd2>`,
 etc. are the function and command names that generate the completion
-candidates, which are identified abobe.  The original discussion is found in
+candidates, which are identified above.  The original discussion is found in
 [#522](https://github.com/akinomyoga/ble.sh/issues/522#issuecomment-2425293437).
 
 #### Possibility of a setup issue
@@ -400,7 +400,7 @@ bleopt complete_menu_filter=
 bleopt complete_auto_menu=     # This is default; auto-menu is off by default
 ```
 
-Instead of completly turning off `auto-complete` and `auto-menu`, one can
+Instead of completely turning off `auto-complete` and `auto-menu`, one can
 instead specify a delay of starting the processing with the following settings:
 
 ```bash
@@ -414,7 +414,7 @@ bleopt complete_auto_menu=500
 
 If a long command line is input, `ble.sh`'s response becomes slow.  `ble.sh` is
 implemented in a Bash script and cannot use a proper and efficient data
-strcuture.  The command line string is stored in a single scalar variable, and
+structure.  The command line string is stored in a single scalar variable, and
 related metadata are stored in a flat array.  This implementation limitation
 causes the bad scaling of the processing time for a long command line.
 `ble.sh` limits the command-line length by default, but the limits are set to a
@@ -594,8 +594,8 @@ index a8703e2b..82fb3362 100644
 ```
 
 Then, you can rebuild `ble.sh` by running `make` (and install it if necessary).
-The initialiation times will be measured and printed when the modified `ble.sh`
-is loaded.
+The initialization times will be measured and printed when the modified
+`ble.sh` is loaded.
 
 ## 2.3 General hints for responsive shell implementation
 
@@ -607,7 +607,7 @@ structures).  We here discuss things that needs a special care for Bash.
 
 The shell functions mentioned here may not be documented in the manual, but you
 can check `ble.sh`'s source code in that case.  We usually have code
-documantion to important utilities.  You can also check the actual
+documentation to important utilities.  You can also check the actual
 implementation to understand the detailed behavior.  The code documentation
 might be occasionally explained in Japanese, but even in that case, you can use
 machine translation to understand the usage.
@@ -625,7 +625,7 @@ substitutions [`$(cmd)` and `` `cmd` ``], process substitutions [`<(cmd)` and
 
 Calling external commands are also slow for the same reason.  To launch an
 external command, Bash first forks itself and also performs `exec`.  The `exec`
-syscall needs to load the binary image from the filesystem and perform all the
+syscall needs to load the binary image from the file system and perform all the
 process initialization, so `exec` is also a slow operation at the same order as
 `fork`.
 
@@ -641,7 +641,7 @@ ble/util/assign varname 'command'
 where `varname` is the variable name to store the result, and the command can
 be specified to `'command'`, which is internally executed by the `eval`
 builtin.  There are variants for arrays such as `ble/util/assign-words` and
-`ble/util/assign-array`.  The former splits `stdout` by whitespaces and store
+`ble/util/assign-array`.  The former splits `stdout` by white spaces and store
 the elements in an array.  The latter does the similar but splitting `stdout`
 using newlines.
 

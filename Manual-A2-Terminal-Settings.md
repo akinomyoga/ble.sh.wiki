@@ -107,7 +107,7 @@ maptimeout 1
 
 ### macOS security check
 
-The filesystem security check introduced in macOS 10.15 (Sequoia) may cause a
+The file-system security check introduced in macOS 10.15 (Sequoia) may cause a
 serious delay.  This could be worked around by turning off the security check
 inside the terminal. See the article [Performance](Performance#macOS-10-15).
 
@@ -172,7 +172,7 @@ set -g extended-keys on
 
 ### 1. Keyboard configurations
 
-There is a nice summary of the configruation for the integrated Terminal of VSCode on the following page:
+There is a nice summary of the configuration for the integrated Terminal of VSCode on the following page:
 
 - [Advanced Terminal Usage in Visual Studio Code](https://code.visualstudio.com/docs/terminal/advanced)
 
@@ -483,16 +483,16 @@ following is an example for Japanese keyboard on Windows.
 |                  |                       |                  | <kbd>C-S-\\</kbd>   | `"ctrl+shift+\\"`           | `"\u001b[124;6u"` |
 |                  |                       |                  | <kbd>C-S-]</kbd>    | `"ctrl+shift+oem_6"`        | `"\u001b[123;6u"` |
 |                  |                       |                  | <kbd>C-S-^</kbd>    | `"ctrl+shift+oem_7"`        | `"\u001b[126;6u"` |
-| <kbd>C-M-,</kbd> | `"ctrl+alt+,"`        | `"\u001b[44;7u"` | <kbd>C-M-S-,</kbd>  | `"ctrl+atl+shift+,"`        | `"\u001b[44;8u"`  |
-| <kbd>C-M--</kbd> | `"ctrl+alt+-"`        | `"\u001b[45;7u"` | <kbd>C-M-S--</kbd>  | `"ctrl+atl+shift+-"`        | `"\u001b[45;8u"`  |
-| <kbd>C-M-.</kbd> | `"ctrl+alt+."`        | `"\u001b[46;7u"` | <kbd>C-M-S-.</kbd>  | `"ctrl+atl+shift+."`        | `"\u001b[46;8u"`  |
-| <kbd>C-M-/</kbd> | `"ctrl+alt+/"`        | `"\u001b[47;7u"` | <kbd>C-M-S-/</kbd>  | `"ctrl+atl+shift+/"`        | `"\u001b[47;8u"`  |
-| <kbd>C-M-:</kbd> | `"ctrl+alt+oem_1"`    | `"\u001b[58;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+atl+shift+oem_1"`    | `"\u001b[58;8u"`  |
-| <kbd>C-M-;</kbd> | `"ctrl+alt+oem_plus"` | `"\u001b[59;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+atl+shift+oem_plus"` | `"\u001b[59;8u"`  |
-|                  |                       |                  | <kbd>C-M-S-[</kbd>  | `"ctrl+atl+shift+oem_4"`    | `"\u001b[123;8u"` |
-|                  |                       |                  | <kbd>C-M-S-\\</kbd> | `"ctrl+atl+shift+\\"`       | `"\u001b[124;8u"` |
-|                  |                       |                  | <kbd>C-M-S-]</kbd>  | `"ctrl+atl+shift+oem_6"`    | `"\u001b[123;8u"` |
-|                  |                       |                  | <kbd>C-M-S-^</kbd>  | `"ctrl+atl+shift+oem_7"`    | `"\u001b[126;8u"` |
+| <kbd>C-M-,</kbd> | `"ctrl+alt+,"`        | `"\u001b[44;7u"` | <kbd>C-M-S-,</kbd>  | `"ctrl+alt+shift+,"`        | `"\u001b[44;8u"`  |
+| <kbd>C-M--</kbd> | `"ctrl+alt+-"`        | `"\u001b[45;7u"` | <kbd>C-M-S--</kbd>  | `"ctrl+alt+shift+-"`        | `"\u001b[45;8u"`  |
+| <kbd>C-M-.</kbd> | `"ctrl+alt+."`        | `"\u001b[46;7u"` | <kbd>C-M-S-.</kbd>  | `"ctrl+alt+shift+."`        | `"\u001b[46;8u"`  |
+| <kbd>C-M-/</kbd> | `"ctrl+alt+/"`        | `"\u001b[47;7u"` | <kbd>C-M-S-/</kbd>  | `"ctrl+alt+shift+/"`        | `"\u001b[47;8u"`  |
+| <kbd>C-M-:</kbd> | `"ctrl+alt+oem_1"`    | `"\u001b[58;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+alt+shift+oem_1"`    | `"\u001b[58;8u"`  |
+| <kbd>C-M-;</kbd> | `"ctrl+alt+oem_plus"` | `"\u001b[59;7u"` | <kbd>C-M-S-:</kbd>  | `"ctrl+alt+shift+oem_plus"` | `"\u001b[59;8u"`  |
+|                  |                       |                  | <kbd>C-M-S-[</kbd>  | `"ctrl+alt+shift+oem_4"`    | `"\u001b[123;8u"` |
+|                  |                       |                  | <kbd>C-M-S-\\</kbd> | `"ctrl+alt+shift+\\"`       | `"\u001b[124;8u"` |
+|                  |                       |                  | <kbd>C-M-S-]</kbd>  | `"ctrl+alt+shift+oem_6"`    | `"\u001b[123;8u"` |
+|                  |                       |                  | <kbd>C-M-S-^</kbd>  | `"ctrl+alt+shift+oem_7"`    | `"\u001b[126;8u"` |
 
 ```js
 { "key": "ctrl+,",                  "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[44;5u"  }, "when": "terminalFocus" },

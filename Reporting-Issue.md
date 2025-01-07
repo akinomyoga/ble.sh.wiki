@@ -74,7 +74,7 @@ example terminal content.  Another reason is that it lacks some contexts if
 only the example contents are provided.
 
 For example, when `ble.sh` doesn't do what you expect and nothing happens, the
-example content will not show anything.  We cannot get information from ae
+example content will not show anything.  We cannot get information from a
 blank example.  It is important to explain what you expect as a result.
 
 For example, when users provide a video, users tend to think the video explains
@@ -92,9 +92,9 @@ provided by the project of each command or the
 can also write their own custom completion settings.  These completion settings
 are usually only tested within the Bash/Readline environment, but they may
 cause problems with `ble.sh` due to the difference in how the setting is
-called.  In this section, we summarize relavant discussions.
+called.  In this section, we summarize relevant discussions.
 
-### Errors triggererd by auto-complete<sup><a id="auto-complete" href="#user-content-auto-complete">†</a></sup>
+### Errors triggered by auto-complete<sup><a id="auto-complete" href="#user-content-auto-complete">†</a></sup>
 
 We recently receive many reports related to external completion settings.  The
 `auto-complete` feature of `ble.sh` attempts to generate candidate words for
@@ -168,14 +168,14 @@ current policy is to attempt to use the programmable completion settings by
 default, and if a user reports any problems, we patch each completion setting.
 *For this reason, the users' reports for incompatible programmable completions
 are important.*  However, most of the completion settings is actually
-compatible with `ble.sh`'s TAB compeltion and `auto-complete` fortunately, so
-the problem raarely happens.
+compatible with `ble.sh`'s TAB completion and `auto-complete` fortunately, so
+the problem rarely happens.
 
 **Broken completion settings**: Some completion settings are broken so that
 they output error messages to the terminal.  In Bash, the error message is
 printed only when the user presses <kbd>TAB</kbd> to attempt the completion.
 The error message is still annoying because it breaks the layout, but the shell
-is still usable because the user can press <kbd>C-l</kbd> to rerender the
+is still usable because the user can press <kbd>C-l</kbd> to re-render the
 command line.  However, such a completion is called in the background by
 `auto-complete`, it will continuously output error messages for every user
 input, which makes it almost impossible to use the shell.
@@ -190,7 +190,7 @@ because the error may cause actual problems instead of just outputting annoying
 messages.  Another reason is that some completion settings want to render TUI
 windows in the terminal through `stderr` and tries to get a response from the
 user.  If `stderr` is redirected to `/dev/null`, such a completion setting
-would wait for the user's action without any visible interface, and it appaers
+would wait for the user's action without any visible interface, and it appears
 to hang in the user's perspective.
 
 **Hanging completion settings**: Some completion settings hangs for a certain

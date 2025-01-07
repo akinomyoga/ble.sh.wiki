@@ -11,8 +11,11 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 # A2. Terminal Settings
 
-- [konsole](#konsole)
+- [Ghostty](#ghostty)
 - [iTerm2](#iTerm2)
+- [kitty](#kitty)
+- [Konsole](#konsole)
+- [Terminal.app (macOS)](#Terminal-app)
 - Terminal multiplexers: [Tmux](#tmux), [GNU Screen](#screen)
 - Integrated terminals: [Emacs Terminal (eterm)](#eterm), [VSCode Terminal](#visual-studio-code-terminal)
 
@@ -40,10 +43,46 @@ bracketed-paste mode fails to end and the application appears to block.  To
 avoid this situation, the terminal application needs to ignore the starting
 marker `\e[200~` inside `eterm`.
 
+## ghostty
+
+### Initialization
+
+Ghostty uses the same approach as kitty to inject its shell-integration
+settings, and `ble.sh` has a workaround for it.  You may check [kitty's
+corresponding section](#Initialization and ble-attach).
+
 ## iTerm2
 
 Information related to the key-sequence configuration is found in [\#33
 (comment)](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+
+## kitty
+
+kitty's shell integration interferes with other shell settings.
+
+### Cursor shape and shell integration
+
+kitty's shell integration tries to fix the cursor style to the blinking
+vertical bar.  When you configure the cursor style using `ble-bind -m keymap
+--cursor=NUM`, you will need to turn it off by setting the following line in
+your `~/.config/kitty/kitty.conf`.
+
+```
+shell_integration = no-cursor
+```
+
+### Initialization and ble-attach
+
+When kitty's shell integration is enabled, kitty changes the Bash startup file
+from `~/.bashrc` to a shell-integration file kitty provides.  The user's
+`~/.bashrc` is sourced from the shell-integration file. This means that, even
+if you put `ble-attach` at the bottom of your `~/.bashrc`, it would not be run
+at the end of the Bash startup file.  To avoid various issues caused by this
+setup, when `ble.sh` detects the kitty's shell integration, it cancels
+`ble-attach` and switches to the attaching strategy based on `PROMPT_ATTACH`.
+The users usually do not need to care about this, but it is good to be aware of
+this behavior in case there arises a problem with attaching to `ble.sh` on the
+startup.
 
 ## konsole
 
@@ -63,6 +102,14 @@ be configured by the option `maptimeout`.  The unit is millisecond.
 
 maptimeout 1
 ```
+
+## Terminal.app
+
+### macOS security check
+
+The filesystem security check introduced in macOS 10.15 (Sequoia) may cause a
+serious delay.  This could be worked around by turning off the security check
+inside the terminal. See the article [Performance](Performance#macOS-10-15).
 
 ## tmux
 
@@ -481,6 +528,12 @@ following is an example for Japanese keyboard on Windows.
 { "key": "ctrl+alt+shift+oem_6",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[123;8u" }, "when": "terminalFocus" },
 { "key": "ctrl+alt+shift+oem_7",    "command": "workbench.action.terminal.sendSequence", "args": { "text": "\u001b[126;8u" }, "when": "terminalFocus" },
 ```
+
+### 2. Initialization
+
+VSCode Terminal uses a similar approach as kitty to inject its
+shell-integration settings if enabled, and ble.sh has a workaround for it.  You
+may check [kitty's corresponding section](#Initialization and ble-attach).
 
 ----
 [ [[日本語|説明書-§2-描画]] | **English** ] ≫

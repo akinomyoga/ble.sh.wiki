@@ -155,6 +155,10 @@ since `PATH` contains the bridges in WSL2 by default
 problem may happen with network-based filesystems such as NFS, FUSE-SSHFS,
 SMBFS, CIFS, etc.
 
+For another example, macOS 10.15 (Sequoia) seems to have introduced the
+security check for every attempt of opening file, which may cause a serious
+delay in every part of `ble.sh`.
+
 The slow filesystems cause the performance problem when a TAB completion or
 `auto-complete` is attempted or when the highlighting of filenames are
 attempted.  In this case, one can either remove the filesystems from the
@@ -182,6 +186,43 @@ add the following lines to `/etc/wsl.conf`:
 [interop]
 appendWindowsPath = false
 ```
+
+### macOS >= 10.15
+
+According to [the report by @dlyongemallo and reference
+therein](https://github.com/akinomyoga/ble.sh/issues/58#issuecomment-2573342446),
+macOS started to check the file contents on every attempt to open an
+(executable) file by sending and receiving some information to an Apple server.
+Although the communication with the Apple server seems to be cached in the
+system, it still seems to perform the check for every new file.  The discussion
+also suggests that an attept to open an existing file after chaning the file
+contents would also cause the server access.
+
+`ble.sh` uses Bash 5.3's `${ funsub; }` or an equivalent feature in lower Bash
+version, but `${ funsub; }` involves a new temporary file for every evalaution.
+This causes a serious delay in `ble.sh`.  According to the report, the shell
+startup may take up to 30 seconds with macOS's check enabled.  Even after the
+starting the session, `ble.sh` seems to be affected by the delay.
+
+If you use Terminal.app, in the macOS system settings, you may turn off the
+security check for the processes started inside the terminal.
+
+1. [Open System Settings of macOS](https://support.apple.com/guide/mac-help/find-system-settings-mchl8d10839d/mac)
+2. Input "security" on the top left texbox to find "Privacy & Security".
+3. Go to the category "Developer Tool".  If the category is not found, you can
+   enable it by running the following command in a terminal:
+
+   ```bash
+   $ sudo spctl developer-mode enable-terminal
+   ```
+
+4. Press the button [+] and add "Terminal" to the list.
+
+> [!WARNING]
+>
+> This setting will turn off the security check of all the processes started in
+> the terminal, so the user needs to be careful not to run random scripts and
+> programs obtained from the internet.
 
 ### Filename highlighting
 

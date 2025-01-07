@@ -11,6 +11,59 @@ Manual [<span></span>[[§1 Intro|Manual-§1-Introduction]]
 
 # A2. Terminal Settings
 
+- [konsole](#konsole)
+- [iTerm2](#iTerm2)
+- Terminal multiplexers: [Tmux](#tmux), [GNU Screen](#screen)
+- Integrated terminals: [Emacs Terminal (eterm)](#eterm), [VSCode Terminal](#visual-studio-code-terminal)
+
+## eterm
+
+### Bugs
+
+`eterm` has a bug that `IL` inserts a newline character at the current cursor
+position instead of inserting an empty line in the current line. `eterm` has a
+bug that `DL` performs <kbd>C-k</kbd> instead of removing the current line,
+i.e., `DL` removes the characters in the line following the current position
+and connect to the next line.
+
+`eterm` had a bug in `RI`.  When the current position is at the last line, `RI`
+scrolls down the terminal content by one line.  When the current position is at
+the first line in the terminal display, `RI` does nothing. This seems to have
+been fixed as of GNU Emacs 28.2.
+
+`eterm` (GNU Emacs 28.2) has a bug in the bracketed-paste mode.  Emacs seems to
+enable the bracketed-paste mode of the outer terminal by default, but the
+terminal application inside `eterm` receives the starting marker `\e[200~` but
+does not receive the ending marker `\e[201~` regardless of the bracketed-paste
+mode of `eterm`.  This causes a problem in the terminal application where the
+bracketed-paste mode fails to end and the application appears to block.  To
+avoid this situation, the terminal application needs to ignore the starting
+marker `\e[200~` inside `eterm`.
+
+## iTerm2
+
+Information related to the key-sequence configuration is found in [\#33
+(comment)](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
+
+## konsole
+
+The way to configure key sequences for `modifyOtherKeys` is described in [\#187
+(comment)](https://github.com/akinomyoga/ble.sh/issues/187#issuecomment-1107551319).
+
+The list of key sequences is available in
+[§3.6.4](Manual-§3-Key-Binding#user-content-sec-modifyOtherKeys-manual).
+
+## screen
+
+The timeout of <kbd>ESC</kbd> is affected by the timeout of `tmux`, which can
+be configured by the option `maptimeout`.  The unit is millisecond.
+
+```sh
+# ~/.screenrc
+
+maptimeout 1
+```
+
 ## tmux
 
 To enable 256 colors, you need to set the default `TERM` to `tmux-256color` or
@@ -67,54 +120,6 @@ To enable `modifyOtherKeys` in `tmux`, the option `extended-keys` needs to be en
 
 set -g extended-keys on
 ```
-
-## screen
-
-The timeout of <kbd>ESC</kbd> is affected by the timeout of `tmux`, which can
-be configured by the option `maptimeout`.  The unit is millisecond.
-
-```sh
-# ~/.screenrc
-
-maptimeout 1
-```
-
-## konsole
-
-The way to configure key sequences for `modifyOtherKeys` is described in [\#187
-(comment)](https://github.com/akinomyoga/ble.sh/issues/187#issuecomment-1107551319).
-
-The list of key sequences is available in
-[§3.6.4](Manual-§3-Key-Binding#user-content-sec-modifyOtherKeys-manual).
-
-## iTerm2
-
-Information related to the key-sequence configuration is found in [\#33
-(comment)](https://github.com/akinomyoga/ble.sh/issues/33#issuecomment-573400356).
-
-## eterm
-
-### Bugs
-
-`eterm` has a bug that `IL` inserts a newline character at the current cursor
-position instead of inserting an empty line in the current line. `eterm` has a
-bug that `DL` performs <kbd>C-k</kbd> instead of removing the current line,
-i.e., `DL` removes the characters in the line following the current position
-and connect to the next line.
-
-`eterm` had a bug in `RI`.  When the current position is at the last line, `RI`
-scrolls down the terminal content by one line.  When the current position is at
-the first line in the terminal display, `RI` does nothing. This seems to have
-been fixed as of GNU Emacs 28.2.
-
-`eterm` (GNU Emacs 28.2) has a bug in the bracketed-paste mode.  Emacs seems to
-enable the bracketed-paste mode of the outer terminal by default, but the
-terminal application inside `eterm` receives the starting marker `\e[200~` but
-does not receive the ending marker `\e[201~` regardless of the bracketed-paste
-mode of `eterm`.  This causes a problem in the terminal application where the
-bracketed-paste mode fails to end and the application appears to block.  To
-avoid this situation, the terminal application needs to ignore the starting
-marker `\e[200~` inside `eterm`.
 
 ## Visual Studio Code Terminal
 

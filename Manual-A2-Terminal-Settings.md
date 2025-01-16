@@ -45,11 +45,11 @@ marker `\e[200~` inside `eterm`.
 
 ## ghostty
 
-### Initialization
+### 1. Initialization
 
 Ghostty uses the same approach as kitty to inject its shell-integration
 settings, and `ble.sh` has a workaround for it.  You may check [kitty's
-corresponding section](#Initialization and ble-attach).
+corresponding section](#2-initialization-and-ble-attach).
 
 ## iTerm2
 
@@ -60,7 +60,7 @@ Information related to the key-sequence configuration is found in [\#33
 
 kitty's shell integration interferes with other shell settings.
 
-### Cursor shape and shell integration
+### 1. Cursor shape and shell integration
 
 kitty's shell integration tries to fix the cursor style to the blinking
 vertical bar.  When you configure the cursor style using `ble-bind -m keymap
@@ -71,7 +71,7 @@ your `~/.config/kitty/kitty.conf`.
 shell_integration = no-cursor
 ```
 
-### Initialization and ble-attach
+### 2. Initialization and ble-attach
 
 When kitty's shell integration is enabled, kitty changes the Bash startup file
 from `~/.bashrc` to a shell-integration file kitty provides.  The user's
@@ -105,7 +105,7 @@ maptimeout 1
 
 ## Terminal.app
 
-### macOS security check
+### 1. macOS security check
 
 The file-system security check introduced in macOS 10.15 (Sequoia) may cause a
 serious delay.  This could be worked around by turning off the security check

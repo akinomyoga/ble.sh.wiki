@@ -64,12 +64,23 @@ kitty's shell integration interferes with other shell settings.
 
 kitty's shell integration tries to fix the cursor style to the blinking
 vertical bar.  When you configure the cursor style using `ble-bind -m keymap
---cursor=NUM`, you will need to turn it off by setting the following line in
-your `~/.config/kitty/kitty.conf`.
+--cursor=NUM`, you will need to turn off kitty's cursor-style manipulation by
+setting the following line in your `~/.config/kitty/kitty.conf`.
 
 ```
 shell_integration = no-cursor
 ```
+
+If you have already existing configurations for `shell_integration`, you can
+append `no-cursor` separated by a space.  Or another option is to turn off
+kitty's shell integration completely:
+
+```
+shell_integration = disabled
+```
+
+For details, you can reference [Configuration - Shell integration -
+kitty](https://sw.kovidgoyal.net/kitty/shell-integration/#configuration).
 
 ### 2. Initialization and ble-attach
 

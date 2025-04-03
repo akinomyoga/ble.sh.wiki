@@ -114,6 +114,26 @@ source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 
 #### Install with [home-manager](https://github.com/nix-community/home-manager)
 
+##### Packages
+
+```nix
+{pkgs, ...}: {
+  home.packages = with pkgs; [
+    blesh
+  ];
+  programs.bash = {
+    enable = true;
+    bashrcExtra = ''
+      [[ $- == *i* ]] && source "$(blesh-share)"/ble.sh --noattach
+      ...
+      [[ ! BLE_VERSION- ]] || ble-attach
+    '';
+  };
+}
+```
+
+##### Programs
+
 **[ToDo: Waiting for [home-manager#3238](https://github.com/nix-community/home-manager/pull/3238) to be merged]**
 
 Home-manager automatically configures ble.sh.

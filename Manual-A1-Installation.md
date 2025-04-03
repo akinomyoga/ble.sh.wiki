@@ -102,6 +102,16 @@ $ nix-env -iA blesh
 $ nix profile install nixpkgs#blesh
 ```
 
+Or add to `configuration.nix` if using NixOS.
+
+```nix
+{pkgs, ...}: {
+  environment.systemPackages = with pkgs; [
+    blesh
+  ];
+}
+```
+
 `blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
 You can use it to configure ble.sh in your `~/.bashrc`.
 

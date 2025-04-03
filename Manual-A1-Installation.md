@@ -124,7 +124,7 @@ source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 
 #### Install with [home-manager](https://github.com/nix-community/home-manager)
 
-##### Packages
+##### Option 1: Packages
 
 ```nix
 {pkgs, ...}: {
@@ -142,7 +142,7 @@ source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 }
 ```
 
-##### Programs
+##### Option 2: Programs
 
 **[ToDo: Waiting for [home-manager#3238](https://github.com/nix-community/home-manager/pull/3238) to be merged]**
 

@@ -136,7 +136,7 @@ source "$(blesh-share)"/ble.sh --attach=none # does not work currently
     bashrcExtra = ''
       [[ $- == *i* ]] && source "$(blesh-share)"/ble.sh --noattach
       ...
-      [[ ! ${BLE_VERSION-} ]] || ble-attach
+      [[ ! ''${BLE_VERSION-} ]] || ble-attach
     '';
   };
 }

@@ -44,14 +44,13 @@ please append a new line `/opt/homebrew/bin/bash` in `/etc/shells`.
 # edit /etc/shells     # <-- please replace "edit" with a text editor (such as vi, nano, etc)
 ```
 
-> [!CAUTION]
+> [!WARNING]
 >
 > Please be careful not to change the existing contents of `/etc/shells`. If
 > the existing contents of `/etc/shells` are broken, the system will no longer
 > boot successfully in the worst case.  It is safe to simply add a newline
-> without changing or removing the existing contents.
->
-> Another way to append a line safely is to use `tee -a`:
+> without changing or removing the existing contents.  One way to append a line
+> safely is to use `tee -a`:
 >
 > ```console
 > $ sudo tee -a /etc/shells <<< /opt/homebrew/bin/bash
@@ -83,7 +82,7 @@ to use the following command:
 $ "$BASH" --version
 ```
 
-> [!TIPS]
+> [!TIP]
 >
 > The following is INCORRECT.  It prints the version of Bash found first in the
 > current environment variable PATH, which is unrelated to the version of Bash

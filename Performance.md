@@ -394,15 +394,44 @@ function blerc/disable-progcomp-for-auto-complete.advice {
   ble/function#advice/do
 }
 
-_comp_load <command_name1> && ble/function#advice around <func1> blerc/disable-progcomp-for-auto-complete.advice
-_comp_load <command_name2> && ble/function#advice around <cmd2>  blerc/disable-progcomp-for-auto-complete.advice
-...
+ble-import core-complete -C '
+  # Run the following commands in a context where <func1> or <cmd2> are
+  # defiend/available.
+  ble/function#advice around <func1> blerc/disable-progcomp-for-auto-complete.advice
+  ble/function#advice around <cmd2>  blerc/disable-progcomp-for-auto-complete.advice
+'
 ```
 
 where `<command_name1>`, `<command_name2>`, ... are the command names for which
 the programmable completion settings are provided, `<func1>`, `<cmd2>`,
 etc. are the function and command names that generate the completion
-candidates, which are identified above.  The original discussion is found in
+candidates, which are identified above.
+
+Since the above settings modify the original completion settings or the
+command, they need to be run in a context where those settings are available.
+For example, if the completion setting is dynamically loaded by
+`bash-completion`, you need to make sure the setting is loaded by calling
+`_comp_load` (or `__load_completion` in `bash-completion <= 2.11`):
+
+```bash
+# With bash-completion >= 2.12
+ble-import core-complete -C '
+  _comp_load <command_name1> &&
+    ble/function#advice around <func1> blerc/disable-progcomp-for-auto-complete.advice
+  _comp_load <command_name2> &&
+    ble/function#advice around <cmd2>  blerc/disable-progcomp-for-auto-complete.advice
+'
+
+# With bash-completion < 2.11
+ble-import core-complete -C '
+  __load_completion <command_name1> &&
+    ble/function#advice around <func1> blerc/disable-progcomp-for-auto-complete.advice
+  __load_completion <command_name2> &&
+    ble/function#advice around <cmd2>  blerc/disable-progcomp-for-auto-complete.advice
+'
+```
+
+The original discussion is found in
 [#522](https://github.com/akinomyoga/ble.sh/issues/522#issuecomment-2425293437).
 
 #### Possibility of a setup issue

@@ -1,10 +1,10 @@
 When you create a report, please describe the detailed setup and the steps to
 reproduce it.  Since an obvious breakage will soon be fixed, when you face a
-problem, *it is most probably caused only in your specific environment and
+problem, *it is most probably caused only with your specific environment and
 setup*.  In fact, when we receive an issue report, *we cannot reproduce the
 problem in most cases*.
 
-We cannot investigate the issue as far as the problem does not reproduce, so
+We cannot investigate the issue as long as the problem does not reproduce, so
 the first step of the issue discussion would usually be to reproduce the
 problem in our environment.  In this step, we need a detailed setup of your
 environment that is sufficient to reproduce the problem.  However, the
@@ -67,9 +67,9 @@ $ echo "$BASH_VERSION ($MACHTYPE)"
 
 You may better explain the situation with the example content of the terminal
 in either a text form, an image, or a video.  However, even when you include
-those contents, please try to explain the situation also in text.  In
+those contents, please try to explain the situation also in the text.  In
 particular, include "what you did" and "what you expect".  One reason is that
-it becomes hard to search the issue later if the issue only contains the
+it becomes hard to search for the issue later if the issue only contains the
 example terminal content.  Another reason is that it lacks some contexts if
 only the example contents are provided.
 
@@ -77,18 +77,18 @@ For example, when `ble.sh` doesn't do what you expect and nothing happens, the
 example content will not show anything.  We cannot get information from a
 blank example.  It is important to explain what you expect as a result.
 
-For example, when users provide a video, users tend to think the video explains
-everything about what you did, but that's not true.  We cannot tell what you
-have input from the keyboard while taking the video.  Keyboard inputs need to
-be included in the video, or you need to explain what you have input from the
-keyboard by text.
+For example, when users provide a video, the users tend to think the video
+explains everything about what you did, but that's not true.  We cannot tell
+what you have input from the keyboard while taking the video.  Keyboard inputs
+need to be included in the video, or you need to explain what you have input
+from the keyboard by text.
 
 ## Error of external completion settings
 
 To generate completions, `ble.sh` uses external completion settings that are
 configured by the `complete` builtin of Bash.  The completion settings are
 provided by the project of each command or the
-[`bash-completion`](https://github.com/scop/bash-completion) framework.  User
+[`bash-completion`](https://github.com/scop/bash-completion) framework.  Users
 can also write their own custom completion settings.  These completion settings
 are usually only tested within the Bash/Readline environment, but they may
 cause problems with `ble.sh` due to the difference in how the setting is
@@ -112,7 +112,7 @@ expect, it may cause an error message for every key input or other problems.
 - Even another symptom is that the user input is blocked after a few keys and
   `ble.sh` becomes unresponsive.  It might or might not recover the original
   state by pressing <kbd>C-c</kbd>.  This can also be caused by external
-  completion settings that hangs inside `auto-complete`.
+  completion settings that hang inside `auto-complete`.
 
 To confirm the problem is caused inside `auto-complete`, one can see if the
 problem persists after turning off the `auto-complete` feature by running the
@@ -128,11 +128,11 @@ inside the `auto-complete` feature.  If the problem persists, the
 
 ### Errors in TAB completions
 
-Even when the external completion is used by `ble.sh`'s TAB completion,
-a compatibility problem may arise due to the difference between Readline and
+Even when the external completion is used by `ble.sh`'s TAB completion, a
+compatibility problem may arise due to the difference between Readline and
 `ble.sh`.  Most of the problems are due to issues in the external completion
-settings, which does cause an undesirable result even in plain Bash but is
-broken more terribly when combined with `ble.sh`.  Some problems are to the
+settings, which do cause an undesirable result even in plain Bash but are
+broken more terribly when combined with `ble.sh`.  Some problems are due to the
 limitation of `ble.sh` implemented as a shell script, and some are due to
 `ble.sh`'s intentional behavioral *improvements* of the completion.  Typical
 problems include the following:
@@ -144,10 +144,10 @@ problems include the following:
   possible with Readline.  The behavior in Readline is still not ideal as the
   current command line will be lost by <kbd>C-c</kbd> but is not as bad as in
   `ble.sh` where there is no way to cancel the external completion.
-- Interactive interface started by an external completion receives unrecognized
-  escape sequences.  This is due to a terminal mode that `ble.sh` uses.  If the
-  external completion's interface does not support the terminal mode, it may be
-  confused.
+- An interactive interface started by an external completion receives
+  unrecognized escape sequences.  This is due to a terminal mode that `ble.sh`
+  uses.  If the external completion's interface does not support the terminal
+  mode, it may be confused.
 
 Details are described in the next subsection.
 
@@ -167,7 +167,7 @@ prepare the completion settings for arbitrary commands by ourselves.  Our
 current policy is to attempt to use the programmable completion settings by
 default, and if a user reports any problems, we patch each completion setting.
 *For this reason, the users' reports for incompatible programmable completions
-are important.*  However, most of the completion settings is actually
+are important.*  However, most of the completion settings are actually
 compatible with `ble.sh`'s TAB completion and `auto-complete` fortunately, so
 the problem rarely happens.
 
@@ -176,11 +176,11 @@ they output error messages to the terminal.  In Bash, the error message is
 printed only when the user presses <kbd>TAB</kbd> to attempt the completion.
 The error message is still annoying because it breaks the layout, but the shell
 is still usable because the user can press <kbd>C-l</kbd> to re-render the
-command line.  However, such a completion is called in the background by
+command line.  However, when such a completion is called in the background by
 `auto-complete`, it will continuously output error messages for every user
 input, which makes it almost impossible to use the shell.
 
-This is a bug of the completion setting, and it should be fixed in the
+This is a bug in the completion setting, and it should be fixed in the
 completion setting.  One might think that `ble.sh` should redirect `stderr` of
 the completion setting to `/dev/null` to suppress the error message, but we
 decided not to do it.  There are two reasons.  If `stderr` is redirected to
@@ -188,33 +188,33 @@ decided not to do it.  There are two reasons.  If `stderr` is redirected to
 generally not a good idea to silence error messages without solving them
 because the error may cause actual problems instead of just outputting annoying
 messages.  Another reason is that some completion settings want to render TUI
-windows in the terminal through `stderr` and tries to get a response from the
+windows in the terminal through `stderr` and try to get a response from the
 user.  If `stderr` is redirected to `/dev/null`, such a completion setting
 would wait for the user's action without any visible interface, and it appears
 to hang in the user's perspective.
 
-**Hanging completion settings**: Some completion settings hangs for a certain
-condition or takes a long time to generate the completion settings.  In Bash,
-when it hangs, the user can press <kbd>C-c</kbd> to send `SIGINT` to the
-completion script to cancel it.  However, when the completion setting is used
-called by `ble.sh`, <kbd>C-c</kbd> is not translated to `SIGINT` and cannot be
-used to cancel the completion.  This is because `ble.sh` is also implemented in
-Bash scripts, so the processing of `ble.sh` would also be canceled by
-<kbd>C-c</kbd> if the translation of <kbd>C-c</kbd> to `SIGINT` would be
-enabled.
+**Hanging completion settings**: Some completion settings hang for a certain
+condition or take a long time to generate the completion settings.  In Bash,
+when a completion setting hangs, the user can press <kbd>C-c</kbd> to send
+`SIGINT` to the completion script to cancel it.  However, when the completion
+setting is used called by `ble.sh`, <kbd>C-c</kbd> is not translated to
+`SIGINT` and cannot be used to cancel the completion.  This is because `ble.sh`
+is also implemented in Bash scripts, so the processing of `ble.sh` would also
+be canceled by <kbd>C-c</kbd> if the translation of <kbd>C-c</kbd> to `SIGINT`
+would be enabled.
 
-This should also be considered a bug of the completion setting. Although one
+This should also be considered a bug in the completion setting. Although one
 can technically escape from the hanging state by <kbd>C-c</kbd> without
 `ble.sh`, it clears the command line, so the user needs to input the same
 string again.  In the first place, blocking until the user presses
 <kbd>C-c</kbd> or requiring users to wait for a very long time would be the
-issues with the completion setting.  In general, this should be fixed in the
+issue with the completion setting.  In general, this should be fixed in the
 completion setting, though we may add workarounds for such completions.
 
-**Completion settings reading `stdin`**: Some completion settings tries to read
+**Completion settings reading `stdin`**: Some completion settings try to read
 data from `stdin` for interactive interface.  Or even if the completion setting
 doesn't actually use the input, some of the tools called from the completion
-setting tries to *flush* `stdin` before terminating.  This may not cause a
+setting try to *flush* `stdin` before terminating.  This may not cause a
 problem in the TAB completion, but it would cause problems with
 `auto-complete`.  For this reason, `ble.sh` redirects `stdin` of the completion
 setting to `/dev/null`.  If `stdin` is connected to the terminal, it would
@@ -244,7 +244,7 @@ example, inside a terminal with support for an advanced keyboard
 protocol,`ble.sh` turns on the keyboard protocol.  However, the interactive
 completion setting may not recognize the advanced keyboard protocol, in which
 case the completion setting may enter an unresponsive state or start to print
-unrecognized codes.  This case also requires adjustments of the completion
+unrecognized codes.  This case also requires adjustments to the completion
 setting.
 
 You can find related explanations in the following comments:

@@ -1,6 +1,6 @@
 Since `ble.sh` is implemented in Bash script, it can be slow depending on the
-environment, setup, programs running in background, and other factors.  In some
-cases, performance might be improved by changing the setup.
+environment, setup, programs running in the background, and other factors.  In
+some cases, performance might be improved by changing the setup.
 
 Related discussions are also found in [Issues - label:`performance`](https://github.com/akinomyoga/ble.sh/issues?q=label%3Aperformance).
 
@@ -10,23 +10,23 @@ Related discussions are also found in [Issues - label:`performance`](https://git
 
 **Bash 3**: We recommend using `ble.sh` with Bash \>= 4.0 although `ble.sh`
 supports Bash \>= 3.0.  Bash < 4.0 lacks the feature necessary to run
-additional processing in background, so `ble.sh` blocks the user's inputs until
-it completes all the processing for every byte in the input stream.  For the
-same reason, `ble.sh` cannot provide the support for `auto-complete` and
-`menu-filter` with Bash < 4.0.  In addition, Bash < 4.0 does not provide a way
-to reliably bind a shell function to <kbd>C-d</kbd>, so `ble.sh` uses a child
-process to detect <kbd>C-d</kbd>, which can increase the overhead and also can
-be fragile depending on the setup.
+additional processing in the background, so `ble.sh` blocks the user's inputs
+until it completes all the processing for every byte in the input stream.  For
+the same reason, `ble.sh` cannot support `auto-complete` and `menu-filter` with
+Bash < 4.0.  In addition, Bash < 4.0 does not provide a way to reliably bind a
+shell function to <kbd>C-d</kbd>, so `ble.sh` uses a child process to detect
+<kbd>C-d</kbd>, which can increase the overhead and also can be fragile
+depending on the setup.
 
-**macOS Bash**: Bash < 4.0 are outdated and currently rare in modern
+**macOS Bash**: Bash < 4.0 is outdated and currently rare in modern
 distributions, but macOS still ships Bash 3.2 for a licensing issue.  If you
 are a macOS user and use Bash 3.2 shipped with macOS, please install the latest
 version of Bash and switch the login shell of the user account.
 
 Here, we illustrate the Bash installation and setup using Homebrew.  If you
 have not yet installed Homebrew, please complete it by following the
-instruction on [the homepage of Homebrew](https://brew.sh/).  After Homebrew is
-set up, you can **install the latest version of Bash** by the following
+instructions on [the homepage of Homebrew](https://brew.sh/).  After Homebrew
+is set up, you can **install the latest version of Bash** by the following
 command:
 
 ```console
@@ -35,14 +35,30 @@ command:
 
 The latest version of Bash will typically be installed at
 `/opt/homebrew/bin/bash`.  However, to use the installed version of Bash in
-terminals, you also need to ***change the login shell of your account** to
+terminals, you also need to **change the login shell of your account** to
 `/opt/homebrew/bin/bash`.  To do it, you first need to make sure
 `/opt/homebrew/bin/bash` is included in `/etc/shells`.  If it is not included,
-please add a newline `/opt/homebrew/bin/bash` in `/etc/shells`.
+please append a new line `/opt/homebrew/bin/bash` in `/etc/shells`.
 
 ```console
 # edit /etc/shells     # <-- please replace "edit" with a text editor (such as vi, nano, etc)
 ```
+
+> [!CAUTION]
+>
+> Please be careful not to change the existing contents of `/etc/shells`. If
+> the existing contents of `/etc/shells` are broken, the system will no longer
+> boot successfully in the worst case.  It is safe to simply add a newline
+> without changing or removing the existing contents.
+>
+> Another way to append a line safely is to use `tee -a`:
+>
+> ```console
+> $ sudo tee -a /etc/shells <<< /opt/homebrew/bin/bash
+> ```
+>
+> Do not forget the option `-a`.  Without the option `-a`, the existing
+> contents of `/etc/shells` would be lost, which must be avoided.
 
 Then, run the following command to change the login shell of your account
 (which is typically recorded in `/etc/passwd`):
@@ -65,23 +81,28 @@ to use the following command:
 
 ```console
 $ "$BASH" --version
-
-
-Note: The following is INCORRECT.  It prints the version of Bash found first in
-the current environment variable PATH, which is unrelated to the version of
-Bash of the current session.
-
-$ bash --version    # WRONG WAY TO CHECK THE CURRENT SHELL
-
-Note: The following is also INCORRECT.  It prints the version of the login
-shell of the current user, which is not the version of Bash of the current
-session.  Your terminal probably uses the login shell stored in SHELL for the
-interactive shell, but it is not ensured actually.  Even if it is the case,
-when a different shell is started inside the terminal, the shell of the current
-session can be different from the login shell.
-
-$ echo "$SHELL"     # WRONG WAY TO CHECK THE CURRENT SHELL
 ```
+
+> [!TIPS]
+>
+> The following is INCORRECT.  It prints the version of Bash found first in the
+> current environment variable PATH, which is unrelated to the version of Bash
+> of the current session.
+>
+> ```console
+> $ bash --version    # WRONG WAY TO CHECK THE CURRENT SHELL
+> ```
+>
+> The following is also INCORRECT.  It prints the version of the login shell of
+> the current user, which is not the version of Bash of the current session.
+> Your terminal probably uses the login shell stored in SHELL for the
+> interactive shell, but it is not ensured actually.  Even if this is the case,
+> when a different shell is started inside the terminal, the shell of the
+> current session can be different from the login shell.
+>
+> ```console
+> $ echo "$SHELL"     # WRONG WAY TO CHECK THE CURRENT SHELL
+> ```
 
 **MSYS1 Bash**: Until recently, MSYS1 provided by the MinGW project was shipped
 with Bash 3.1.  MSYS1 Bash has other compatibility issues as well as the
@@ -129,15 +150,15 @@ The bug is fixed in Bash \>= 5.3 (which has not yet been released as of
 ## 1.2 Slow systems
 
 `ble.sh` is mainly tested in Linux (Fedora), where I do not feel any
-performance issue except for the case of massive completion candidates.
+performance issues except for the case of massive completion candidates.
 
-However, for specific systems, there seems to be sometimes performance issues.
-For example, Bash may consume much computational resources when Bash is run on
+However, for specific systems, there seem to be sometimes performance issues.
+For example, Bash may consume large computational resources when Bash is run on
 top of an emulation layer, such as Cygwin/MSYS2/WSL1/Termux.  The overhead by
-`ble.sh` can also be an issue with devices with a lower power, such as
-Raspberry Pi and smart phones (with Termux).  In the past, macOS users also
-seemed to report the slow performance, but we do not hear a similar report
-recently.
+`ble.sh` can also be an issue with devices with lower power, such as Raspberry
+Pi and smartphones (with Termux).  In the past, macOS users also seemed to
+report slow performance, but we recently have not heard similar reports
+frequently.
 
 The performance issue in such systems is due to the systems' inherent
 limitation on the computational power, so there is no simple solution.  If you
@@ -148,7 +169,7 @@ want to use `ble.sh` with such systems, you will need to adjust various
 
 File systems can also be slow.  For example, WSL2's `/mnt` contains bridges to
 the file systems in the Windows subsystem, which internally seems to cause a
-round-trip communication for every single syscall and thus extremely slow when a
+round-trip communication for every single syscall and is thus extremely slow when a
 directory contains many file entries.  This affects the executable file search
 since `PATH` contains the bridges in WSL2 by default
 ([GitHub\#96](https://github.com/akinomyoga/ble.sh/issues/96)).  A similar
@@ -156,14 +177,14 @@ problem may happen with network-based file systems such as NFS, FUSE-SSHFS,
 SMBFS, CIFS, etc.
 
 For another example, macOS 10.15 (Sequoia) seems to have introduced the
-security check for every attempt of opening file, which may cause a serious
+security check for every attempt to open a file, which may cause a serious
 delay in every part of `ble.sh`.
 
-The slow file systems cause the performance problem when a TAB completion or
-`auto-complete` is attempted or when the highlighting of filenames are
+The slow file systems cause performance problems when a TAB completion or
+`auto-complete` is attempted or when the highlighting of filenames is
 attempted.  In this case, one can either remove the file systems from the
 related search paths (such as `PATH` or the ones referenced in completion
-settings), or turn off the affected feature.
+settings) or turn off the affected feature.
 
 ### WSL2 /mnt
 
@@ -176,7 +197,7 @@ from `PATH` to see if the situation changes.
 ble/path#remove-glob PATH '/mnt/*'
 ```
 
-Or another way is to change the WSL setting in
+Another way is to change the WSL setting in
 [`/etc/wsl.conf`](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#interop)
 so that the initial value of `PATH` does not include `/mnt/*`.  If
 `/etc/wsl.conf` does not exist, you can create a new text file.  Then, you can
@@ -196,12 +217,12 @@ macOS started to check the file contents on every attempt to open an
 Although the communication with the Apple server seems to be cached in the
 system, it still seems to perform the check for every new file.  The discussion
 also suggests that an attempt to open an existing file after changing the file
-contents would also cause the server access.
+contents would also cause server access.
 
 `ble.sh` uses Bash 5.3's `${ funsub; }` or an equivalent feature in lower Bash
 version, but `${ funsub; }` involves a new temporary file for every evaluation.
 This causes a serious delay in `ble.sh`.  According to the report, the shell
-startup may take up to 30 seconds with macOS's check enabled.  Even after the
+startup may take up to 30 seconds with macOS's check enabled.  Even after
 starting the session, `ble.sh` seems to be affected by the delay.
 
 If you use Terminal.app, in the macOS system settings, you may turn off the
@@ -271,7 +292,7 @@ Completions and related features can also cause a performance issue when the
 number of generated candidates is too large or when the third-party
 programmable completion setting takes time.  This typically becomes a problem
 with `auto-complete` because `auto-complete` tries to perform the completion
-generation in background while the user inputs the text.
+generation in the background while the user inputs the text.
 
 ### Setting limits and timeouts
 
@@ -311,8 +332,8 @@ specific commands.
 This is an issue with the programmable completion setting, and not the problem
 of `ble.sh`.  In the original Readline, this problem might be worked around by
 canceling the completion by pressing <kbd>C-c</kbd>. However, this still breaks
-the terminal layout, so the programmable completion setting is anyway broken or
-badly designed.  See the following discussions:
+the terminal layout, so the programmable completion setting is in any way
+broken or badly designed.  See the following discussions:
 
 - https://github.com/akinomyoga/ble.sh/issues/121#issuecomment-863586579
 - https://github.com/akinomyoga/ble.sh/issues/487#issuecomment-2310118328
@@ -353,7 +374,7 @@ $ type -p <cmd>
 ```
 
 Based on the file location, you may try to identify the package that provides
-the file and to improve the implementation in the upstream.
+the file and improve the implementation in the upstream.
 
 #### Modify the completion setting dynamically
 
@@ -388,7 +409,7 @@ candidates, which are identified above.  The original discussion is found in
 
 If the programmable completion setting hangs, it might not be a performance
 issue but rather a problem with the setup of the programmable completion.
-Possible problems with `auto-complete` is described on the [Reporting
+Possible problems with `auto-complete` are described on the [Reporting
 Issue](Reporting-Issue#user-content-auto-complete) page.
 
 ### Completion in background
@@ -406,7 +427,7 @@ bleopt complete_auto_menu=     # This is default; auto-menu is off by default
 ```
 
 Instead of completely turning off `auto-complete` and `auto-menu`, one can
-instead specify a delay of starting the processing with the following settings:
+instead specify a delay in starting the processing with the following settings:
 
 ```bash
 # blerc
@@ -421,11 +442,11 @@ If a long command line is input, `ble.sh`'s response becomes slow.  `ble.sh` is
 implemented in a Bash script and cannot use a proper and efficient data
 structure.  The command line string is stored in a single scalar variable, and
 related metadata are stored in a flat array.  This implementation limitation
-causes the bad scaling of the processing time for a long command line.
-`ble.sh` limits the command-line length by default, but the limits are set to a
-relatively large number by default.  If the long command line would be the
-problem for you, you may lower the limits of the command length with the
-following options.
+causes bad scaling of the processing time for a long command line.  `ble.sh`
+limits the command-line length by default, but the limits are set to a
+relatively large number by default.  If the long command line is the problem
+for you, you may lower the limits of the command length with the following
+options.
 
 ```bash
 bleopt line_limit_length=10000
@@ -448,15 +469,14 @@ set to equal or less than `line_limit_length`.
 ### History size
 
 A large command history can also affect the initialization time and the memory
-footprint of the interactive Bash process.  If you have extremely large command
-history, you might consider reducing the size limit or removing irrelevant old
-commands.
+footprint of the interactive Bash process.  If you have an extremely large
+command history, you might consider reducing the size limit or removing
+irrelevant old commands.
 
 ### History sharing
 
-If you have the setting like `history -a; history -c; history -r` to
-synchronize the command history between sessions, please instead use the
-following setting:
+If you have a setting like `history -a; history -c; history -r` to synchronize
+the command history between sessions, please instead use the following setting:
 
 ```bash
 bleopt history_share=1
@@ -478,7 +498,7 @@ If `ble.sh` naively would emulate the Bash feature `HISTCONTROL=erasedups`,
 when the feature is enabled with a large command history, it could have been
 slow because `ble.sh` implements all the processing on Bash arrays in Bash
 scripts.  For this reason, by default, `ble.sh` limits the target command range
-within the commands that are added after the current session started when
+within the commands that are added after the current session starts when
 removing duplicates in the command history.
 
 If you want to recover the original behavior where all the commands are checked
@@ -490,7 +510,7 @@ bleopt history_erasedups_limit=
 ```
 
 The performance issue shouldn't happen with the default setting basically.
-However, if you run a large number of commands in a single session. the
+However, if you run a large number of commands in a single session, the
 performance of the `erasedups` feature might become a problem.  In this case,
 one can limit the target commands within the last N commands, where N can be
 specified in the following way for N = 100:
@@ -607,12 +627,12 @@ The initialization times will be measured and printed when the modified
 If you want to add new features in Bash or modify existing parts of `ble.sh`,
 you will probably want to care about the performance because Bash is in general
 slower than C/C++ implementations.  Here, we do not discuss the general
-optimization universal to any languages (such as proper algorithm and data
-structures).  We here discuss things that needs a special care for Bash.
+optimization universal to any language (such as proper algorithm and data
+structures).  We here discuss things that need special care for Bash.
 
 The shell functions mentioned here may not be documented in the manual, but you
 can check `ble.sh`'s source code in that case.  We usually have code
-documentation to important utilities.  You can also check the actual
+documentation for important utilities.  You can also check the actual
 implementation to understand the detailed behavior.  The code documentation
 might be occasionally explained in Japanese, but even in that case, you can use
 machine translation to understand the usage.
@@ -628,15 +648,15 @@ used in many places of the shell, such as pipes [`cmd1 | cmd2`], command
 substitutions [`$(cmd)` and `` `cmd` ``], process substitutions [`<(cmd)` and
 `>(cmd)`], and subshell groups [`(cmd)`].
 
-Calling external commands are also slow for the same reason.  To launch an
+Calling external commands is also slow for the same reason.  To launch an
 external command, Bash first forks itself and also performs `exec`.  The `exec`
 syscall needs to load the binary image from the file system and perform all the
-process initialization, so `exec` is also a slow operation at the same order as
+process initialization, so `exec` is also a slow operation in the same order as
 `fork`.
 
 If the same result can be easily obtained by built-in Bash features, one should
 use the built-in Bash features without using subshells.  If you want to obtain
-`stdout` of a command as a string, you can use `ble.sh`'s shell function
+the `stdout` of a command as a string, you can use `ble.sh`'s shell function
 `ble/util/assign`:
 
 ```bash
@@ -646,8 +666,8 @@ ble/util/assign varname 'command'
 where `varname` is the variable name to store the result, and the command can
 be specified to `'command'`, which is internally executed by the `eval`
 builtin.  There are variants for arrays such as `ble/util/assign-words` and
-`ble/util/assign-array`.  The former splits `stdout` by white spaces and store
-the elements in an array.  The latter does the similar but splitting `stdout`
+`ble/util/assign-array`.  The former splits `stdout` by white spaces and stores
+the elements in an array.  The latter does a similar but splits the `stdout`
 using newlines.
 
 However, if you need to use an external command to process some part of the
@@ -665,7 +685,7 @@ extremely slow because the `read` builtin needs to read one byte at most at
 once from a stream.  This is related to the expectation that the `read` builtin
 leaves the unprocessed data in the stream for the subsequent operations
 (possibly performed by a different process).  By design, the `read` builtin
-reads only a part of the stream, and its length is determined on looking at
+reads only a part of the stream, and its length is determined by looking at
 newline characters (or specified delimiters) in the stream.  For this reason,
 there is no way for the `read` builtin to predict when the data to be read
 would end at all, and the `read` builtin can only read one byte at once from
@@ -674,14 +694,14 @@ that data cannot be seen from the other commands run after the `read` builtin.
 However, this means that the `read` builtin issues system calls as many times
 as the data size of the processed data, which would be extremely slow
 (e.g. sometimes 2000x slower).  Therefore, one should usually avoid using the
-`read` builtin for reading a large data supplied through a pipe, etc.
+`read` builtin for reading large data supplied through a pipe, etc.
 
 ### Cancel an operation
 
 When you implement an operation that may take time, you should also consider
 allowing a way to cancel the operation in the middle.  In particular, the slow
 operation should monitor the user's inputs in `stdin`, and if the user starts
-inputting anything, the operation should be canceled at a good timing.  To
+inputting anything, the operation should be canceled at good timing.  To
 check if there is a user input, you can use the shell function
 `ble/util/is-stdin-ready`:
 
@@ -705,7 +725,7 @@ When one wants to call a slow external shell function or command but wants to
 cancel it with a certain condition such as `ble/complete/check-cancel` without
 re-implementing or modifying the shell function or the command, you may
 consider calling it through `ble/util/conditional-sync`.  This utility calls
-the provided command in a background subshell and monitor the condition.  When
+the provided command in a background subshell and monitors the condition.  When
 the condition becomes unsatisfied before the command completes,
 `ble/util/conditional-sync` kills the background command and immediately
 returns.  One can also specify a `timeout` for the command in the option of

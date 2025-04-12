@@ -14,6 +14,8 @@ This is documents for `ble.sh` version 0.4.
 - [[Setup guide for Vim mode|Vi-(Vim)-editing-mode]]
 - [Q&A](Q&A)
 - [[Recipes]]
+- [[Performance]]
+- [[Reporting Issue]]
 
 # Manual
 

@@ -124,6 +124,20 @@ Make sure to restart bash from within the new Nix shell:
 $ bash
 ```
 
+#### Install via NixOS config
+
+Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
+
+Add the following to `configuration.nix`:
+
+```nix
+{pkgs, ...}: {
+  environment.systemPackages = with pkgs; [
+    blesh
+  ];
+}
+```
+
 #### Install with [home-manager](https://github.com/nix-community/home-manager)
 
 Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
@@ -183,21 +197,6 @@ You can configure ble.sh options in a manner of home-manager:
 ```
 
 See [home-manager's documentation](https://nix-community.github.io/home-manager/options.xhtml#opt-programs.blesh.enable) for any other options available.
-
-
-#### Install via NixOS config
-
-Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
-
-Add the following to `configuration.nix`:
-
-```nix
-{pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
-    blesh
-  ];
-}
-```
 
 #### Install via nix-env (not recommended)
 

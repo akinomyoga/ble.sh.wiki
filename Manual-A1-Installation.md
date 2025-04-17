@@ -91,10 +91,24 @@ sudo aura -A blesh
 
 ## Nix (nixpkgs)<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
 
-### blesh (stable)
+### blesh
 
 There are many ways to install blesh in Nix: via a temporary Nix shell, via Home Manager, in NixOS via `configuration.nix`, and more.
 Choose your favorite!
+
+#### Note for all options
+
+*This config can be skipped if it is added in Home Manager instead.*
+
+`blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
+You can use it to configure ble.sh in your `~/.bashrc`:
+
+```bash
+# ~/.bashrc
+source "$(blesh-share)"/ble.sh --attach=none # does not work currently
+...
+[[ ! ${BLE_VERSION-} ]] || ble-attach
+```
 
 #### Try in a Nix shell
 
@@ -102,16 +116,6 @@ Use `nix-shell` to try blesh in a temporary shell:
 
 ```bash
 $ nix-shell -p blesh
-```
-
-`blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
-You can use it to configure ble.sh in your `~/.bashrc`.
-
-```bash
-# ~/.bashrc
-source "$(blesh-share)"/ble.sh --attach=none # does not work currently
-...
-[[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
 
 Make sure to restart bash from within the new Nix shell:
@@ -193,16 +197,6 @@ Add the following to `configuration.nix`:
     blesh
   ];
 }
-```
-
-`blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
-You can use it to configure ble.sh in your `~/.bashrc`.
-
-```bash
-# ~/.bashrc
-source "$(blesh-share)"/ble.sh --attach=none # does not work currently
-...
-[[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
 
 #### Install via nix-env (not recommended)

@@ -144,6 +144,8 @@ Note that these instructions are written in Flake syntax, though they will likel
 
 ##### Option 1: Packages
 
+Add the following to home.nix:
+
 ```nix
 {pkgs, ...}: {
   home.packages = with pkgs; [

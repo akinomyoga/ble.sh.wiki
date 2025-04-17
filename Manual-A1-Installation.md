@@ -124,7 +124,17 @@ Make sure to restart bash from within the new Nix shell:
 $ bash
 ```
 
-#### Install via NixOS config
+#### Install via NixOS configWarning: Using nix-env permanently modifies a local profile of installed packages. This must be updated and maintained by the user in the same way as with a traditional package manager, foregoing many of the benefits that make Nix uniquely powerful. Using nix-shell or a NixOS configuration is recommended instead.
+
+On NixOS:
+
+nix-env -iA nixos.blesh
+On Non NixOS:
+
+# without flakes:
+nix-env -iA nixpkgs.blesh
+# with flakes:
+nix profile install nixpkgs#blesh
 
 Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
 
@@ -144,7 +154,7 @@ Note that these instructions are written in Flake syntax, though they will likel
 
 ##### Option 1: Packages
 
-Add the following to home.nix:
+Add the following to `home.nix`:
 
 ```nix
 {pkgs, ...}: {

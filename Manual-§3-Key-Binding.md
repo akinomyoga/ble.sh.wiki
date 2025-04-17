@@ -743,7 +743,7 @@ The default value is `28` which corresponds to <kbd>C-\\</kbd>
 
 ```bash
 # default
-bleopt decode_error_char_abell=     # ble-0.2以降
+bleopt decode_error_char_abell=     # ble-0.2 and later
 bleopt error_char_abell=            # ble-0.1
 ```
 
@@ -755,7 +755,7 @@ Specifically it sends a control character <kbd>BEL</kbd>.
 
 ```bash
 # default
-bleopt decode_error_char_vbell=1    # ble-0.2以降
+bleopt decode_error_char_vbell=1    # ble-0.2 and later
 bleopt error_char_vbell=1           # ble-0.1
 ```
 
@@ -766,7 +766,7 @@ a visual bell is used to notify the reception of incorrectly encoded characters.
 
 ```bash
 # default
-bleopt decode_error_char_discard=   # ble-0.2以降
+bleopt decode_error_char_discard=   # ble-0.2 and later
 bleopt error_char_discard=          # ble-0.1
 ```
 
@@ -811,7 +811,7 @@ the bytes consisting the CSI sequences are processed separately.
 
 ```bash
 # default
-bleopt decode_error_kseq_abell=1    # ble-0.2以降
+bleopt decode_error_kseq_abell=1    # ble-0.2 and later
 bleopt error_kseq_abell=1           # ble-0.1
 ```
 
@@ -823,7 +823,7 @@ the audible bell is used to notify that there are no binding corresponding to th
 
 ```bash
 # default
-bleopt decode_error_kseq_vbell=1    # ble-0.2以降
+bleopt decode_error_kseq_vbell=1    # ble-0.2 and later
 bleopt error_kseq_vbell=1           # ble-0.1
 ```
 
@@ -834,7 +834,7 @@ the visual bell is used to notify that there are no binding corresponding to the
 
 ```bash
 # default
-bleopt decode_error_kseq_discard=1  # ble-0.2以降
+bleopt decode_error_kseq_discard=1  # ble-0.2 and later
 bleopt error_kseq_discard=1         # ble-0.1
 ```
 

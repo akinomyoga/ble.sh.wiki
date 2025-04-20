@@ -89,19 +89,12 @@ trizen -S blesh
 sudo aura -A blesh
 ```
 
-## Nix (nixpkgs)<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
-
-### blesh
+## Nix (nixpkgs) - blesh<sup><a id="nixpkgs" href="#user-content-nixpkgs">†</a></sup>
 
 There are many ways to install blesh in Nix: via a temporary Nix shell, via Home Manager, in NixOS via `configuration.nix`, and more.
 Choose your favorite!
 
-#### Note for all options
-
-*This config can be skipped if it is added in Home Manager instead.*
-
-`blesh` package provides `blesh-share` executable, which echoes the directory path in which `ble.sh` is installed.
-You can use it to configure ble.sh in your `~/.bashrc`:
+In addition to installation, the user must configure `ble.sh` in `~/.bashrc`, where the user can use the `blesh-share` executable provided by the `blesh` package. `blesh-share` prints the directory path in which `ble.sh` is installed.
 
 ```bash
 # ~/.bashrc
@@ -110,7 +103,11 @@ source "$(blesh-share)"/ble.sh --attach=none # does not work currently
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
 
-#### Try in a Nix shell
+> [!TIP]
+> The above config can be skipped if it is added in Home Manager instead.
+
+
+### Option 1: Try in a Nix shell
 
 Use `nix-shell` to try blesh in a temporary shell:
 
@@ -124,7 +121,7 @@ Make sure to restart bash from within the new Nix shell:
 $ bash
 ```
 
-#### Install via NixOS config
+### Option 2: Install via NixOS config
 
 Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
 
@@ -138,11 +135,11 @@ Add the following to `configuration.nix`:
 }
 ```
 
-#### Install with [home-manager](https://github.com/nix-community/home-manager)
+### Option 3: Install with [home-manager](https://github.com/nix-community/home-manager)
 
 Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
 
-##### Option 1: Packages
+#### Option 3.1: Packages
 
 Add the following to `home.nix`:
 
@@ -162,7 +159,7 @@ Add the following to `home.nix`:
 }
 ```
 
-##### Option 2: Programs
+#### Option 3.2: Programs
 
 **[ToDo: Waiting for [home-manager#3238](https://github.com/nix-community/home-manager/pull/3238) to be merged]**
 
@@ -200,19 +197,20 @@ You can configure ble.sh options in a manner of home-manager:
 
 See [home-manager's documentation](https://nix-community.github.io/home-manager/options.xhtml#opt-programs.blesh.enable) for any other options available.
 
-#### Install via nix-env (not recommended)
+### Option 4: Install via nix-env (not recommended)
 
 You can also use `nix-env` to install blesh.
 
-**Warning: Using nix-env permanently modifies a local profile of installed packages. This must be updated and maintained by the user in the same way as with a traditional package manager, foregoing many of the benefits that make Nix uniquely powerful. Using a temporary Nix shell or a Home Manager or NixOS configuration is recommended instead.**
+> [!WARNING]
+> Using nix-env permanently modifies a local profile of installed packages. This must be updated and maintained by the user in the same way as with a traditional package manager, foregoing many of the benefits that make Nix uniquely powerful. Using a temporary Nix shell or a Home Manager or NixOS configuration is recommended instead.
 
-##### On NixOS:
+#### Option 4.1: On NixOS
 
 ```bash
 $ nix-env -iA nixos.blesh
 ```
 
-##### On non-NixOS:
+#### Option 4.2: On non-NixOS:
 
 With Flakes:
 

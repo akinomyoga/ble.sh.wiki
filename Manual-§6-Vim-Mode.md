@@ -395,10 +395,10 @@ In insert-normal mode, the mode switches to insert mode after one command is app
 
 **Internal use**
 
-| Key combination                 | Widget                      |
-|:-------------------------------:|:----------------------------|
-| <kbd>\_\_default\_\_</kbd>      | `vi-command/decompose-meta` |
-| <kbd>auto_complete_enter</kbd>  | `auto-complete-enter`       |
+| Key combination            | Widget                      |
+|:--------------------------:|:----------------------------|
+| <kbd>\_\_default\_\_</kbd> | `vi-command/decompose-meta` |
+| <kbd>ac_enter</kbd>        | `auto-complete-enter`       |
 
 ### 6.2.3 Operator-pending mode (`vi_omap`)
 

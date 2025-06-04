@@ -394,10 +394,10 @@ Vim 編集モードでは挿入モード (`vi_imap`) が基底のキーマップ
 
 **内部用途**
 
-| 操作                            | *widget*                    |
-|:-------------------------------:|:----------------------------|
-| <kbd>\_\_default\_\_</kbd>      | `vi-command/decompose-meta` |
-| <kbd>auto_complete_enter</kbd>  | `auto-complete-enter`       |
+| 操作                       | *widget*                    |
+|:--------------------------:|:----------------------------|
+| <kbd>\_\_default\_\_</kbd> | `vi-command/decompose-meta` |
+| <kbd>ac_enter</kbd>        | `auto-complete-enter`       |
 
 ### 6.2.3 オペレータ待機モード (`vi_omap`)
 

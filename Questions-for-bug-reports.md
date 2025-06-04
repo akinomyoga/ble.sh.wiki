@@ -37,7 +37,7 @@ Is the problem reproduced without your `.bashrc`?
 $ cp ~/.bash_history ~/.bash_history.bk           # <- Please back up your history file. If you set HISTFILE,
                                                   #    back up "$HISTFILE" instead of ~/.bash_history
 $ PS1='$ ' bash --norc                            # <- This starts a Bash session without your .bashrc
-$ source /path/to/ble.sh                          # <- Load ble.sh (replace "/path/to" with the location of your "ble.sh" file)
+$ source -- /path/to/ble.sh                       # <- Load ble.sh (replace "/path/to" with the location of your "ble.sh" file)
 $                                                 # <- Is the problem reproduced hereafter?
 ```
 
@@ -55,7 +55,7 @@ Is the problem reproduced with the plain Bash + `ble.sh`?
 $ cp ~/.bash_history ~/.bash_history.bk              # <- Please back up your history file. If you set HISTFILE,
                                                      #    back up "$HISTFILE" instead of ~/.bash_history
 $ PS1='$ ' INPUTRC=/dev/null bash --norc --noprofile # <- This starts a plain Bash session
-$ source /path/to/ble.sh                             # <- Load ble.sh (replace "/path/to" with the location of your "ble.sh" file)
+$ source -- /path/to/ble.sh                          # <- Load ble.sh (replace "/path/to" with the location of your "ble.sh" file)
 $                                                    # <- Is the problem reproduced hereafter?
 ```
 

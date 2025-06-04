@@ -317,7 +317,7 @@ ble-bind -m vi_nmap -f 'C-r' history-isearch-backward
 
 ```bash
 # keymap_vi_load フック内
-source "$_ble_base/lib/vim-surround.sh"'
+ble-import vim-surround
 ```
 
 現在、`ys`, `yss`, `yS`, `ySS`, `cs`, `ds`, `vS`, `vgS` にのみ対応しています。

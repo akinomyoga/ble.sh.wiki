@@ -560,7 +560,7 @@ Vim 編集モードの設定は hook `keymap_vi_load` 経由で実行するこ�
 
 function my/vim-load-hook {
   bleopt keymap_vi_mode_string_nmap=$'\e[1m-- NORMAL --\e[m'
-  source "$_ble_base/lib/vim-surround.sh"
+  ble-import vim-surround
 }
 
 blehook/eval-after-load keymap_vi my/vim-load-hook

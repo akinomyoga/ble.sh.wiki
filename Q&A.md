@@ -15,7 +15,7 @@ ble-bind -m vi_imap -T j 40
 ble-bind -m vi_imap -T k 40
 
 # Example 2: Use library "vim-arpeggio.sh"
-source "$_ble_base/lib/vim-arpeggio.sh"
+ble-import vim-arpeggio
 bleopt vim_arpeggio_timeoutlen=40
 ble/lib/vim-arpeggio.sh/bind -m vi_imap -f jk vi_imap/normal-mode
 ```

@@ -755,12 +755,12 @@ execution.  This adds a slight overload of running an extra call of `stty`.
 > If this is enabled, when a command breaks the TTY state, the effect remains
 > in later commands.
 >
-> When this option is enabled in `~/.blerc` or in `~/.bashrc`, `source
+> When this option is enabled in `~/.blerc` or in `~/.bashrc`, `source --
 > ~/.bashrc` or `ble-update` or `ble-reload` should not be executed in the
 > internal state such as in `PROMPT_COMMAND`.  This is because `ble.sh` saves
 > the TTY state at the point of setting `term_stty_restore` as the intial
-> external TTY state.  If `source ~/.bashrc` or `ble-update` or `ble-reload` is
-> executed in the internal state, the internal state can be unexpectedly
+> external TTY state.  If `source -- ~/.bashrc` or `ble-update` or `ble-reload`
+> is executed in the internal state, the internal state can be unexpectedly
 > captured as the external TTY state.
 
 ### 4.15.13 Bleopt `allow_exit_with_jobs` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-allow_exit_with_jobs" href="#user-content-bleopt-allow_exit_with_jobs">†</a></sup>

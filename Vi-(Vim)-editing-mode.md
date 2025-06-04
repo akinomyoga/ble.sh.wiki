@@ -285,7 +285,7 @@ Some of the functionalities are imported from [github.com:tpope/vim-surround](ht
 
 ```bash
 # in blehook keymap_vi_load
-source "$_ble_base/lib/vim-surround.sh"
+ble-import vim-surround
 ```
 
 Currently only `ys`, `yss`, `yS`, `ySS`, `cs`, `ds`, `vS`, `vgS` are supported.

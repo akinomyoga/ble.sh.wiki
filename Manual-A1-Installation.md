@@ -98,7 +98,7 @@ In addition to installation, the user must configure `ble.sh` in `~/.bashrc`, wh
 
 ```bash
 # ~/.bashrc
-source "$(blesh-share)"/ble.sh --attach=none # does not work currently
+source -- "$(blesh-share)"/ble.sh --attach=none # does not work currently
 ...
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
@@ -151,7 +151,7 @@ Add the following to `home.nix`:
   programs.bash = {
     enable = true;
     bashrcExtra = ''
-      [[ $- == *i* ]] && source "$(blesh-share)"/ble.sh --noattach
+      [[ $- == *i* ]] && source -- "$(blesh-share)"/ble.sh --attach=none
       ...
       [[ ! ''${BLE_VERSION-} ]] || ble-attach
     '';

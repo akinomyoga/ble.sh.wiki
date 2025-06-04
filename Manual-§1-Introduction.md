@@ -107,7 +107,7 @@ This is an example of settings. Add the settings lines in `~/.bashrc`.
 
 # Write the following line near the top of .bashrc
 [[ $- == *i* ]] &&
-  source "$HOME/.local/share/blesh/ble.sh" --rcfile "$HOME/.blerc"
+  source -- "$HOME/.local/share/blesh/ble.sh" --attach=none --rcfile "$HOME/.blerc"
 
 # Normal settings can be placed in between.
 
@@ -115,6 +115,7 @@ This is an example of settings. Add the settings lines in `~/.bashrc`.
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 
 # Note: In ble-0.2 or before, use the following instead:
+#[[ $- == *i* ]] && source -- "$HOME/.local/share/blesh/ble.sh" --noattach --rcfile "$HOME/.blerc"
 #((_ble_bash)) && ble-attach
 ```
 

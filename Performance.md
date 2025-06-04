@@ -130,13 +130,13 @@ To suppress the warning message on the startup, please specify the option
 # bashrc
 
 # Show a short version of the message
-source /path/to/ble.sh --bash-debug-version=short
+source -- /path/to/ble.sh --bash-debug-version=short
 
 # Do not print the warning message more than once
-source /path/to/ble.sh --bash-debug-version=once
+source -- /path/to/ble.sh --bash-debug-version=once
 
 # Show the warning message only once for each debug version of Bash
-source /path/to/ble.sh --bash-debug-version=ignore
+source -- /path/to/ble.sh --bash-debug-version=ignore
 ```
 
 **4.2 \<= Bash \< 5.3**: If you also care about the memory footprint, one

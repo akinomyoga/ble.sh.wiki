@@ -167,6 +167,8 @@ where the same keybindings as the ones to start the selection are available as f
 | <kbd>C-next</kbd>  <br/> <kbd>M-\></kbd> (Emacs) | `history-end`           | Go to the last history entry                          |
 | <kbd>C-p</kbd>, <kbd>up</kbd>                    | `backward-line history` | Go to the previous line or the previous history entry |
 | <kbd>C-n</kbd>, <kbd>down</kbd>                  | `forward-line history`  | Go to the next line or the next history entry         |
+| <kbd>C-up</kbd>                                  | `history-prev`          | Go to the previous history entry                      |
+| <kbd>C-down</kbd>                                | `history-next`          | Go to the next history entry                          |
 
 ## 4.10 Incremental search (`isearch`)
 

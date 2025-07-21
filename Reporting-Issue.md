@@ -15,7 +15,7 @@ usually be trial and error and require patience.
 This article summarizes the information that can be used to identify the setup
 related to the problem that you are now facing.
 
-## Result of "ble summary"<sup><a id="ble-summary" href="#user-content-ble-summary">†</a></sup>
+## 1. Result of "ble summary"<sup><a id="ble-summary" href="#user-content-ble-summary">†</a></sup>
 
 When we receive an issue, we ask the result of `ble summary` to identify the
 versions of `ble.sh` and Bash, and other aspects of the shell environment.
@@ -63,7 +63,12 @@ The Bash version can be obtained by the following command.
 $ echo "$BASH_VERSION ($MACHTYPE)"
 ```
 
-## Including examples in text, image, or video<sup><a id="video" href="#user-content-video">†</a></sup>
+It should be noted that `bash --version` is not the correct way of getting the
+version of the current Bash.  It shows the version of Bash found in the current
+`PATH`, which can be different from the user's login shell or Bash found in
+`PATH` on the terminal's startup.
+
+## 2. Including examples in text, image, or video<sup><a id="video" href="#user-content-video">†</a></sup>
 
 You may better explain the situation with the example content of the terminal
 in either a text form, an image, or a video.  However, even when you include
@@ -83,9 +88,9 @@ what you have input from the keyboard while taking the video.  Keyboard inputs
 need to be included in the video, or you need to explain what you have input
 from the keyboard by text.
 
-## Error of external completion settings
+## 2.1 Error of third-party completion settings
 
-To generate completions, `ble.sh` uses external completion settings that are
+To generate completions, `ble.sh` uses third-party completion settings that are
 configured by the `complete` builtin of Bash.  The completion settings are
 provided by the project of each command or the
 [`bash-completion`](https://github.com/scop/bash-completion) framework.  Users
@@ -96,22 +101,22 @@ called.  In this section, we summarize relevant discussions.
 
 ### Errors triggered by auto-complete<sup><a id="auto-complete" href="#user-content-auto-complete">†</a></sup>
 
-We recently receive many reports related to external completion settings.  The
+We recently receive many reports related to third-party completion settings.  The
 `auto-complete` feature of `ble.sh` attempts to generate candidate words for
 every insertion of a character.  In this process, it calls the programmable
-completion setting.  If the external completion setting is broken, or if the
-external completion setting tries to perform an operation that `ble.sh` doesn't
+completion setting.  If the third-party completion setting is broken, or if the
+third-party completion setting tries to perform an operation that `ble.sh` doesn't
 expect, it may cause an error message for every key input or other problems.
 
 - If an error message appears on every key input, it is probably caused by the
   `auto-complete` feature, and it is probably the error caused inside the
-  associated external completion setting.
+  associated third-party completion setting.
 - As another symptom, some of the user inputs can be missing.  This can also be
-  caused by external completion settings that try to read the user's inputs
+  caused by third-party completion settings that try to read the user's inputs
   from TTY when they are called inside the `auto-complete` feature.
 - Even another symptom is that the user input is blocked after a few keys and
   `ble.sh` becomes unresponsive.  It might or might not recover the original
-  state by pressing <kbd>C-c</kbd>.  This can also be caused by external
+  state by pressing <kbd>C-c</kbd>.  This can also be caused by third-party
   completion settings that hang inside `auto-complete`.
 
 To confirm the problem is caused inside `auto-complete`, one can see if the
@@ -128,9 +133,9 @@ inside the `auto-complete` feature.  If the problem persists, the
 
 ### Errors in TAB completions
 
-Even when the external completion is used by `ble.sh`'s TAB completion, a
+Even when the third-party completion is used by `ble.sh`'s TAB completion, a
 compatibility problem may arise due to the difference between Readline and
-`ble.sh`.  Most of the problems are due to issues in the external completion
+`ble.sh`.  Most of the problems are due to issues in the third-party completion
 settings, which do cause an undesirable result even in plain Bash but are
 broken more terribly when combined with `ble.sh`.  Some problems are due to the
 limitation of `ble.sh` implemented as a shell script, and some are due to
@@ -143,10 +148,10 @@ problems include the following:
 - Hanging completion settings cannot be canceled by <kbd>C-c</kbd>, which was
   possible with Readline.  The behavior in Readline is still not ideal as the
   current command line will be lost by <kbd>C-c</kbd> but is not as bad as in
-  `ble.sh` where there is no way to cancel the external completion.
-- An interactive interface started by an external completion receives
+  `ble.sh` where there is no way to cancel the third-party completion.
+- An interactive interface started by an third-party completion receives
   unrecognized escape sequences.  This is due to a terminal mode that `ble.sh`
-  uses.  If the external completion's interface does not support the terminal
+  uses.  If the third-party completion's interface does not support the terminal
   mode, it may be confused.
 
 Details are described in the next subsection.
@@ -154,7 +159,7 @@ Details are described in the next subsection.
 ### Incompatible programmable completion settings
 
 There are several types of problems related to how `ble.sh` calls and uses the
-external completion settings.  The programmable completion settings by the
+third-party completion settings.  The programmable completion settings by the
 `complete` builtin are provided by Bash for the TAB completion, so the settings
 may not work as expected in `auto-complete`.  Nevertheless, as far as the
 completion setting simply generates completion candidates, problems should not
@@ -247,8 +252,64 @@ case the completion setting may enter an unresponsive state or start to print
 unrecognized codes.  This case also requires adjustments to the completion
 setting.
 
-You can find related explanations in the following comments:
+One may find related explanations in the following comments:
 
 - https://github.com/akinomyoga/ble.sh/issues/121#issuecomment-863586579
 - https://github.com/akinomyoga/ble.sh/issues/353#issuecomment-1813742383
 - https://github.com/akinomyoga/ble.sh/issues/487#issuecomment-2310118328
+
+## 2.2 Identifying the third-party completion
+
+When the problem arises with the TAB completion or `auto-complete` of specific
+commands, please include the results of the following commands:
+
+To identify the third-party completion settings causing the issue, one can
+first check the completion setups for the affectd commands by running the
+command command **after reproducing the problem**:
+
+```console
+$ complete -p <command_name>
+```
+
+where `<command_name>` should be replaced with an actual command with which the
+problem arises.  The above command needs to be run after the problem is
+reproduced in the same session because completion settings are loaded
+dynamically on the first attempt of the completion for that command.
+
+#### -F \<name>
+
+If the output of the above command includes the option `-F <name>`, `<name>` is
+the name of the shell function that provides the detailed completion
+generation.  To check the provider of the shell function, one can run the
+following command:
+
+```console
+$ (shopt -s extdebug; declare -F <name>)
+```
+
+where `<name>` should be replaced with the name extracted by `complete -p
+<command_name>`.
+
+#### -C \<name>
+
+If the output of `complete -p <command_name>` includes the option `-C <name>`,
+`<name>` is the name of the command that produces the completions.  To check
+the provider of the shell function, you may check the full path by running
+
+```console
+$ type -P <name>
+```
+
+If the file is provided by the distribution, one may check the package that
+provides the file by using the corresponding command provided by the package
+manager.
+
+```console
+$ pacman -Qo /path/to/file
+$ dnf provides /path/to/file
+$ dpkg -S /path/to/file
+```
+
+To identify the third-party completion
+setting that causes the problem, one can first check the completion setting for
+the command.

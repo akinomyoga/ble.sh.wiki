@@ -561,7 +561,7 @@ please avoid to use Screen's command `bindkey -t` for the key sequences starting
 
 ### 3.5.4 Timeout of the terminal multiplexer `tmux` (`~/.tmux.conf`)<sup><a id="sec-timeout-tmux" href="#user-content-sec-timeout-tmux">†</a></sup>
 
-When the terminal multiplexer `tmax` is in use,
+When the terminal multiplexer `tmux` is in use,
 the timeout should be configured as well.
 The following setting can be added in `~/.tmux.conf`. The unit is millisecond.
 

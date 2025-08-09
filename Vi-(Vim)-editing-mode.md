@@ -201,7 +201,7 @@ ble-bind -m vi_imap -f 'SP' 'self-insert'
 ```
 
 ## (Insert mode) `/`: magic-slash / insert slash
-The default mapping of <kbd>SP</kbd> is `magic-slash` which performs sabbrev expansion (starting with `~`) before inserting a slash.
+The default mapping of <kbd>/</kbd> is `magic-slash` which performs sabbrev expansion (starting with `~`) before inserting a slash.
 If you want to have just a slash without expansions, please add the following setting.
 
 ```bash

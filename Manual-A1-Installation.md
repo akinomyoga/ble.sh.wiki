@@ -98,7 +98,7 @@ In addition to installation, the user must configure `ble.sh` in `~/.bashrc`, wh
 
 ```bash
 # ~/.bashrc
-source -- "$(blesh-share)"/ble.sh --attach=none # does not work currently
+source -- "$(blesh-share)"/ble.sh --attach=none # attach does not work currently
 ...
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 ```

@@ -98,7 +98,7 @@ In addition to installation, the user must configure `ble.sh` in `~/.bashrc`, wh
 
 ```bash
 # ~/.bashrc
-source -- "$(blesh-share)"/ble.sh --attach=none # does not work currently
+source -- "$(blesh-share)"/ble.sh --attach=none
 ...
 [[ ! ${BLE_VERSION-} ]] || ble-attach
 ```
@@ -122,8 +122,6 @@ $ bash
 ```
 
 ### Option 2: Install via NixOS config
-
-Note that these instructions are written in Flake syntax, though they will likely work without Flakes if the syntax is changed accordingly.
 
 Add the following to `configuration.nix`:
 

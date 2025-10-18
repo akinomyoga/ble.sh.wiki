@@ -52,8 +52,9 @@ Here are the list of the uses of external commands in `ble.sh` (last updated 202
 - (user) util.sh (ble/util/pager): `less`, `pager`, `more`, etc. to show information to the user.
 - (user) edit.sh: `man`, `awk` to show command help.
 - (user) complete.sh: `man`, `gzip`, `nroff`, `mkdir` to extract and cache man information to generate completions
-- (diag) util.sh (ble/debug/setdbg): `rm`, `readlink`
 - (diag) benchmark.sh (ble-measure): `awk` to floating-point calculation
+- (diag) core-debug.sh (profiler): `grep`, `wc`, `awk`, `rm`, `sort`
+- (diag) core-debug.sh (ble/debug/leakvar#list): `grep`
 - (perf) decode.sh (ble/decode/nonblocking-read): `od` when there are massive user inputs
 - (perf) history.sh: `awk`, `mv`, `sed`, `wc` for command history manipulations
 - (perf) core-complete.sh: `grep`, `sed`, `awk`, `sort` for manipulating the list of possible completions

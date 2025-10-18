@@ -749,6 +749,12 @@ The sabbrev expansion can be performed by
 <kbd>SP</kbd> (widget `magic-space`) or
 <kbd>M-'</kbd>, <kbd>C-x '</kbd> (Emacs), <kbd>C-]</kbd> in Vim editing mode (widget `sabbrev-expand`).
 
+See also the following settings:
+
+- [`bleopt edit_magic_expand`](Manual-§4-Editing#user-content-bleopt-edit_magic_expand)
+- [`bleopt edit_magic_opts`](Manual-§4-Editing#user-content-bleopt-edit_magic_opts)
+- [`bleopt edit_magic_accept`](Manual-§4-Editing#user-content-bleopt-edit_magic_accept)
+
 ### 7.5.1 Function `ble-sabbrev`<sup><a id="fn-ble-sabbrev" href="#user-content-fn-ble-sabbrev">†</a></sup>
 
 ```bash

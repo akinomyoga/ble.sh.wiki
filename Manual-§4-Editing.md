@@ -293,6 +293,7 @@ The history entries that contain the target string may be searched using OPTS `s
   - `previous-search` ... Start `nsearch` with the previous search string.
   - `history-move` ... Go to the previous/next history entry without starting the `nsearch`.
     The cursor position is set to the beginning of the command line to keep the string before the cursor empty.
+  - `emulate-readline` ... Mimic the behavior of Readilne (`hide-status:immediate-accept:point=end`).
 
 ## 4.12 Insert words in history (`lastarg`)
 

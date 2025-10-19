@@ -676,8 +676,20 @@ bleopt complete_auto_complete_opts=
 
 This setting controls the detailed behavior of `auto-complete` with a colon-separated list of options:
 
-- When the option `suppress-after-complete` is specified, `auto-complete` is enabled after TAB completions.
-  Otherwise, `auto-complete` is disabled after TAB completions.
+When the option `history-disabled` is specified, the auto-complete source based
+on history is disabled.  When `suppress-after-complete` is included,
+auto-complete is disabled after TAB completions.  When `suppress-inside-line`
+is included, auto-complete is disabled when the character at the current cursor
+position, if any, is not a newline.  When `suppress-inside-word` is included,
+auto-complete is disabled when the character at the current cursor position, if
+any, is not included in the default COMP_WORDBREAKS.  When the option
+`syntax-disabled` is specified, the auto-complete source based on the syntax
+and programmable completion is disabled.  When `syntax-suppress-ambiguous` is
+specified, ambiguous completion is not attempted.  When `syntax-suppress-empty`
+is specified, sytax-based completion is suppressed for an empty word.  When the
+option `syntax-unique` is specified, the auto-complete source based on the
+syntax and programmable completion generates a candidate only when it is
+unique.
 
 ### 7.3.6 Bleopt `complete_auto_menu` (Empty/Arithmetic) (v0.4)<sup><a id="bleopt-complete_auto_menu" href="#user-content-bleopt-complete_auto_menu">†</a></sup>
 

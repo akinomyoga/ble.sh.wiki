@@ -132,16 +132,22 @@ bleopt input_encoding=UTF-8
 bleopt edit_bell=vbell vbell_{default_message=' BEL ',duration=3000,align=right}
 ```
 
-### 1.2.1 Function `bleopt [name[=value|:=value]...]` ―Set bleopt variables―<sup><a id="fn-bleopt" href="#user-content-fn-bleopt">†</a></sup>
+### 1.2.1 Function `bleopt [name[=value|:=value|+=value|-=value]...]` ―Set bleopt variables―<sup><a id="fn-bleopt" href="#user-content-fn-bleopt">†</a></sup>
 
-This function shows or changes the current setting variables (*bleopt variables*).
-When this function is called without arguments, it prints a list of the bleopt variables.
-When an argument of the form `name=value` is provided, it sets `value` to the existing bleopt variable `name`.
-If the bleopt variable `name` does not exist, the command fails.
-If an invalid value is specified to `value`, the command fails.
-When an argument of the form `name:=value` is provided, it sets `value` to the bleopt variable `name` after creating the new variable if needed.
-When an argument of the form `name` is provided, it prints the current setting of the bleopt variable `name`.
-If the bleopt variable `name` does not exist, the command fails.
+This function shows or changes the current setting variables (*bleopt
+variables*).  When this function is called without arguments, it prints a list
+of the bleopt variables.  When an argument of the form `name=value` is
+provided, it sets `value` to the existing bleopt variable `name`.  If the
+bleopt variable `name` does not exist, the command fails.  If an invalid value
+is specified to `value`, the command fails.  When an argument of the form
+`name:=value` is provided, it sets `value` to the bleopt variable `name` after
+creating the new variable if needed.  When an argument of the form `name` is
+provided, it prints the current setting of the bleopt variable `name`.  If the
+bleopt variable `name` does not exist, the command fails.  When an option of
+the form `name+=value` or `name-=value` is provided, it adds or removes the
+value by treating the existing bleopt variable `name` as a colon-separated
+list.
+
 
 Some basic bleopt variables are described in the next section 1.3.
 The other bleopt variables are described in related sections.

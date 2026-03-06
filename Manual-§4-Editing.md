@@ -616,8 +616,15 @@ i.e., the beginning and the end of the displayed line in the terminal is used.
 bleopt edit_magic_expand=history:sabbrev
 ```
 
-This option specifies the set of expansions performed by `magic-space` with a colon-separated list of expansion types.
-The values `history`, `sabbrev`, `alias`, and `autocd` can be specified.
+This option specifies the set of expansions performed by `magic-space` with a
+colon-separated list of expansion types.  The values `history`, `sabbrev`,
+`alias`, and `autocd` can be specified.
+
+In addition, a user-defined expansion can be defined as a shell function name
+`ble/complete/expand:<name>` so that `<name>` can be specified to this option.
+`ble/complete/expand:<name>` is supposed to update the command line as a widget
+may do.  If any changes are actually added, `ble/complete/expand:<name>` shall
+return exit status 0, or otherwise, it should return a non-zero exit status.
 
 ### 4.15.6 Bleopt `edit_magic_opts` (Colon-separated list) (v0.4)<sup><a id="bleopt-edit_magic_opts" href="#user-content-bleopt-edit_magic_opts">†</a></sup>
 
@@ -638,12 +645,13 @@ bleopt edit_magic_accept=verify-syntax
 
 This option specifies the expansions performed on accept-line by a
 colon-separated list.  The expansion is performed in a similar way as Bash's
-history expansion.  When `sabbrev`, `alias`, `autocd`, and `history` is
-specified, the respective expansions are attempted on the command line.  The
-history expansion performed by `history` is identical to the one enabled by the
-shell option `set -H`.  When `verify` is specified, if sabbrev, alias, or
-autocd expansions changed the command line, the execution of the command line
-is canceled so the user can examine or continue to edit the expanded line.  The
+history expansion.  When `sabbrev`, `alias`, `autocd`, `history`, or `<name>`
+(as explained in the description of `bleopt edit_magic_expand`) is specified,
+the corresponding expansion is attempted on the command line.  The history
+expansion performed by `history` is identical to the one enabled by the shell
+option `set -H`.  When `verify` is specified, if sabbrev, alias, or autocd
+expansions changed the command line, the execution of the command line is
+canceled so the user can examine or continue to edit the expanded line.  The
 history expansion can be controlled by `shopt -s histverify` in a similar
 manner.  When `verify-syntax` is specified and any expansions change the
 command string, a syntax check is performed.  The command execution is canceled

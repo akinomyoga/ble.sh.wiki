@@ -194,5 +194,45 @@ ble-bind -m 'vi_nmap' -f 'C-m' 'my/magic-space-auto-appender accept-single-line-
 ble-bind -m 'vi_nmap' -f 'RET' 'my/magic-space-auto-appender accept-single-line-or vi-command/forward-first-non-space'
 ```
 
+## R6. Turning a common `trap DEBUG` into `ble.sh` form
+
+It is common in `bash` to use something like:
+```bash
+preexec() {
+    if [[ "${BASH_COMMAND}" == "precmd" ]]; then
+        COMMAND="${PWD/${HOME}/\~}"
+    else
+        COMMAND="${BASH_COMMAND//[^[:print:]]/}"
+    fi
+
+    printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${COMMAND}"
+
+    history -a
+}
+
+trap preexec DEBUG
+```
+
+But with `ble.sh`, it is better to write:
+```sh
+if [[ -n ${BLE_VERSION-} ]]; then
+    preexec() {
+        printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${BASH_COMMAND//[^[:print:]]/}"
+    }
+    blehook PREEXEC!=preexec
+
+    postexec() {
+        printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${PWD/${HOME}/\~}"
+    }
+    blehook POSTEXEC!=postexec
+    postexec
+
+    addhistory() {
+        history -a
+    }
+    blehook ADDHISTORY!=addhistory
+fi
+```
+
 ---
 [ [[日本語|逆引きレシピ]] | **English** ]

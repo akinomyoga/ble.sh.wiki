@@ -198,36 +198,43 @@ ble-bind -m 'vi_nmap' -f 'RET' 'my/magic-space-auto-appender accept-single-line-
 
 It is common in `bash` to use something like:
 ```bash
-preexec() {
+debug() {
     if [[ "${BASH_COMMAND}" == "precmd" ]]; then
+        # At prompt, display current path and turn $HOME into ~
         COMMAND="${PWD/${HOME}/\~}"
     else
+        # Running command, display current command and remove non-printable letters
         COMMAND="${BASH_COMMAND//[^[:print:]]/}"
     fi
 
+    # Remove everything after the dot in hostname, set xterm title to "hostname: command"
     printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${COMMAND}"
 
+    # Append history now
     history -a
 }
 
-trap preexec DEBUG
+trap debug DEBUG
 ```
 
 But with `ble.sh`, it is better to write:
 ```sh
 if [[ -n ${BLE_VERSION-} ]]; then
     preexec() {
+        # Running command, display current command and remove non-printable letters
         printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${BASH_COMMAND//[^[:print:]]/}"
     }
     blehook PREEXEC!=preexec
 
     postexec() {
+        # At prompt, display current path and turn $HOME into ~
         printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${PWD/${HOME}/\~}"
     }
     blehook POSTEXEC!=postexec
     postexec
 
     addhistory() {
+        # Append history now
         history -a
     }
     blehook ADDHISTORY!=addhistory

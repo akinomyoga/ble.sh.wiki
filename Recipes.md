@@ -223,6 +223,9 @@ if [[ -n ${BLE_VERSION-} ]]; then
     preexec() {
         # Running command, display current command and remove non-printable letters
         printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${BASH_COMMAND//[^[:print:]]/}"
+
+        # Append history now
+        history -a
     }
     blehook PREEXEC!=preexec
 
@@ -231,13 +234,9 @@ if [[ -n ${BLE_VERSION-} ]]; then
         printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${PWD/${HOME}/\~}"
     }
     blehook POSTEXEC!=postexec
-    postexec
 
-    addhistory() {
-        # Append history now
-        history -a
-    }
-    blehook ADDHISTORY!=addhistory
+    # Set title for the first time during startup
+    postexec 
 fi
 ```
 

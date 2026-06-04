@@ -5,7 +5,7 @@
 Vi/vim editing mode will be enabled by **one** of the following settings.
 
 ## With `set -o vi` in `~/.bashrc`
-Another way is to use `set -o vi` in `~/.bashrc`.
+You can use `set -o vi` in `~/.bashrc`.
 
 ```bash
 # bashrc
@@ -33,7 +33,7 @@ bleopt default_keymap=vi
 
 ## With a `inputrc` setting
 
-In `~/.inputrc`
+Another way is to use `~/.inputrc`:
 
 ```inputrc
 $if Bash

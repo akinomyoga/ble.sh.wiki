@@ -48,16 +48,17 @@ The following color names can be specified for <i>name</i> in the above table.
 
 The color <i>name</i> can also be specified by the following form based on color spaces.
 
-| Color name      | Color space     | Arguments                                                                                           |
-|:---------------:|:---------------:|:----------------------------------------------------------------------------------------------------|
-| `I`             | 256 index color | I is an integer in the range 0-255 (16 basic colors + 6x6x6 RGB cube + 24 grayscale)                |
-| `#RGB`          | RGB             | R, G, and B are 1-digit hexadecimal numbers                                                         |
-| `#RRGGBB`       | RGB             | RR, GG, and BB are 2-digit hexadecimal numbers                                                      |
-| `rgb:R/G/B`     | RGB             | each of R, G, and B is an integer in the range 0-255 or a percentile in the range 0%-100%           |
-| `cmy:C/M/Y`     | CMY             | each of C, M, and Y is an integer in the range 0-255 or a percentile in the range 0%-100%           |
-| `cmyk:C/M/Y/K`  | CMYK            | each of C, M, Y, and K is a decimal number in the range 0-255 or a percentile in the range 0%-100%  |
-| `hsl:H/S%/L%`   | HSL             | H is an integer (with modulo 360), and S and L are integers in the range 0-100                      |
-| `hsb:H/S%/B%`   | HSB, HSV        | H is an integer (with modulo 360), and S and B are integers in the range 0-100                      |
+| Color name     | Color space     | Arguments                                                                                          |
+|:--------------:|:---------------:|:---------------------------------------------------------------------------------------------------|
+| `I`            | 256 index color | I is an integer in the range 0-255 (16 basic colors + 6x6x6 RGB cube + 24 grayscale)               |
+| `#RGB`         | RGB             | R, G, and B are 1-digit hexadecimal numbers                                                        |
+| `#RRGGBB`      | RGB             | RR, GG, and BB are 2-digit hexadecimal numbers                                                     |
+| `rgb:R/G/B`    | RGB             | each of R, G, and B is an integer in the range 0-255 or a percentile in the range 0%-100%          |
+| `cmy:C/M/Y`    | CMY             | each of C, M, and Y is an integer in the range 0-255 or a percentile in the range 0%-100%          |
+| `cmyk:C/M/Y/K` | CMYK            | each of C, M, Y, and K is a decimal number in the range 0-255 or a percentile in the range 0%-100% |
+| `hsl:H/S%/L%`  | HSL             | H is an integer (with modulo 360), and S and L are integers in the range 0-100                     |
+| `hsb:H/S%/B%`  | HSB, HSV        | H is an integer (with modulo 360), and S and B are integers in the range 0-100                     |
+| `%<alias>`     | (alias)         | `<alias>` is the name of a color alias set up by `ble/color/alias/set <alias> <name>`              |
 
 For example, <i>gspec</i> `bg=black,fg=white,bold,underline` reprensents a graphic rendition of "underlined white bold characters on the black background".
 

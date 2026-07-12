@@ -24,4 +24,5 @@ Appendix
 
 ### Devel / 開発資料
 
-- [[Design widgets|Devel-§-Design-Widgets]] / [[編集関数の作成|編集関数の作成]]
+1. [[Design widgets|Devel-§1-Design-widgets]] / [[編集関数の作成|開発資料-§1-編集関数の作成]]
+2. [[Completion|Devel-§2-Completion]] / [[補完設定|開発資料-§2-補完設定]]

@@ -1,3 +1,6 @@
+[ [[日本語|開発資料-§2-補完設定]]] | **English** ] ≫
+Manual [<span></span>[[§1 Design widgets|Devel-§1-Design-widgets]]
+| **§2 Completion**
 
 # 2.1 Completion API for completion sources
 
@@ -99,3 +102,8 @@ compopt +o OPTION
   This option specifies that the completion is performed against the raw syntax words,
   so that the brance expansions and other constructs can be rewritten by the generated candidates.
   This option takes an effect only when `noquote` is also specified.
+
+----
+[ [[日本語|開発資料-§2-補完設定]] | **English** ] ≫
+Manual [<span></span>[[§1 Design widgets|Devel-§1-Design-widgets]]
+| **§2 Completion**

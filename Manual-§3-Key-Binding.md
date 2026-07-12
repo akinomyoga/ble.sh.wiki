@@ -220,7 +220,7 @@ For <kbd>Escape</kbd> (<kbd>C-[</kbd>/<kbd>ESC</kbd>), one should also check [§
 In `ble.sh`, every user inputs are eventually handled by executing corresponding <i>widget</i>s.
 Each widget has a name and implemented as a shell function `ble/widget/WidgetName` where `WidgetName` is the name of the widget.
 Each widget will be explained in related sections.
-If you want to design your own widgets, please see also "[[Design widgets|Devel-§-Design-Widgets]]".
+If you want to design your own widgets, please see also "[[Design widgets|Devel-§1-Design-widgets]]".
 
 ## 3.3 Keymap (<i>keymap</i>)
 

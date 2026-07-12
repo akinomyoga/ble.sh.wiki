@@ -35,7 +35,8 @@ Appendix
 
 # Devel
 
-- [[Design widgets|Devel-§-Design-Widgets]]
+- [[Design widgets|Devel-§1-Design-widgets]]
+- [[Completion|Devel-§2-Completion]]
 
 # Demonstration
 

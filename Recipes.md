@@ -159,7 +159,7 @@ bleopt prompt_rps1='\X'
 ```
 ![rps1](/akinomyoga/ble.sh/wiki/images/recipe-rps1.gif)
 
-## R5.  Expand sabbev via automatic magic-space on Enter 
+## R5.  Expand sabbev via automatic magic-space on Enter
 
 The sabbrev feature is nice compared to aliases or functions for setting up
 default command line options for programs, because it prevents the aggravation
@@ -196,47 +196,52 @@ ble-bind -m 'vi_nmap' -f 'RET' 'my/magic-space-auto-appender accept-single-line-
 
 ## R6. Turning a common `trap DEBUG` into `ble.sh` form
 
-It is common in `bash` to use something like:
+In the plain Bash without `ble.sh`, one may want to write the setting like
+
 ```bash
 debug() {
-    if [[ "${BASH_COMMAND}" == "precmd" ]]; then
-        # At prompt, display current path and turn $HOME into ~
-        COMMAND="${PWD/${HOME}/\~}"
-    else
-        # Running command, display current command and remove non-printable letters
-        COMMAND="${BASH_COMMAND//[^[:print:]]/}"
-    fi
+  local command
+  if [[ ${BASH_COMMAND-} == precmd ]]; then
+    # At prompt, display current path and turn $HOME into ~
+    command=${PWD/"$HOME"/'~'}
+  else
+    # Running command, display current command and remove non-printable letters
+    command=${BASH_COMMAND//[^[:print:]]/}
+  fi
 
-    # Remove everything after the dot in hostname, set xterm title to "hostname: command"
-    printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${COMMAND}"
+  # Remove everything after the dot in hostname, set xterm title to "hostname: command"
+  printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "$command" >/dev/tty
 
-    # Append history now
-    history -a
+  # Append history to the file now
+  history -a
 }
 
 trap debug DEBUG
 ```
 
-But with `ble.sh`, it is better to write:
+With `ble.sh`, it is better to write:
 ```sh
-if [[ -n ${BLE_VERSION-} ]]; then
-    preexec() {
-        # Running command, display current command and remove non-printable letters
-        printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${BASH_COMMAND//[^[:print:]]/}"
+if [[ ${BLE_VERSION-} ]]; then
+  preexec() {
+    # The command that is going to be executed is passed as the first argument.
+    local command=$1
+    # Running command, display current command and remove non-printable letters
+    printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${command//[^[:print:]]/}" >&2
 
-        # Append history now
-        history -a
-    }
-    blehook PREEXEC!=preexec
+    # Append history to the file now
+    history -a
+  }
+  blehook PREEXEC!=preexec
 
-    postexec() {
-        # At prompt, display current path and turn $HOME into ~
-        printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "${PWD/${HOME}/\~}"
-    }
-    blehook POSTEXEC!=postexec
+  postexec() {
+    # At prompt, display current path and turn $HOME into ~
+    local pwd=${PWD/"$HOME"/'~'}
+    printf "\e]2;%s: %s\a" "${HOSTNAME%%.*}" "$pwd" >&2
+  }
+  blehook POSTEXEC!=postexec
 
-    # Set title for the first time during startup
-    postexec 
+  # Set title for the first time during startup
+  postexec
 fi
 ```
 

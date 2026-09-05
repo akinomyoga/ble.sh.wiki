@@ -619,7 +619,7 @@ set -g extended-keys on
 The following options can be used to configure the `modifyOtherKeys` state
 when `ble.sh` is waiting user inputs and when it is in another states.
 
-### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_internal" href="#user-content-bleopt-term_modifyOtherKeys_internal">†</a></sup>
+### 3.6.1 Bleopt `term_modifyOtherKeys_internal` (Empty/Enumerate) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_internal" href="#user-content-bleopt-term_modifyOtherKeys_internal">†</a></sup>
 
 ```bash
 # default
@@ -635,7 +635,7 @@ the terminal is possibly `libvte` which have bugs in parsing control sequences,
 so no control sequences are sent for `modifyOtherKeys`.
 When other values are set, no control sequences are sent.
 
-### 3.6.2 Bleopt `term_modifyOtherKeys_external` (Empty/Non-empty) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_external" href="#user-content-bleopt-term_modifyOtherKeys_external">†</a></sup>
+### 3.6.2 Bleopt `term_modifyOtherKeys_external` (Empty/Enumerate) (v0.3)<sup><a id="bleopt-term_modifyOtherKeys_external" href="#user-content-bleopt-term_modifyOtherKeys_external">†</a></sup>
 
 ```bash
 # default

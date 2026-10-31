@@ -272,6 +272,19 @@ bleopt highlight_timeout_sync=50
 bleopt highlight_eval_word_limit=200
 ```
 
+Inspection of specific paths can be extremely slow.  For example, the response
+of network-share filesystems such as Samba and NFS can be slow depending on the
+environment.  Any system call for a path under such a filesystem may block the
+Bash process in the D state.  To avoid it, one can specify the glob pattern of
+the slow paths in the following setting:
+
+```bash
+# blerc
+
+# Example: When a Samba-mounted directory "/mnt/smb" is slow
+bleopt slow_path=/mnt/smb
+```
+
 Highlighting of the completion candidates can be turned off by the following
 setting:
 

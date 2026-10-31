@@ -386,7 +386,7 @@ bleopt complete_source_sabbrev_opts=
 This is a colon-separated list of options.
 When the field `no-empty-completion` is specified, the sabbrev completion candidates are not generated when the word to complete is empty.
 
-### 7.1.23 Bleopt `complete_source_command_opts` (opts) (v0.4)<sup><a id="bleopt-complete_source_command_opts" href="#user-content-bleopt-complete_source_command_opts">†</a></sup>
+### 7.1.24 Bleopt `complete_source_command_opts` (opts) (v0.4)<sup><a id="bleopt-complete_source_command_opts" href="#user-content-bleopt-complete_source_command_opts">†</a></sup>
 
 ```bash
 # default

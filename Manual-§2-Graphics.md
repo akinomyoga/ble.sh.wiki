@@ -906,7 +906,6 @@ bleopt highlight_filename=1
 When a non-empty value is set, highlighting based on the filename and command name is enabled as a part of the syntax highlighting.
 The syntax highlighting needs to be activated by `bleopt highlight_syntax`.
 
-
 ### 2.4.13 Bleopt `highlight_variable` (Empty/Non-empty) (v0.4)<sup><a id="bleopt-highlight_variable" href="#user-content-bleopt-highlight_variable">†</a></sup>
 
 ```bash
@@ -965,7 +964,25 @@ This setting limits the number of expanded words to process in highlighting a
 single grammatical word.  When this setting is set to an empty string, the
 number of expanded words to process is unlimited.
 
-### 2.4.18 Bleopt `color_scheme` (Enumerate) (v0.4)<sup><a id="bleopt-color_scheme" href="#user-content-bleopt-color_scheme">†</a></sup>
+### 2.4.18 Bleopt `slow_path` (colon-separated dirpath patterns) (v0.4)<sup><a id="bleopt-slow_path" href="#user-content-bleopt-slow_path">†</a></sup>
+
+```bash
+# default
+bleopt slow_path=
+
+# example
+bleopt slow_path=/mnt/smb:/mnt/samba:/run/user/*/gvfs/smb-share*
+```
+
+This setting specifies the list of glob patterns of the directory paths that
+should be excluded from the filename detection and highlighting by the file
+type.  The default value is empty.  The paths to slow network filesystems and
+other slow paths can be specified.  The directories specified to this setting
+is assumed to exist without actually checking the existence.  The paths to
+subdirectories and files under the specified paths are also treated as slow
+paths.
+
+### 2.4.19 Bleopt `color_scheme` (Enumerate) (v0.4)<sup><a id="bleopt-color_scheme" href="#user-content-bleopt-color_scheme">†</a></sup>
 
 ```bash
 # default
